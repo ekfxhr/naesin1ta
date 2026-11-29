@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head><script>(function(){var V='20261130052656';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='vreload_'+t;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+t+location.hash);}}}).catch(function(){});}catch(e){}})();</script>
+<head><script>(function(){var V='20261130071758';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='vreload_'+t;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+t+location.hash);}}}).catch(function(){});}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>내신1타강사</title>
@@ -1762,10 +1762,11 @@ function buildSet() {
   // 교양 독해: 회차마다 경제·과학·미술·음악·스포츠 지문 하나 (2문제)
   // 9회차부터는 한 번 걸러 한 번씩 고1 모의고사형 유형 독해(목적·주제·빈칸·순서·삽입·요약…)
   const RD = u.concepts.filter(c => c.line === 'R').map(c => c.id), YD = u.concepts.filter(c => c.line === 'Y').map(c => c.id);
-  const WX = (window.ENG_MIX || {}).W || [];
-  if (WX.length && k % 3 === 2) { const w = WX[Math.floor(k / 3) % WX.length]; list.push({ cid: w[0], lv: w[1][0], j: w[1][1], part: 7 }, { cid: w[0], lv: w[2][0], j: w[2][1], part: 7 }); }
-  else if (YD.length && k >= 8 && k % 2 === 1) { const yi = (k - 9) / 2, yc = u.byId[YD[yi % YD.length]].id, cyc = Math.floor(yi / YD.length) % 3, pr = [[0, 0, 1, 0], [0, 1, 1, 1], [2, 0, 3, 0]][cyc]; list.push({ cid: yc, lv: pr[0], j: pr[1], part: 7 }, { cid: yc, lv: pr[2], j: pr[3], part: 7 }); }
-  else if (RD.length) { const rc = RD[(k < 8 ? k : 8 + Math.floor((k - 8) / 2)) % RD.length]; list.push({ cid: rc, lv: 0, j: 0, part: 7 }, { cid: rc, lv: 1, j: 0, part: 7 }); }
+  const WX = (window.ENG_MIX || {}).W || [], kr = k - 10;   // 1~10회차는 토익 Part 5·6형(한 문장 빈칸·글 속 빈칸)만 — 독해는 11회차부터
+  if (k < 10) while (list.length < 12) take(pick(rest.length ? rest : A), [1, 2, 3]);
+  else if (WX.length && kr % 3 === 2) { const w = WX[Math.floor(kr / 3) % WX.length]; list.push({ cid: w[0], lv: w[1][0], j: w[1][1], part: 7 }, { cid: w[0], lv: w[2][0], j: w[2][1], part: 7 }); }
+  else if (YD.length && kr >= 8 && kr % 2 === 1) { const yi = (kr - 9) / 2, yc = u.byId[YD[yi % YD.length]].id, cyc = Math.floor(yi / YD.length) % 3, pr = [[0, 0, 1, 0], [0, 1, 1, 1], [2, 0, 3, 0]][cyc]; list.push({ cid: yc, lv: pr[0], j: pr[1], part: 7 }, { cid: yc, lv: pr[2], j: pr[3], part: 7 }); }
+  else if (RD.length) { const rc = RD[(kr < 8 ? kr : 8 + Math.floor((kr - 8) / 2)) % RD.length]; list.push({ cid: rc, lv: 0, j: 0, part: 7 }, { cid: rc, lv: 1, j: 0, part: 7 }); }
   else while (list.length < 12) take(pick(rest.length ? rest : A), [1, 2, 3]);
   const P6 = [];
   ['B1', 'B2', 'B3'].forEach(b => { const n = u.pools[b][0].length; for (let j = 0; j < n; j++) P6.push([b, j]); });
