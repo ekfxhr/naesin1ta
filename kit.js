@@ -40,6 +40,8 @@
     const api = root.UNITS && root.UNITS[id]; if (!api) return;
     for (const cid in add) { const P = api.pools[cid]; if (!P) continue; add[cid].forEach((items, lv) => { if (P[lv]) P[lv].push(...items); }); }
   }
-  root.KIT = { unit, more, mk: item };
+  // 서술형(스스로 채점): KIT.sa('단원', { A1: [[질문, 모범답안, [채점 기준…], 힌트(선택)]] })
+  function sa(id, add) { root.SA = root.SA || {}; const u = root.SA[id] = root.SA[id] || {}; for (const cid in add) (u[cid] = u[cid] || []).push(...add[cid]); }
+  root.KIT = { unit, more, mk: item, sa };
   if (typeof module !== 'undefined') module.exports = root.KIT;
 })(typeof window !== 'undefined' ? window : globalThis);
