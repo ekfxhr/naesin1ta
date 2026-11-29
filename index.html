@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head><script>(function(){var V='20261130071758';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='vreload_'+t;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+t+location.hash);}}}).catch(function(){});}catch(e){}})();</script>
+<head><script>(function(){var V='20261130072959';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='vreload_'+t;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+t+location.hash);}}}).catch(function(){});}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>내신1타강사</title>
@@ -1762,12 +1762,23 @@ function buildSet() {
   // 교양 독해: 회차마다 경제·과학·미술·음악·스포츠 지문 하나 (2문제)
   // 9회차부터는 한 번 걸러 한 번씩 고1 모의고사형 유형 독해(목적·주제·빈칸·순서·삽입·요약…)
   const RD = u.concepts.filter(c => c.line === 'R').map(c => c.id), YD = u.concepts.filter(c => c.line === 'Y').map(c => c.id);
-  const WX = (window.ENG_MIX || {}).W || [], kr = k - 10;   // 1~10회차는 토익 Part 5·6형(한 문장 빈칸·글 속 빈칸)만 — 독해는 11회차부터
-  if (k < 10) while (list.length < 12) take(pick(rest.length ? rest : A), [1, 2, 3]);
-  else if (WX.length && kr % 3 === 2) { const w = WX[Math.floor(kr / 3) % WX.length]; list.push({ cid: w[0], lv: w[1][0], j: w[1][1], part: 7 }, { cid: w[0], lv: w[2][0], j: w[2][1], part: 7 }); }
-  else if (YD.length && kr >= 8 && kr % 2 === 1) { const yi = (kr - 9) / 2, yc = u.byId[YD[yi % YD.length]].id, cyc = Math.floor(yi / YD.length) % 3, pr = [[0, 0, 1, 0], [0, 1, 1, 1], [2, 0, 3, 0]][cyc]; list.push({ cid: yc, lv: pr[0], j: pr[1], part: 7 }, { cid: yc, lv: pr[2], j: pr[3], part: 7 }); }
-  else if (RD.length) { const rc = RD[(kr < 8 ? kr : 8 + Math.floor((kr - 8) / 2)) % RD.length]; list.push({ cid: rc, lv: 0, j: 0, part: 7 }, { cid: rc, lv: 1, j: 0, part: 7 }); }
-  else while (list.length < 12) take(pick(rest.length ? rest : A), [1, 2, 3]);
+  // 독해는 11회차부터 조금씩: 1~10회차 0 · 11~15회차 지문 1편(2문제) · 16~20회차 2편(4문제) · 21회차부터 3편(6문제)
+  // 그만큼 한 문장 빈칸이 12 → 10 → 8 → 6문제로 줄어요 (글 속 빈칸 8문제는 그대로)
+  const WX = (window.ENG_MIX || {}).W || [];
+  const npass = t => t < 10 ? 0 : t < 15 ? 1 : t < 20 ? 2 : 3;
+  let ri = 0; for (let t = 0; t < k; t++) ri += npass(t);   // 지난 회차까지 나온 독해 지문 수 → 다음 지문부터 차례로
+  const rdPick = i => {   // i번째 독해 지문 (예전 회차별 순서 그대로)
+    if (WX.length && i % 3 === 2) { const w = WX[Math.floor(i / 3) % WX.length]; return [{ cid: w[0], lv: w[1][0], j: w[1][1], part: 7 }, { cid: w[0], lv: w[2][0], j: w[2][1], part: 7 }]; }
+    if (YD.length && i >= 8 && i % 2 === 1) { const yi = (i - 9) / 2, yc = u.byId[YD[yi % YD.length]].id, cyc = Math.floor(yi / YD.length) % 3, pr = [[0, 0, 1, 0], [0, 1, 1, 1], [2, 0, 3, 0]][cyc]; return [{ cid: yc, lv: pr[0], j: pr[1], part: 7 }, { cid: yc, lv: pr[2], j: pr[3], part: 7 }]; }
+    if (RD.length) { const rc = RD[(i < 8 ? i : 8 + Math.floor((i - 8) / 2)) % RD.length]; return [{ cid: rc, lv: 0, j: 0, part: 7 }, { cid: rc, lv: 1, j: 0, part: 7 }]; }
+    return null;
+  };
+  const rd = [], seenR = new Set();
+  for (let p = 0, i = ri; p < npass(k) && i < ri + 30; i++) { const g = rdPick(i); if (!g) break; const key = g.map(e => e.cid + e.lv + ':' + e.j).join('|'); if (seenR.has(key)) continue; seenR.add(key); rd.push(...g); p++; }
+  const G = 20 - 8 - rd.length;   // 한 문장 빈칸 수
+  while (list.length > G) { const fm = list.map(e => focus.includes(e.cid)), nf = fm.filter(x => !x).length; const i = fm.lastIndexOf(nf > 2 ? false : true); if (i < 0) break; list.splice(i, 1); }   // 줄일 때는 집중 문법 위주로 남기되 약점·복습 문제도 2개는 남겨요
+  while (list.length < G) take(pick(rest.length ? rest : A), [1, 2, 3]);
+  list.push(...rd);
   const P6 = [];
   ['B1', 'B2', 'B3'].forEach(b => { const n = u.pools[b][0].length; for (let j = 0; j < n; j++) P6.push([b, j]); });
   const es = P().es || {}, start = ((es.pp || 0) * 2) % P6.length;
