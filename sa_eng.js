@@ -1,1 +1,98 @@
-/* sa_eng: (작성 중) */
+/* sa_eng: 공통영어 조건 영작 서술형(스스로 채점) — 우리말 → 영어, <조건>(구문·단어 수) 체크, 채점 기준은 어법·단어 수·내용. 단어 수는 축약형(don't)을 1단어로 셈. */
+(function () {
+  KIT.sa('ce1-sent', {
+    A2: [['다음 우리말을 <조건>에 맞게 영작하시오.\n"이 수프는 맛이 이상하다."\n<조건> ① 감각동사 taste를 쓸 것 ② 2형식 문장으로 쓸 것 ③ 5단어 이내',
+      'This soup tastes strange.',
+      ['어법: 감각동사 taste 뒤에 형용사(strange)를 썼다 (strangely ×)', '어법: 주어가 3인칭 단수라 tastes로 썼다', '단어 수: 5단어 이내', '내용: "이 수프", "이상하다"를 모두 담았다']]],
+    A3: [['다음 우리말을 <조건>에 맞게 영작하시오.\n"그녀는 나에게 사진 몇 장을 보여 주었다."\n<조건> ① 동사 show를 쓸 것 ② 3형식 문장으로 쓸 것 ③ 7단어 이내',
+      'She showed some pictures to me.',
+      ['어법: 3형식으로 바꿀 때 전치사 to를 썼다 (show는 to)', '어법: 과거형 showed를 썼다', '단어 수: 7단어 이내', '내용: "사진 몇 장(some pictures)"을 담았다']]],
+    A4: [['다음 우리말을 <조건>에 맞게 영작하시오.\n"선생님은 우리가 일찍 오기를 원하셨다."\n<조건> ① want를 쓴 5형식 문장일 것 ② 8단어 이내',
+      'The teacher wanted us to come early.',
+      ['어법: want + 목적어 + to부정사(us to come)를 썼다', '어법: 목적어를 목적격 us로 썼다 (we ×)', '단어 수: 8단어 이내', '내용: 과거 시제(wanted)와 "일찍(early)"을 담았다']],
+      ['다음 우리말을 <조건>에 맞게 영작하시오.\n"그 슬픈 영화는 나를 울게 만들었다."\n<조건> ① 사역동사 make를 쓸 것 ② 6단어 이내',
+      'The sad movie made me cry.',
+      ['어법: make + 목적어 + 동사원형(me cry)을 썼다 (to cry ×, crying ×)', '어법: 과거형 made를 썼다', '단어 수: 6단어 이내', '내용: "슬픈 영화"를 담았다']]],
+    B1: [['다음 우리말을 <조건>에 맞게 영작하시오.\n"그 학생들 각자는 노트북을 한 대씩 가지고 있다."\n<조건> ① Each of로 시작할 것 ② 현재 시제 ③ 8단어 이내',
+      'Each of the students has a laptop.',
+      ['어법: Each of + 복수 명사(the students)를 썼다', '어법: 동사를 단수 has로 썼다 (have ×)', '단어 수: 8단어 이내', '내용: "노트북 한 대(a laptop)"를 담았다']]],
+    B2: [['다음 우리말을 <조건>에 맞게 영작하시오.\n"나는 3년 동안 서울에 살아 왔다."\n<조건> ① 현재완료를 쓸 것 ② 전치사 for를 쓸 것 ③ 9단어 이내',
+      'I have lived in Seoul for three years.',
+      ['어법: have + p.p.(have lived)를 썼다', '어법: 기간을 for three years로 썼다 (since ×)', '단어 수: 9단어 이내', '내용: 장소(in Seoul)를 담았다']]],
+    F: [['다음 우리말을 <조건>에 맞게 영작하시오.\n"상자 안의 책들은 나에게 너무 무겁다."\n<조건> ① 주어를 The books in the box로 할 것 ② 현재 시제 ③ 10단어 이내',
+      'The books in the box are too heavy for me.',
+      ['어법: 주어의 핵심어 books에 맞춰 are를 썼다 (is ×)', '어법: "너무"를 too로 썼다', '단어 수: 10단어 이내', '내용: "나에게(for me)"를 담았다']]]
+  });
+
+  KIT.sa('ce1-verbal', {
+    A1: [['다음 우리말을 <조건>에 맞게 영작하시오.\n"외국어를 배우는 것은 쉽지 않다."\n<조건> ① 가주어 It으로 시작할 것 ② to부정사를 쓸 것 ③ 9단어 이내',
+      'It is not easy to learn a foreign language.',
+      ['어법: 가주어 It + 진주어 to부정사(to learn) 구조를 썼다', '어법: 부정어 not의 위치가 바르다 (is not easy)', '단어 수: 9단어 이내', '내용: "외국어(a foreign language)"를 담았다']]],
+    A2: [['다음 우리말을 <조건>에 맞게 영작하시오.\n"그는 첫 버스를 타기 위해 일찍 일어났다."\n<조건> ① to부정사의 부사적 용법(목적)을 쓸 것 ② 9단어 이내',
+      'He got up early to catch the first bus.',
+      ['어법: 목적을 나타내는 to부정사(to catch)를 썼다', '어법: 과거 시제(got up 또는 woke up)를 썼다', '단어 수: 9단어 이내', '내용: "첫 버스(the first bus)"와 "일찍(early)"을 담았다']],
+      ['다음 우리말을 <조건>에 맞게 영작하시오.\n"나는 앉을 의자가 필요하다."\n<조건> ① to부정사의 형용사적 용법을 쓸 것 ② 동사 sit을 쓸 것 ③ 7단어 이내',
+      'I need a chair to sit on.',
+      ['어법: 명사 뒤에서 꾸미는 to부정사(a chair to sit)를 썼다', '어법: 전치사 on을 빠뜨리지 않았다 (sit on a chair)', '단어 수: 7단어 이내', '내용: "필요하다(need)"를 담았다']]],
+    A3: [['다음 우리말을 <조건>에 맞게 영작하시오.\n"잊지 말고 문을 잠가라."\n<조건> ① forget을 쓸 것 ② 부정 명령문으로 쓸 것 ③ 6단어 이내',
+      'Don\'t forget to lock the door.',
+      ['어법: 앞으로 할 일이므로 forget + to부정사(to lock)를 썼다 (locking ×)', '어법: 부정 명령문 Don\'t로 시작했다', '단어 수: 6단어 이내 (Don\'t는 1단어)', '내용: "문(the door)"을 담았다']],
+      ['다음 우리말을 <조건>에 맞게 영작하시오.\n"그녀는 저녁 식사 후에 피아노 치는 것을 즐긴다."\n<조건> ① enjoy를 쓸 것 ② 9단어 이내',
+      'She enjoys playing the piano after dinner.',
+      ['어법: enjoy 뒤에 동명사(playing)를 썼다 (to play ×)', '어법: 3인칭 단수 현재 enjoys를 썼다', '단어 수: 9단어 이내', '내용: "저녁 식사 후에(after dinner)"를 담았다']]],
+    B1: [['다음 우리말을 <조건>에 맞게 영작하시오.\n"벤치에 앉아 있는 소년은 내 남동생이다."\n<조건> ① 분사가 명사를 뒤에서 꾸미게 할 것 ② 관계대명사는 쓰지 말 것 ③ 10단어 이내',
+      'The boy sitting on the bench is my brother.',
+      ['어법: 현재분사구(sitting on the bench)가 The boy를 뒤에서 꾸민다', '어법: 문장의 동사 is를 빠뜨리지 않았다', '단어 수: 10단어 이내 (my younger brother도 가능)', '내용: 관계대명사 who를 쓰지 않았다']]],
+    B2: [['다음 우리말을 <조건>에 맞게 영작하시오.\n"음악을 들으면서 그는 숙제를 했다."\n<조건> ① 분사구문으로 시작할 것 ② 8단어 이내',
+      'Listening to music, he did his homework.',
+      ['어법: 분사구문 Listening to music을 썼다 (접속사·주어 생략)', '어법: listen 뒤에 to를 썼다', '단어 수: 8단어 이내', '내용: 주절에 과거 시제(did)를 썼다']]]
+  });
+
+  KIT.sa('ce2-adv', {
+    A1: [['다음 우리말을 <조건>에 맞게 영작하시오.\n"내가 지금 가장 원하는 것은 휴식이다."\n<조건> ① 관계대명사 what을 쓸 것 ② 9단어 이내',
+      'What I want most now is a rest.',
+      ['어법: 선행사 없이 What이 이끄는 명사절을 주어로 썼다 (The thing what ×)', '어법: 명사절 주어 뒤 동사를 단수 is로 썼다', '단어 수: 9단어 이내', '내용: "가장(most)"과 "휴식(a rest)"을 담았다']],
+      ['다음 우리말을 <조건>에 맞게 영작하시오.\n"그는 그 시험에 합격했는데, 그것은 모두를 놀라게 했다."\n<조건> ① 관계대명사 which를 쓸 것 ② 계속적 용법(콤마)을 쓸 것 ③ 8단어 이내',
+      'He passed the test, which surprised everyone.',
+      ['어법: 앞 문장 전체를 받는 계속적 용법 , which를 썼다 (, that ×)', '어법: which 뒤 동사를 surprised(과거)로 썼다', '단어 수: 8단어 이내 (the exam도 가능)', '내용: "모두(everyone)"를 담았다']]],
+    A2: [['다음 우리말을 <조건>에 맞게 영작하시오.\n"숙제를 끝낸 후에 나는 잠자리에 들었다."\n<조건> ① 완료 분사구문(Having + p.p.)으로 시작할 것 ② 8단어 이내',
+      'Having finished my homework, I went to bed.',
+      ['어법: 주절보다 앞선 일을 Having finished로 썼다', '어법: 주절을 과거 시제(went)로 썼다', '단어 수: 8단어 이내', '내용: "잠자리에 들다(go to bed)"를 바르게 썼다']]],
+    A3: [['다음 우리말을 <조건>에 맞게 영작하시오.\n"내가 어제 공원에서 만난 사람은 바로 Tom이었다."\n<조건> ① It ~ that 강조 구문을 쓸 것 ② 11단어 이내',
+      'It was Tom that I met in the park yesterday.',
+      ['어법: It was + 강조어(Tom) + that 구조를 썼다 (who도 가능)', '어법: 과거 일이므로 It was로 썼다', '단어 수: 11단어 이내', '내용: 장소(in the park)와 때(yesterday)를 담았다']],
+      ['다음 우리말을 <조건>에 맞게 영작하시오.\n"나는 그렇게 아름다운 노을을 본 적이 한 번도 없다."\n<조건> ① Never로 시작하는 도치 문장으로 쓸 것 ② 현재완료를 쓸 것 ③ 9단어 이내',
+      'Never have I seen such a beautiful sunset.',
+      ['어법: Never + 조동사(have) + 주어(I) 어순으로 도치했다', '어법: 현재완료 have seen을 썼다', '단어 수: 9단어 이내', '내용: such a beautiful sunset 어순이 바르다 (a such ×)']]],
+    A4: [['다음 우리말을 <조건>에 맞게 영작하시오.\n"내가 더 열심히 공부했더라면, 그 시험에 합격했을 텐데."\n<조건> ① If로 시작할 것 ② 과거 사실의 반대를 나타낼 것 ③ 11단어 이내',
+      'If I had studied harder, I would have passed the exam.',
+      ['어법: If절에 had + p.p.(had studied)를 썼다', '어법: 주절에 would have + p.p.(would have passed)를 썼다', '단어 수: 11단어 이내', '내용: "더 열심히(harder)"를 담았다']]],
+    A5: [['다음 우리말을 <조건>에 맞게 영작하시오.\n"그 다리는 지금 수리되고 있다."\n<조건> ① 진행형 수동태를 쓸 것 ② 동사 repair를 쓸 것 ③ 7단어 이내',
+      'The bridge is being repaired now.',
+      ['어법: be being + p.p.(is being repaired)를 썼다', '어법: 주어가 단수라 is를 썼다', '단어 수: 7단어 이내', '내용: "지금(now)"을 담았다']]],
+    A6: [['다음 우리말을 <조건>에 맞게 영작하시오.\n"연습을 더 많이 할수록 너는 더 잘하게 된다."\n<조건> ① The 비교급 ~, the 비교급 ~ 구문을 쓸 것 ② 9단어 이내',
+      'The more you practice, the better you become.',
+      ['어법: The more ~, the better ~ 구조를 썼다', '어법: 각 절에 주어와 동사(you practice / you become)를 갖추었다', '단어 수: 9단어 이내 (you get도 가능)', '내용: good의 비교급을 better로 썼다']]],
+    A7: [['다음 우리말을 <조건>에 맞게 영작하시오.\n"그가 거짓말을 했다는 사실이 나를 놀라게 했다."\n<조건> ① 동격의 that을 쓸 것 ② The fact로 시작할 것 ③ 7단어 이내',
+      'The fact that he lied surprised me.',
+      ['어법: The fact 뒤에 동격 that절(that he lied)을 썼다', '어법: 문장의 동사 surprised를 빠뜨리지 않았다', '단어 수: 7단어 이내', '내용: 과거 시제(lied, surprised)를 담았다']]]
+  });
+
+  KIT.sa('ce-school', {
+    S2: [['다음 우리말을 <조건>에 맞게 영작하시오.\n"이 성은 500년 전에 지어졌다."\n<조건> ① 수동태를 쓸 것 ② 동사 build를 쓸 것 ③ 8단어 이내',
+      'This castle was built 500 years ago.',
+      ['어법: be + p.p.(was built)를 썼다', '어법: build의 과거분사 built를 바르게 썼다', '단어 수: 8단어 이내 (500은 1단어)', '내용: "500년 전(500 years ago)"을 담았다']]],
+    S7: [['다음 우리말을 <조건>에 맞게 영작하시오.\n"나는 그가 내일 올지 궁금하다."\n<조건> ① whether를 쓸 것 ② 8단어 이내',
+      'I wonder whether he will come tomorrow.',
+      ['어법: wonder 뒤에 whether가 이끄는 명사절을 썼다', '어법: 명사절이므로 미래는 will come으로 썼다', '단어 수: 8단어 이내', '내용: 명사절 어순이 주어 + 동사(he will come)이다']]],
+    S8: [['다음 우리말을 <조건>에 맞게 영작하시오.\n"너는 그에게 사과했어야 했다."\n<조건> ① 과거에 하지 않은 일에 대한 후회를 나타내는 조동사 표현을 쓸 것 ② 동사 apologize를 쓸 것 ③ 7단어 이내',
+      'You should have apologized to him.',
+      ['어법: should have + p.p.(should have apologized)를 썼다', '어법: apologize 뒤에 to를 썼다', '단어 수: 7단어 이내', '내용: 사과할 대상(him)을 담았다']]],
+    S9: [['다음 우리말을 <조건>에 맞게 영작하시오.\n"이 가방은 저 가방보다 세 배 더 무겁다."\n<조건> ① 원급 비교 as ~ as를 쓸 것 ② 10단어 이내',
+      'This bag is three times as heavy as that one.',
+      ['어법: 배수사 + as + 원급 + as(three times as heavy as)를 썼다', '어법: as 사이에 원급 heavy를 썼다 (heavier ×)', '단어 수: 10단어 이내 (that one 또는 that bag)', '내용: 비교 대상(that one)을 담았다']]],
+    S12: [['다음 글에서 어법상 틀린 곳 두 군데를 찾아 고쳐 쓰고, 각각 고친 까닭을 우리말로 쓰시오.\n"Last weekend, I visited a museum which has many old paintings. One of the paintings were painted by a famous artist. I was so exciting that I took many photos."\n<조건> "틀린 말 → 고친 말: 까닭" 형식으로 쓸 것',
+      '① were → was: 주어의 핵심어가 One(하나)이므로 단수 동사 was를 써야 한다. ② exciting → excited: 내가 신이 난 감정을 느낀 것이므로 과거분사 excited를 써야 한다.',
+      ['were → was를 찾아 고쳤다', '까닭(주어 One of ~는 단수)을 썼다', 'exciting → excited를 찾아 고쳤다', '까닭(감정을 느끼는 사람은 과거분사)을 썼다']]]
+  });
+})();
