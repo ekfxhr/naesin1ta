@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <radialGradient id="ring" cx="50%" cy="50%" r="50%">
+      <stop offset="0.48" stop-color="#1a0500" stop-opacity="0"/>
+      <stop offset="0.56" stop-color="#ff9a2e"/>
+      <stop offset="0.66" stop-color="#e0560f"/>
+      <stop offset="0.86" stop-color="#5a1404" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#1a0500" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam" gradientUnits="userSpaceOnUse" x1="0" y1="285" x2="0" y2="410">
+      <stop offset="0" stop-color="#ffe9a0" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff2b0" stop-opacity="0.85"/>
+    </linearGradient>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e8e8e8"/></marker>
+  </defs>
+  <rect width="800" height="560" fill="#0b0b0f"/>
+  <!-- 뜨거운 가스 고리 -->
+  <circle cx="250" cy="285" r="200" fill="url(#ring)"/>
+  <!-- 아래쪽이 더 밝음 -->
+  <path d="M125,285 A125,125 0 0 0 375,285 L350,285 A100,100 0 0 1 150,285 z" fill="url(#beam)"/>
+  <!-- 그림자 -->
+  <circle cx="250" cy="285" r="100" fill="#140300"/>
+  <!-- 사건의 지평선(실제 크기, 그림자의 약 1/2.5) -->
+  <circle cx="250" cy="285" r="40" fill="#000" stroke="#7fb4ff" stroke-width="2" stroke-dasharray="6 5"/>
+
+  <g fill="#f2f2f2" font-size="28">
+    <line x1="462" y1="110" x2="278" y2="262" stroke="#e8e8e8" stroke-width="2" marker-end="url(#ar)"/>
+    <line x1="462" y1="210" x2="330" y2="252" stroke="#e8e8e8" stroke-width="2" marker-end="url(#ar)"/>
+    <line x1="462" y1="310" x2="390" y2="300" stroke="#e8e8e8" stroke-width="2" marker-end="url(#ar)"/>
+    <line x1="462" y1="410" x2="300" y2="398" stroke="#e8e8e8" stroke-width="2" marker-end="url(#ar)"/>
+                        <text x="470" y="112" font-weight="700" fill="#9cc4ff">사건의 지평선</text>
+    <text x="470" y="144" font-size="20" fill="#cfcfcf">빛도 못 빠져나오는 경계</text>
+
+        <text x="470" y="212" font-weight="700">검은 그림자</text>
+    <text x="470" y="244" font-size="20" fill="#cfcfcf">지평선의 약 2.5배 크기</text>
+
+        <text x="470" y="312" font-weight="700" fill="#ffb15c">빛나는 고리</text>
+    <text x="470" y="344" font-size="20" fill="#cfcfcf">둘레를 도는 뜨거운 가스</text>
+
+        <text x="470" y="412" font-weight="700" fill="#fff2b0">더 밝은 아래쪽</text>
+    <text x="470" y="444" font-size="20" fill="#cfcfcf">가스가 지구 쪽으로 오는 곳</text>
+  </g>
+  <text x="24" y="535" font-size="19" fill="#9a9a9a">개념도 · 블랙홀은 안 보이고, 둘레의 빛으로 자리를 알아요</text>
+</svg>
