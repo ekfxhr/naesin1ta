@@ -64,7 +64,7 @@ KIT.more('ce1-sent', {
     [['The flowers in the garden ______ beautiful.', ['look', 'looks', 'looking', 'to look'], ['핵심 주어 The **flowers**(복수) + 감각동사 → look', '보어 beautiful(형용사)', '[[2]] 주어 flowers는 복수 · [[3]] looking만으로는 동사 불가 · [[4]] to look은 동사 역할 불가']],
      ['I heard the baby ______.', ['cry', 'to cry', 'cried', 'cries'], ['지각동사 hear + 목적어 + **동사원형**', '[[2]] 지각동사는 to부정사 불가 · [[3]] 아기가 우는 것이라 p.p. 불가 · [[4]] 보어 자리에 cries는 못 와요']]],
     [['She has studied English ______ she was ten.', ['since', 'for', 'ago', 'during'], ['현재완료 + **since** + 과거 시점(그때부터)', 'for는 기간(for five years)', '[[2]] for 뒤엔 기간이 와요 · [[3]] ago는 접속사로 못 써요 · [[4]] during 뒤엔 명사가 와요']],
-     ['어법상 옳은 것은?', ['He gave a present to her.', 'He gave to her a present.', 'He gave a present for her.', 'He gave a present her.'], ['4형식 → 3형식: give + 직접목적어 + **to** + 간접목적어', '[[2]] to her를 a present 앞에 두면 틀려요 · [[3]] give는 for가 아니라 to · [[4]] 전치사 없이 a present her는 틀린 어순']]],
+     ['어법상 옳은 것은?', ['He gave a present to her.', 'He gave to her a present.', 'He gave for her a present.', 'He gave a present her.'], ['4형식 → 3형식: give + 직접목적어 + **to** + 간접목적어', '[[2]] to her를 a present 앞에 두면 틀려요 · [[3]] give는 for가 아니라 to이고, 전치사구가 목적어 앞에 와서 틀려요 · [[4]] 전치사 없이 a present her는 틀린 어순']]],
     [['The teacher had us ______ our names on the paper.', ['write', 'to write', 'written', 'wrote'], ['사역동사 **have** + 목적어(사람) + **동사원형**', '[[2]] 사역동사 have는 to부정사 불가 · [[3]] 우리가 쓰는 것이라 p.p. 불가 · [[4]] 보어 자리에 과거형은 못 와요']],
      ['Each of the students ______ to finish the test in an hour.', ['has', 'have', 'are', 'were'], ['**Each of** + 복수 명사 → 단수 → has', '[[2]] Each of는 단수 동사 · [[3]] 복수형 are는 불가 · [[4]] 복수형 were는 불가']]],
     [['어법상 **틀린** 것은?', ['I have seen him yesterday.', 'The cake smells sweet.', 'She made me laugh.', 'Every student has a book.'], ['yesterday(분명한 과거)와 현재완료는 함께 쓸 수 없어요 → I **saw** him yesterday.', '[[2]] smell + 형용사 sweet 옳음 · [[3]] make + 목적어 + 동사원형 옳음 · [[4]] every + has 옳음']],
@@ -110,7 +110,7 @@ KIT.more('ce1-verbal', {
      ['We were ______ by his speech. (감동받았다)', ['moved', 'moving', 'move', 'moves'], ['우리가 감동을 **받음** → p.p.', '[[2]] moving은 감동을 주는 쪽 · [[3]] 동사원형은 be 뒤에 불가 · [[4]] 3인칭 단수형은 be 뒤에 불가']]],
     [['The man ______ by the dog is in the hospital.', ['bitten', 'biting', 'bit', 'bites'], ['남자가 개에게 물"린" 것(수동) → **bitten**', '[[2]] 남자가 무는 게 아니에요 · [[3]] 과거형은 동사가 둘이 돼요 · [[4]] 동사가 is와 둘이 돼요']],
      ['Do you know the girl ______ with Jisu?', ['talking', 'talked', 'talks', 'talk'], ['소녀가 이야기하고 있음(능동) → **talking**', '[[2]] talked(p.p.)는 수동이라 안 맞아요 · [[3]] 동사가 know와 이어져 둘이 돼요 · [[4]] 동사원형은 명사를 못 꾸며요']]],
-    [['어법상 **틀린** 것은?', ['I was boring during the class.', 'The class was boring.', 'I was bored during the class.', 'The boring class finally ended.'], ['내가 지루함을 **느낀** 것 → I was **bored**.', 'I was boring은 "내가 (남을) 지루하게 하는 사람이었다"는 뜻이 돼요.', '[[2]] 수업이 지루함을 줌 → boring 옳음 · [[3]] 내가 지루함을 느낌 → bored 옳음 · [[4]] 지루하게 하는 수업 → boring 옳음']],
+    [['어법상 **틀린** 것은?', ['The movie was so bored that I fell asleep.', 'The class was boring.', 'I was bored during the class.', 'The boring class finally ended.'], ['영화가 지루함을 **주는** 것 → The movie was so **boring**.', 'bored는 사람이 지루함을 **느낄** 때 써요(I was bored).', '[[2]] 수업이 지루함을 줌 → boring 옳음 · [[3]] 내가 지루함을 느낌 → bored 옳음 · [[4]] 지루하게 하는 수업 → boring 옳음']],
      ['He kept me ______ for an hour.', ['waiting', 'waited', 'wait', 'to wait'], ['keep + 목적어 + **-ing**: 목적어를 계속 ~하게 두다', '내가 기다리는 것(능동) → waiting', '[[2]] 내가 기다림을 당하는 게 아니에요 · [[3]] keep은 동사원형 보어 불가 · [[4]] keep은 to부정사 보어 불가']]]
   ],
   B2: [
