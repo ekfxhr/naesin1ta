@@ -11,7 +11,9 @@
     else if (ch.every(x => /^\d+개$/.test(x))) ch = ch.slice().sort((x, y) => parseInt(x) - parseInt(y));   // 개수 보기는 작은 수부터
     // 해설 속 [[n]] = 원래 n번째 보기 → 섞인 뒤 실제 화면 번호(①~⑤)로 바꿔요
     const ON = '①②③④⑤', st = (steps || []).map(s => typeof s === 'string' ? s.replace(/\[\[([1-5])\]\]/g, (m, k) => { const i = ch.indexOf(ans[k - 1]); return i < 0 ? m : ON[i]; }) : s);
-    return { q, t: 'mc', ch, a: ch.indexOf(ans[0]), steps: st };
+    // 오답 이유 줄('② … · ④ …')은 화면 번호 순서로 정렬
+    const st2 = st.map(x => { if (typeof x !== 'string' || !x.includes(' · ')) return x; const sg = x.split(' · '); return sg.every(g => /^[①-⑤]/.test(g)) ? sg.sort((p, q2) => ON.indexOf(p[0]) - ON.indexOf(q2[0])).join(' · ') : x; });
+    return { q, t: 'mc', ch, a: ch.indexOf(ans[0]), steps: st2 };
   }
   function unit(id, title, lines, list) {
     const C = list.map(c => {
