@@ -125,6 +125,7 @@
      @@line:제목;x=값;x=값/값;단위=℃;범례=A/B@@       → 꺾은선그래프 */
   const TBL = body => { const rows = body.split(';').map(r => r.split('|'));
     return '<span class="dtbw"><table class="dtb"><thead><tr>' + rows[0].map(c => '<th>' + c + '</th>').join('') + '</tr></thead><tbody>' + rows.slice(1).map(r => '<tr>' + r.map(c => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></span>'; };
+  const niceT = (a, b) => { const r = b - a, st0 = Math.pow(10, Math.floor(Math.log10(r / 3 || 1))), st = [1, 2, 2.5, 5, 10].map(k => k * st0).find(k => r / k <= 4) || st0 * 10, out = []; for (let v = Math.ceil(a / st) * st; v <= b + 1e-9; v += st) out.push(+v.toFixed(6)); return out; };   // 둥근 눈금
   const CHART = (kind, body) => {
     const parts = body.split(';'), title = parts[0], opt = {}, pts = [];
     parts.slice(1).forEach(p => { const i = p.lastIndexOf('='); if (i < 0) return; const k = p.slice(0, i).trim(), v = p.slice(i + 1).trim(); if (k === '단위' || k === '범례') opt[k] = v; else pts.push([k, v.split('/').map(Number)]); });
@@ -133,12 +134,12 @@
     const W = 320, H = 170, L = 34, B = 132, T = 16, top = mx === mn ? mx + 1 : mx, sc = v => B - (v - mn) / (top - mn) * (B - T), bw = (W - L - 8) / Math.max(1, pts.length), col = ['var(--A)', 'var(--B)', 'var(--C)'];
     const unit = opt['단위'] || '', leg = (opt['범례'] || '').split('/').filter(Boolean);
     let g = '<line x1="' + L + '" x2="' + (W - 4) + '" y1="' + sc(kind === 'line' ? mn : 0).toFixed(1) + '" y2="' + sc(kind === 'line' ? mn : 0).toFixed(1) + '" class="dax"/>';
-    (kind === 'line' ? [hi, lo, (hi + lo) / 2] : [mx, mn !== 0 ? mn : null, (mx + mn) / 2]).filter((v, i, A) => v != null && A.indexOf(v) === i).forEach(v => { g += '<text class="dyl" x="' + (L - 4) + '" y="' + (sc(v) + 4).toFixed(1) + '">' + (+v.toFixed(1)) + '</text><line x1="' + L + '" x2="' + (W - 4) + '" y1="' + sc(v).toFixed(1) + '" y2="' + sc(v).toFixed(1) + '" class="dgl"/>'; });
+    (kind === 'line' ? niceT(mn, mx) : [mx, mn !== 0 ? mn : null, (mx + mn) / 2]).filter((v, i, A) => v != null && A.indexOf(v) === i).forEach(v => { g += '<text class="dyl" x="' + (L - 4) + '" y="' + (sc(v) + 4).toFixed(1) + '">' + (+v.toFixed(1)) + '</text><line x1="' + L + '" x2="' + (W - 4) + '" y1="' + sc(v).toFixed(1) + '" y2="' + sc(v).toFixed(1) + '" class="dgl"/>'; });
     pts.forEach((p, i) => { const cx = L + bw * i + bw / 2; g += '<text class="dxl" x="' + cx.toFixed(1) + '" y="' + (B + 14) + '">' + p[0] + '</text>';
       if (kind === 'bar') p[1].forEach((v, j) => { const w = Math.min(26, bw * 0.7 / ns), x = cx - w * ns / 2 + j * w, y0 = sc(Math.max(v, 0)), y1 = sc(Math.min(v, 0));
         g += '<rect x="' + x.toFixed(1) + '" y="' + y0.toFixed(1) + '" width="' + (w - 2).toFixed(1) + '" height="' + Math.max(0, y1 - y0).toFixed(1) + '" style="fill:' + col[j % 3] + '"/><text class="dvl" x="' + (x + w / 2 - 1).toFixed(1) + '" y="' + (y0 - 3).toFixed(1) + '">' + v + '</text>'; }); });
     if (kind === 'line') for (let j = 0; j < ns; j++) { const xy = pts.map((p, i) => [L + bw * i + bw / 2, p[1][j]]).filter(q => !isNaN(q[1]));
-      g += '<polyline class="dln" style="stroke:' + col[j % 3] + '" points="' + xy.map(q => q[0].toFixed(1) + ',' + sc(q[1]).toFixed(1)).join(' ') + '"/>' + xy.map(q => '<circle cx="' + q[0].toFixed(1) + '" cy="' + sc(q[1]).toFixed(1) + '" r="3" style="fill:' + col[j % 3] + '"/><text class="dvl" x="' + q[0].toFixed(1) + '" y="' + (sc(q[1]) - 6).toFixed(1) + '">' + q[1] + '</text>').join(''); }
+      g += '<polyline class="dln" style="stroke:' + col[j % 3] + '" points="' + xy.map(q => q[0].toFixed(1) + ',' + sc(q[1]).toFixed(1)).join(' ') + '"/>' + xy.map(q => '<circle cx="' + q[0].toFixed(1) + '" cy="' + sc(q[1]).toFixed(1) + '" r="3" style="fill:' + col[j % 3] + '"/>' + (ns > 1 && q[1] === 0 ? '' : '<text class="dvl" x="' + q[0].toFixed(1) + '" y="' + (sc(q[1]) - 6).toFixed(1) + '">' + q[1] + '</text>')).join(''); }
     return '<span class="dch"><b class="dct">' + title + (unit ? ' <small>(단위: ' + unit + ')</small>' : '') + '</b><svg viewBox="0 0 ' + W + ' ' + (H - 6) + '" role="img" aria-label="' + title + '">' + g + '</svg>' +
       (leg.length > 1 ? '<span class="dlg">' + leg.map((t, j) => '<i style="background:' + col[j % 3] + '"></i>' + t).join('') + '</span>' : '') + '</span>'; };
   root.RICHX = s => s

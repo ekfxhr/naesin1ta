@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head><script>(function(){var V='20261129202440';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='vreload_'+t;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+t+location.hash);}}}).catch(function(){});}catch(e){}})();</script>
+<head><script>(function(){var V='20261129203009';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='vreload_'+t;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+t+location.hash);}}}).catch(function(){});}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>내신1타강사</title>
@@ -33,7 +33,7 @@ h1{font-size:clamp(34px,5vw,50px);text-wrap:balance}
 .exbar{position:sticky;top:0;z-index:6;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);padding:10px 2px;border-bottom:2px solid var(--rule);margin-bottom:10px}.exbar b{font-size:16px}.ext{font-family:'Do Hyeon','IBM Plex Sans KR',sans-serif;font-size:26px;font-variant-numeric:tabular-nums;color:var(--A);min-width:76px;text-align:right}.ext.warn{color:#d13b3b}
 .exg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.exg button{width:38px;height:38px;border-radius:10px;border:1.5px solid var(--rule);background:var(--card);color:inherit;font:inherit;font-size:14px;cursor:pointer}.exg button.on{background:light-dark(#dbe6ff,#24345a);border-color:var(--A)}.exg button.cur{outline:3px solid var(--A);outline-offset:1px}
 .ch button.pick{border-color:var(--A);background:light-dark(#e6eeff,#1f2c4a);box-shadow:inset 0 0 0 1.5px var(--A)}.rc.ex{background:light-dark(#1f2937,#0f1520);color:#fff}.qnav{justify-content:space-between;align-items:center}
-.exr.ok{border-left:5px solid #2f9e5b}.exr.no{border-left:5px solid #d13b3b}.exo{margin:6px 0 10px;padding-left:22px}.exo li{margin:3px 0}.exo li.r{color:#2f9e5b;font-weight:700}.exo li.w{color:#d13b3b;text-decoration:line-through}
+.exr.ok{box-shadow:inset 5px 0 0 #2f9e5b}.exr.no{box-shadow:inset 5px 0 0 #d13b3b}.exo{margin:6px 0 10px;padding-left:22px}.exo li{margin:3px 0}.exo li.r{color:#2f9e5b;font-weight:700}.exo li.w{color:#d13b3b;text-decoration:line-through}
 b.hl{color:light-dark(#b45309,#ffd43b)}
 .stmsg.retry{background:light-dark(#fdeee2,#3a2617);color:light-dark(#a24a12,#f0a46b)}.stmsg{background:light-dark(#e3f6ea,#173323);color:light-dark(#1f7a45,#7fe0a6);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:700;margin-bottom:10px}
 .qof{font-size:.55em;color:var(--soft);font-weight:400}
@@ -169,7 +169,7 @@ button.un i{background:var(--A);color:#fff}
 .lgn{max-width:420px;margin:12vh auto 0;padding:0 16px}.lgn .brand{margin-bottom:12px}.lgn h2{margin:0 0 6px}.gbtn{width:100%;margin:10px 0}.pnote{margin:0 0 6px;font-size:12.5px;color:var(--soft);background:#f3f6fb;border-radius:8px;padding:4px 8px}.bkm{display:flex;gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap}.bkm select{flex:1;min-width:160px;padding:6px;border-radius:8px}
 .dq .bar{height:8px;border-radius:4px;background:#e6ebf2;overflow:hidden;margin:6px 0}.dq .bar i{display:block;height:100%;background:var(--A)}.dq h3{margin:0}.fin .cf{font-size:40px;text-align:center}
 .rcel{text-align:center;border:2px solid #f3c24c;background:#fffaf0}.rcel .cf{font-size:40px}.rcel h2{margin:4px 0}.rcel1{width:100%;text-align:center;margin:0 0 6px;font-weight:600}
-.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 10px}.tier{border:1.5px solid var(--rule);background:var(--card);border-radius:12px;padding:8px 6px;text-align:left;display:grid;gap:3px;font:inherit;color:inherit}.tier[aria-pressed=true]{border-color:#2856b8;background:#f1f6ff}.tier b{font-size:14px}.tier b i{display:inline-block;font-style:normal;font-size:10px;background:#2856b8;color:#fff;border-radius:6px;padding:0 5px;vertical-align:2px;white-space:nowrap}.tier b{white-space:nowrap}.tier{padding:8px 5px}.tier small{font-size:11px;color:var(--soft);line-height:1.3}.tier .bar{display:block;height:5px;border-radius:3px;background:#e6ebf2;overflow:hidden}.tier .bar i{display:block;height:100%;background:#2856b8}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 10px}.tier{border:1.5px solid var(--rule);background:var(--card);border-radius:12px;padding:8px 6px;text-align:left;display:grid;gap:3px;font:inherit;color:inherit}.tier[aria-pressed=true]{border-color:var(--A);background:color-mix(in srgb,var(--A) 10%,var(--card))}.tier b{font-size:14px}.tier b i{display:inline-block;font-style:normal;font-size:10px;background:#2856b8;color:#fff;border-radius:6px;padding:0 5px;vertical-align:2px;white-space:nowrap}.tier b{white-space:nowrap}.tier{padding:8px 5px}.tier small{font-size:11px;color:var(--soft);line-height:1.3}.tier .bar{display:block;height:5px;border-radius:3px;background:#e6ebf2;overflow:hidden}.tier .bar i{display:block;height:100%;background:#2856b8}
 .mcsb{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}.mcsb .chip{padding:7px 0;white-space:nowrap;text-align:center;min-width:0}.mcrng .who{margin-top:6px}.mcus{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px}.mcus .gl{width:100%;font-size:12px;color:var(--soft);margin-top:4px}.mcli{position:relative;padding-right:46px}.mcli small{color:var(--soft);font-size:12px}.mcli small .ok{color:var(--ok);font-style:normal}.mcli .f{font-weight:700;margin-top:3px}.mcli .b{margin-top:3px;color:var(--soft)}
 .mcard{display:grid;align-content:center;justify-items:center;gap:10px;min-height:260px;width:100%;text-align:center;font:inherit;color:inherit;border:2px solid var(--rule);cursor:pointer}.mcard small{color:var(--soft);font-size:12px}.mcard .f{font-size:21px;font-weight:700;line-height:1.45}.mcard.on{border-color:var(--A)}.mcard .b{font-size:18px;line-height:1.5;color:var(--A);font-weight:600}.mcard .warn{color:var(--no)}.mcab{justify-content:center}.mcab .btn{min-width:130px}.mcqf{font-size:19px;font-weight:700;margin:6px 0 10px;line-height:1.45}.rvh{font-size:20px;margin:4px 0 10px}.rvh small{display:block;font-size:13px;color:var(--soft);font-weight:400}.mnh{margin:14px 0 6px;font-size:16px}
 .wtag{font-size:11px;padding:1px 7px;border-radius:9px;background:var(--bg2,#eef2f7);color:var(--soft);white-space:nowrap}.wtag.cs{background:#e6f0ff;color:#2856b8}.wtag.pb{background:#eaf6ec;color:#2b7a3d}.wcur{border-left:4px solid #2856b8}.wcur .bar{height:8px;border-radius:4px;background:#e6ebf2;overflow:hidden;margin:8px 0}.wcur .bar i{display:block;height:100%;background:#2856b8}.wcur h3{margin:0 0 4px;font-size:16px}
@@ -360,6 +360,16 @@ h1,h2,h3,.hi,.done h2,.res h1{word-break:keep-all}
 .sarb{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;margin:6px 0;padding:10px;border:1px solid var(--rule);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
 .sarb .sart{flex:1;min-width:0}.sarb .sck{flex:none;width:22px;height:22px;border:1.5px solid var(--soft);border-radius:6px;display:grid;place-items:center;font-weight:700}.sarb.on{border-color:var(--ok)}.sarb.on .sck{background:var(--ok);border-color:var(--ok);color:#fff}
 .safb{margin:10px 0;font-weight:700}.sah{margin:6px 0}
+
+/* 최종 점검 반영 */
+body{word-break:keep-all;overflow-wrap:anywhere}
+.tier .bar{background:var(--rule)}
+.akv b{white-space:nowrap}.akv em{white-space:nowrap}
+.ptb{table-layout:fixed;width:100%}.ptb td,.ptb th{overflow-wrap:anywhere}.ptb td.r small{display:block}.ptb th:first-child,.ptb td:first-child{width:22%}
+.dtb{width:100%}.dtb td:first-child,.dtb th:first-child{white-space:nowrap}.dtb th{font-size:12.5px}
+.awt .btn.sm{white-space:nowrap;min-width:64px}
+.card+.card{margin-top:10px}
+.ptf{color:var(--A);text-shadow:0 0 6px var(--card),0 0 2px var(--card)}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -368,162 +378,162 @@ h1,h2,h3,.hi,.done h2,.res h1{word-break:keep-all}
 <body>
 <main class="wrap" id="app"><p>불러오는 중…</p></main>
 <script>window.JO = (n, a, b) => ([2, 4, 5, 9].includes(Math.abs(Math.round(+n)) % 10) ? b : a);   /* 숫자 뒤 조사: JO(4, '이', '가') → 가 */</script>
-<script src="josa.js?v=20261129202440"></script>
-<script src="bank.js?v=20261129202440"></script>
-<script src="geo.js?v=20261129202440"></script>
-<script src="eq.js?v=20261129202440"></script>
-<script src="found.js?v=20261129202440"></script>
-<script src="found2.js?v=20261129202440"></script>
-<script src="geo2.js?v=20261129202440"></script>
-<script src="set2.js?v=20261129202440"></script>
-<script src="fn2.js?v=20261129202440"></script>
-<script src="cnt.js?v=20261129202440"></script>
-<script src="mat.js?v=20261129202440"></script>
-<script src="alg.js?v=20261129202440"></script>
-<script src="calc.js?v=20261129202440"></script>
-<script src="pstat.js?v=20261129202440"></script>
-<script src="kit.js?v=20261129202440"></script>
-<script src="read.js?v=20261129202440"></script>
-<script src="figs.js?v=20261129202440"></script>
-<script src="sci1.js?v=20261129202440"></script>
-<script src="eng1.js?v=20261129202440"></script>
-<script src="kor1.js?v=20261129202440"></script>
-<script src="sci2.js?v=20261129202440"></script>
-<script src="eng2.js?v=20261129202440"></script>
-<script src="kor2.js?v=20261129202440"></script>
-<script src="sci3.js?v=20261129202440"></script>
-<script src="sci4.js?v=20261129202440"></script>
-<script src="sci5.js?v=20261129202440"></script>
-<script src="fsci.js?v=20261129202440"></script>
-<script src="fsci2.js?v=20261129202440"></script>
-<script src="fsread.js?v=20261129202440"></script>
-<script src="eng3.js?v=20261129202440"></script>
-<script src="more_eng.js?v=20261129202440"></script>
-<script src="more_kor.js?v=20261129202440"></script>
-<script src="more_sci.js?v=20261129202440"></script>
-<script src="more_sci2.js?v=20261129202440"></script>
-<script src="more_sci3.js?v=20261129202440"></script>
-<script src="more_eng2.js?v=20261129202440"></script>
-<script src="memo.js?v=20261129202440"></script>
-<script src="mcq_sh.js?v=20261129202440"></script>
-<script src="mcq_sci1.js?v=20261129202440"></script>
-<script src="mcq_sci2.js?v=20261129202440"></script>
-<script src="mcq_sci3.js?v=20261129202440"></script>
-<script src="mcq_kor.js?v=20261129202440"></script>
-<script src="mcx_sh.js?v=20261129202440"></script>
-<script src="mcx_sci.js?v=20261129202440"></script>
-<script src="deep_kor.js?v=20261129202440"></script>
-<script src="deep_sci.js?v=20261129202440"></script>
-<script src="deep_sci2.js?v=20261129202440"></script>
-<script src="deep_fs.js?v=20261129202440"></script>
-<script src="fdread.js?v=20261129202440"></script>
-<script src="deep_eng.js?v=20261129202440"></script>
-<script src="kread2.js?v=20261129202440"></script>
-<script src="kread.js?v=20261129202440"></script>
-<script src="plain_kor.js?v=20261129202440"></script>
-<script src="plain_eng.js?v=20261129202440"></script>
-<script src="plain_sci.js?v=20261129202440"></script>
-<script src="plain_math.js?v=20261129202440"></script>
-<script src="plain2_math.js?v=20261129202440"></script>
-<script src="plain2_sci.js?v=20261129202440"></script>
-<script src="plain2_lang.js?v=20261129202440"></script>
-<script src="sci6.js?v=20261129202440"></script>
-<script src="phy1.js?v=20261129202440"></script>
-<script src="phy2.js?v=20261129202440"></script>
-<script src="phy3.js?v=20261129202440"></script>
-<script src="phy_read.js?v=20261129202440"></script>
-<script src="chem1.js?v=20261129202440"></script>
-<script src="chem2.js?v=20261129202440"></script>
-<script src="chem3.js?v=20261129202440"></script>
-<script src="chem_read.js?v=20261129202440"></script>
-<script src="bio1.js?v=20261129202440"></script>
-<script src="bio2.js?v=20261129202440"></script>
-<script src="bio3.js?v=20261129202440"></script>
-<script src="bio_read.js?v=20261129202440"></script>
-<script src="earth1.js?v=20261129202440"></script>
-<script src="earth2.js?v=20261129202440"></script>
-<script src="earth3.js?v=20261129202440"></script>
-<script src="earth_read.js?v=20261129202440"></script>
-<script src="kor_ck2.js?v=20261129202440"></script>
-<script src="kor_ck2read.js?v=20261129202440"></script>
-<script src="kh_lang.js?v=20261129202440"></script>
-<script src="kh_speech.js?v=20261129202440"></script>
-<script src="dw.js?v=20261129202440"></script>
-<script src="lit.js?v=20261129202440"></script>
-<script src="k2_read.js?v=20261129202440"></script>
-<script src="memo_new.js?v=20261129202440"></script>
-<script src="kor_comm.js?v=20261129202440"></script>
-<script src="eng_ce2.js?v=20261129202440"></script>
-<script src="eng_school.js?v=20261129202440"></script>
-<script src="eng_school2.js?v=20261129202440"></script>
-<script src="eng_ce2read.js?v=20261129202440"></script>
-<script src="e1gram.js?v=20261129202440"></script>
-<script src="e1read.js?v=20261129202440"></script>
-<script src="e1_read.js?v=20261129202440"></script>
-<script src="e2read.js?v=20261129202440"></script>
-<script src="erw.js?v=20261129202440"></script>
-<script src="e2_read.js?v=20261129202440"></script>
-<script src="eng_mix.js?v=20261129202440"></script>
-<script src="alg_read.js?v=20261129202440"></script>
-<script src="calc_read.js?v=20261129202440"></script>
-<script src="pstat_read.js?v=20261129202440"></script>
-<script src="score.js?v=20261129202440"></script>
-<script src="artmap.js?v=20261129202440"></script>
-<script src="pyth.js?v=20261129202440"></script>
-<script src="voc.js?v=20261129202440"></script>
-<script src="voc_rd.js?v=20261129202440"></script>
-<script src="voc_e12.js?v=20261129202440"></script>
-<script src="voc_c2.js?v=20261129202440"></script>
-<script src="voc_cs.js?v=20261129202440"></script>
-<script src="voc_rg.js?v=20261129202440"></script>
-<script src="voc_words.js?v=20261129202440"></script>
-<script src="wl.js?v=20261129202440"></script>
-<script src="voc_k_rd.js?v=20261129202440"></script>
-<script src="voc_k_lit.js?v=20261129202440"></script>
-<script src="voc_k_c1.js?v=20261129202440"></script>
-<script src="voc_k_c2.js?v=20261129202440"></script>
-<script src="gal_kit.js?v=20261129202440"></script>
-<script src="gal_poly.js?v=20261129202440"></script>
-<script src="gal_quad.js?v=20261129202440"></script>
-<script src="gal_line.js?v=20261129202440"></script>
-<script src="gal_circ.js?v=20261129202440"></script>
-<script src="gal_trig.js?v=20261129202440"></script>
-<script src="gal_real.js?v=20261129202440"></script>
-<script src="rd_art.js?v=20261129202440"></script>
-<script src="rd_soc.js?v=20261129202440"></script>
-<script src="rd_cult.js?v=20261129202440"></script>
-<script src="rd_cult2.js?v=20261129202440"></script>
-<script src="rd_eng.js?v=20261129202440"></script>
-<script src="rd_kor.js?v=20261129202440"></script>
+<script src="josa.js?v=20261129203009"></script>
+<script src="bank.js?v=20261129203009"></script>
+<script src="geo.js?v=20261129203009"></script>
+<script src="eq.js?v=20261129203009"></script>
+<script src="found.js?v=20261129203009"></script>
+<script src="found2.js?v=20261129203009"></script>
+<script src="geo2.js?v=20261129203009"></script>
+<script src="set2.js?v=20261129203009"></script>
+<script src="fn2.js?v=20261129203009"></script>
+<script src="cnt.js?v=20261129203009"></script>
+<script src="mat.js?v=20261129203009"></script>
+<script src="alg.js?v=20261129203009"></script>
+<script src="calc.js?v=20261129203009"></script>
+<script src="pstat.js?v=20261129203009"></script>
+<script src="kit.js?v=20261129203009"></script>
+<script src="read.js?v=20261129203009"></script>
+<script src="figs.js?v=20261129203009"></script>
+<script src="sci1.js?v=20261129203009"></script>
+<script src="eng1.js?v=20261129203009"></script>
+<script src="kor1.js?v=20261129203009"></script>
+<script src="sci2.js?v=20261129203009"></script>
+<script src="eng2.js?v=20261129203009"></script>
+<script src="kor2.js?v=20261129203009"></script>
+<script src="sci3.js?v=20261129203009"></script>
+<script src="sci4.js?v=20261129203009"></script>
+<script src="sci5.js?v=20261129203009"></script>
+<script src="fsci.js?v=20261129203009"></script>
+<script src="fsci2.js?v=20261129203009"></script>
+<script src="fsread.js?v=20261129203009"></script>
+<script src="eng3.js?v=20261129203009"></script>
+<script src="more_eng.js?v=20261129203009"></script>
+<script src="more_kor.js?v=20261129203009"></script>
+<script src="more_sci.js?v=20261129203009"></script>
+<script src="more_sci2.js?v=20261129203009"></script>
+<script src="more_sci3.js?v=20261129203009"></script>
+<script src="more_eng2.js?v=20261129203009"></script>
+<script src="memo.js?v=20261129203009"></script>
+<script src="mcq_sh.js?v=20261129203009"></script>
+<script src="mcq_sci1.js?v=20261129203009"></script>
+<script src="mcq_sci2.js?v=20261129203009"></script>
+<script src="mcq_sci3.js?v=20261129203009"></script>
+<script src="mcq_kor.js?v=20261129203009"></script>
+<script src="mcx_sh.js?v=20261129203009"></script>
+<script src="mcx_sci.js?v=20261129203009"></script>
+<script src="deep_kor.js?v=20261129203009"></script>
+<script src="deep_sci.js?v=20261129203009"></script>
+<script src="deep_sci2.js?v=20261129203009"></script>
+<script src="deep_fs.js?v=20261129203009"></script>
+<script src="fdread.js?v=20261129203009"></script>
+<script src="deep_eng.js?v=20261129203009"></script>
+<script src="kread2.js?v=20261129203009"></script>
+<script src="kread.js?v=20261129203009"></script>
+<script src="plain_kor.js?v=20261129203009"></script>
+<script src="plain_eng.js?v=20261129203009"></script>
+<script src="plain_sci.js?v=20261129203009"></script>
+<script src="plain_math.js?v=20261129203009"></script>
+<script src="plain2_math.js?v=20261129203009"></script>
+<script src="plain2_sci.js?v=20261129203009"></script>
+<script src="plain2_lang.js?v=20261129203009"></script>
+<script src="sci6.js?v=20261129203009"></script>
+<script src="phy1.js?v=20261129203009"></script>
+<script src="phy2.js?v=20261129203009"></script>
+<script src="phy3.js?v=20261129203009"></script>
+<script src="phy_read.js?v=20261129203009"></script>
+<script src="chem1.js?v=20261129203009"></script>
+<script src="chem2.js?v=20261129203009"></script>
+<script src="chem3.js?v=20261129203009"></script>
+<script src="chem_read.js?v=20261129203009"></script>
+<script src="bio1.js?v=20261129203009"></script>
+<script src="bio2.js?v=20261129203009"></script>
+<script src="bio3.js?v=20261129203009"></script>
+<script src="bio_read.js?v=20261129203009"></script>
+<script src="earth1.js?v=20261129203009"></script>
+<script src="earth2.js?v=20261129203009"></script>
+<script src="earth3.js?v=20261129203009"></script>
+<script src="earth_read.js?v=20261129203009"></script>
+<script src="kor_ck2.js?v=20261129203009"></script>
+<script src="kor_ck2read.js?v=20261129203009"></script>
+<script src="kh_lang.js?v=20261129203009"></script>
+<script src="kh_speech.js?v=20261129203009"></script>
+<script src="dw.js?v=20261129203009"></script>
+<script src="lit.js?v=20261129203009"></script>
+<script src="k2_read.js?v=20261129203009"></script>
+<script src="memo_new.js?v=20261129203009"></script>
+<script src="kor_comm.js?v=20261129203009"></script>
+<script src="eng_ce2.js?v=20261129203009"></script>
+<script src="eng_school.js?v=20261129203009"></script>
+<script src="eng_school2.js?v=20261129203009"></script>
+<script src="eng_ce2read.js?v=20261129203009"></script>
+<script src="e1gram.js?v=20261129203009"></script>
+<script src="e1read.js?v=20261129203009"></script>
+<script src="e1_read.js?v=20261129203009"></script>
+<script src="e2read.js?v=20261129203009"></script>
+<script src="erw.js?v=20261129203009"></script>
+<script src="e2_read.js?v=20261129203009"></script>
+<script src="eng_mix.js?v=20261129203009"></script>
+<script src="alg_read.js?v=20261129203009"></script>
+<script src="calc_read.js?v=20261129203009"></script>
+<script src="pstat_read.js?v=20261129203009"></script>
+<script src="score.js?v=20261129203009"></script>
+<script src="artmap.js?v=20261129203009"></script>
+<script src="pyth.js?v=20261129203009"></script>
+<script src="voc.js?v=20261129203009"></script>
+<script src="voc_rd.js?v=20261129203009"></script>
+<script src="voc_e12.js?v=20261129203009"></script>
+<script src="voc_c2.js?v=20261129203009"></script>
+<script src="voc_cs.js?v=20261129203009"></script>
+<script src="voc_rg.js?v=20261129203009"></script>
+<script src="voc_words.js?v=20261129203009"></script>
+<script src="wl.js?v=20261129203009"></script>
+<script src="voc_k_rd.js?v=20261129203009"></script>
+<script src="voc_k_lit.js?v=20261129203009"></script>
+<script src="voc_k_c1.js?v=20261129203009"></script>
+<script src="voc_k_c2.js?v=20261129203009"></script>
+<script src="gal_kit.js?v=20261129203009"></script>
+<script src="gal_poly.js?v=20261129203009"></script>
+<script src="gal_quad.js?v=20261129203009"></script>
+<script src="gal_line.js?v=20261129203009"></script>
+<script src="gal_circ.js?v=20261129203009"></script>
+<script src="gal_trig.js?v=20261129203009"></script>
+<script src="gal_real.js?v=20261129203009"></script>
+<script src="rd_art.js?v=20261129203009"></script>
+<script src="rd_soc.js?v=20261129203009"></script>
+<script src="rd_cult.js?v=20261129203009"></script>
+<script src="rd_cult2.js?v=20261129203009"></script>
+<script src="rd_eng.js?v=20261129203009"></script>
+<script src="rd_kor.js?v=20261129203009"></script>
 <!-- 문제 더하기 (단계당 문항 늘리기) -->
-<script src="add_ce2read.js?v=20261129202440"></script>
-<script src="add_ce2read2.js?v=20261129202440"></script>
-<script src="add_ck1read.js?v=20261129202440"></script>
-<script src="add_ck1comm.js?v=20261129202440"></script>
-<script src="add_ck2gram.js?v=20261129202440"></script>
-<script src="add_ck2read.js?v=20261129202440"></script>
-<script src="add_ce2adv.js?v=20261129202440"></script>
-<script src="add_is2future.js?v=20261129202440"></script>
-<script src="add_phy.js?v=20261129202440"></script>
-<script src="add_chem.js?v=20261129202440"></script>
-<script src="add_bio.js?v=20261129202440"></script>
-<script src="add_earth.js?v=20261129202440"></script>
-<script src="sci22.js?v=20261129202440"></script>
-<script src="add_eng2.js?v=20261129202440"></script>
-<script src="add_engread.js?v=20261129202440"></script>
-<script src="add_kor2.js?v=20261129202440"></script>
-<script src="add_kor3.js?v=20261129202440"></script>
+<script src="add_ce2read.js?v=20261129203009"></script>
+<script src="add_ce2read2.js?v=20261129203009"></script>
+<script src="add_ck1read.js?v=20261129203009"></script>
+<script src="add_ck1comm.js?v=20261129203009"></script>
+<script src="add_ck2gram.js?v=20261129203009"></script>
+<script src="add_ck2read.js?v=20261129203009"></script>
+<script src="add_ce2adv.js?v=20261129203009"></script>
+<script src="add_is2future.js?v=20261129203009"></script>
+<script src="add_phy.js?v=20261129203009"></script>
+<script src="add_chem.js?v=20261129203009"></script>
+<script src="add_bio.js?v=20261129203009"></script>
+<script src="add_earth.js?v=20261129203009"></script>
+<script src="sci22.js?v=20261129203009"></script>
+<script src="add_eng2.js?v=20261129203009"></script>
+<script src="add_engread.js?v=20261129203009"></script>
+<script src="add_kor2.js?v=20261129203009"></script>
+<script src="add_kor3.js?v=20261129203009"></script>
 <!-- 통합사회 · 한국사 -->
-<script src="soc1a.js?v=20261129202440"></script>
-<script src="soc1b.js?v=20261129202440"></script>
-<script src="hist1.js?v=20261129202440"></script>
-<script src="soc2a.js?v=20261129202440"></script>
-<script src="soc2b.js?v=20261129202440"></script>
-<script src="hist2a.js?v=20261129202440"></script>
-<script src="hist2b.js?v=20261129202440"></script>
-<script src="hist_fig.js?v=20261129202440"></script><script src="soc_more1.js?v=20261129202440"></script><script src="soc_more2.js?v=20261129202440"></script><script src="hist_more.js?v=20261129202440"></script>
+<script src="soc1a.js?v=20261129203009"></script>
+<script src="soc1b.js?v=20261129203009"></script>
+<script src="hist1.js?v=20261129203009"></script>
+<script src="soc2a.js?v=20261129203009"></script>
+<script src="soc2b.js?v=20261129203009"></script>
+<script src="hist2a.js?v=20261129203009"></script>
+<script src="hist2b.js?v=20261129203009"></script>
+<script src="hist_fig.js?v=20261129203009"></script><script src="soc_more1.js?v=20261129203009"></script><script src="soc_more2.js?v=20261129203009"></script><script src="hist_more.js?v=20261129203009"></script>
 <!-- 자료형(표·그래프·사료) 문항과 서술형(스스로 채점) -->
-<script src="dat_soc.js?v=20261129202440"></script><script src="dat_sci.js?v=20261129202440"></script><script src="dat_hist.js?v=20261129202440"></script><script src="sa_soc.js?v=20261129202440"></script><script src="sa_sci.js?v=20261129202440"></script><script src="sa_hist.js?v=20261129202440"></script><script src="sa_kor.js?v=20261129202440"></script><script src="sa_eng.js?v=20261129202440"></script><script src="sa_math.js?v=20261129202440"></script>
+<script src="dat_soc.js?v=20261129203009"></script><script src="dat_sci.js?v=20261129203009"></script><script src="dat_hist.js?v=20261129203009"></script><script src="sa_soc.js?v=20261129203009"></script><script src="sa_sci.js?v=20261129203009"></script><script src="sa_hist.js?v=20261129203009"></script><script src="sa_kor.js?v=20261129203009"></script><script src="sa_eng.js?v=20261129203009"></script><script src="sa_math.js?v=20261129203009"></script>
 <script>
 {
 const UNITS = window.UNITS || {};
@@ -992,9 +1002,9 @@ function parentView() {
     if (acc != null && acc1 != null && acc - acc1 >= 3) good.push('정답률이 지난주보다 ' + (acc - acc1) + '%p 올랐어요'); if (st >= 3) good.push(st + '일 연속 공부 중이에요');
     const mx = Math.max(30, ...K.map(k => minP(p, k)), ...K1.map(k => minP(p, k))), bw = 300 / 7;
     const bars = '<svg class="aday" viewBox="0 0 320 160">' + K.map((k, d) => { const v = minP(p, k), v1 = minP(p, K1[d]), h = v / mx * 115, h1 = v1 / mx * 115, x = 10 + d * bw + bw * 0.18;
-      return '<rect x="' + x.toFixed(1) + '" y="' + (125 - h1).toFixed(1) + '" width="' + (bw * 0.3).toFixed(1) + '" height="' + h1.toFixed(1) + '" style="fill:var(--rule)"><title>지난주 ' + v1 + '분</title></rect>' +
+      return '<rect x="' + x.toFixed(1) + '" y="' + (125 - h1).toFixed(1) + '" width="' + (bw * 0.3).toFixed(1) + '" height="' + h1.toFixed(1) + '" style="fill:color-mix(in srgb,var(--soft) 45%,var(--card))"><title>지난주 ' + v1 + '분</title></rect>' +
         '<rect x="' + (x + bw * 0.32).toFixed(1) + '" y="' + (125 - h).toFixed(1) + '" width="' + (bw * 0.3).toFixed(1) + '" height="' + h.toFixed(1) + '" style="fill:' + COL[i % 4] + '"><title>' + v + '분</title></rect>' +
-        '<text class="abl" x="' + (10 + d * bw + bw / 2).toFixed(1) + '" y="145">' + k.split('-').slice(1).join('/') + '</text>'; }).join('') + '</svg><div class="aleg"><i style="background:var(--rule)"></i>지난주 같은 요일<i style="background:' + COL[i % 4] + '"></i>이번 주</div>';
+        '<text class="abl" x="' + (10 + d * bw + bw / 2).toFixed(1) + '" y="145">' + k.split('-').slice(1).join('/') + '</text>'; }).join('') + '</svg><div class="aleg"><i style="background:color-mix(in srgb,var(--soft) 45%,var(--card))"></i>지난주 같은 요일<i style="background:' + COL[i % 4] + '"></i>이번 주</div>';
     const rows = CAT.map(sb => { const sg = subjGrade(p, sb.id), xg = schoolGrade(p, sb.id), g = goalP(p, sb.id), m = K.reduce((a, k) => a + minP(p, k, sb.id), 0), m1 = K1.reduce((a, k) => a + minP(p, k, sb.id), 0), H = ((p.hist || {})[sb.id]) || [];
       const d = H.length > 1 && sg ? sg.sc - H[Math.max(0, H.length - 8)] : null;
       return '<tr><td>' + sb.name + '</td><td class="r"><b>' + (sg ? sg.sc + '점 · ' + sg.g + '등급' : '–') + '</b>' + (d ? '<small>' + arrow(sg.sc, sg.sc - d, '점').trim() + '</small>' : '') + (g ? '<small>목표 ' + g + '점</small>' : '') + '</td>' +
@@ -2507,7 +2517,7 @@ function profView() {
     return '<div class="card goal"><div class="gh"><b>' + sb.name + '</b><span>' + (() => { const x = subjGrade(p, sb.id); return x == null ? '예상 등급 준비 중' : '지금 실력 ' + x.sc + '점 · 과목 예상 ' + x.g + '등급'; })() + ' · 공부한 범위 ' + cv + '%</span></div>' +
       '<div class="gl">목표 성적</div><div class="who">' + btns + '</div><p class="sub">' + (g ? (g.by === 'g' ? '목표 ' + g.g + '등급 = ' + g.pt + '점 이상' : '목표 ' + g.pt + '점 (예상 ' + g.g + '등급)') + (sc != null ? (sc >= g.pt ? ' · 목표 달성!' : ' · 목표까지 ' + (g.pt - sc) + '점') : '') : '목표 등급을 고르거나 점수를 입력해 주세요.') + '</p>' +
       (() => { const d = dailyMOf(sb.id), opts = [20, 30, 40, 60, 90]; return '<div class="gl">하루 목표 공부 시간 <span>· 오늘 ' + minOf(sb.id) + '분 · ' + todayOf(sb.id) + '문제</span></div><div class="who">' + opts.map(k => '<button class="chip" data-dailym="' + sb.id + ':' + k + '" aria-pressed="' + (d === k) + '">' + k + '분</button>').join('') +
-        '<form class="gpt" data-dlym="' + sb.id + '"><input inputmode="numeric" maxlength="3" aria-label="' + sb.name + ' 하루 목표 공부 시간(분)" placeholder="직접(분)" value="' + (opts.includes(d) ? '' : d) + '"><button class="chip">정하기</button></form></div><p class="sub">문제 화면·개념 읽기·해설·모의고사 화면에 있는 동안만 재요. 2분 넘게 아무 조작이 없거나 다른 앱으로 나가면 멈춰요.</p>'; })() + '</div>';
+        '<form class="gpt" data-dlym="' + sb.id + '"><input inputmode="numeric" maxlength="3" aria-label="' + sb.name + ' 하루 목표 공부 시간(분)" placeholder="분" value="' + (opts.includes(d) ? '' : d) + '"><button class="chip">정하기</button></form></div><p class="sub">문제 화면·개념 읽기·해설·모의고사 화면에 있는 동안만 재요. 2분 넘게 아무 조작이 없거나 다른 앱으로 나가면 멈춰요.</p>'; })() + '</div>';
   }).join('');
   const ptCard = '<div class="card goal" id="ptinfo"><div class="gh"><b>학습 포인트 받는 법</b><span>' + CAT.map(x => x.name + ' ' + ptsOf(x.id).toLocaleString() + 'P').join(' · ') + '</span></div><div class="tw"><table><tbody>' +
     [['새 문제 풀기(답 제출·몰라요)', '+1'], ['새 문제 맞히기', '+2 추가'], ['복습·오답 문제 다시 맞히기', '+0.5'], ['틀린 뒤 확인 문제 맞히기', '+1'], ['단계 통과', '+10'], ['약점 해제(3연속 정답)', '+10'], ['추천 학습 20문제 세트 완료', '+20'], ['메인 한 바퀴(전 과목 세트) 완료', '+100'], ['학교 시험·모의고사 (처음 1회, 절반 이상 답했을 때)', '+30 + 맞힌 수'], ['단어·암기카드 (복습 날짜가 된 것만)', '+1'], ['하루 목표 공부 시간 달성', '+20'], ['너무 빨리 연달아 찍기 (4초 안에 3문제 연속)', '포인트 없음']].map(r => '<tr><td>' + r[0] + '</td><td class="r">' + r[1] + '</td></tr>').join('') + '</tbody></table></div></div>';
@@ -2800,10 +2810,10 @@ function study() {
   }
   if (s.phase === 'ask' && s.chk && s.fails >= 1 && c && c.key) body = '<div class="hint1"><b>💡 핵심 다시 보기</b><p>' + rich(c.key) + '</p>' + (s.easier ? '<small>조금 쉬운 문제로 한 번 더 해 봐요.</small>' : '') + '</div>' + body;
   if (s.phase === 'right') {
-    body += '<div class="fb ok">정답! ' + (s.chk ? '방법을 내 것으로 만들었어요.' : '') + (s.gain ? '<span class="pt">+' + s.gain + 'P</span>' : '') + bmqBtn() + '</div>' + (s.rapid ? '<p class="note">너무 빨리 찍고 있어요. 문제를 읽고 풀어야 포인트가 쌓여요.</p>' : '') + expHTML(pr, pr.steps.length, false);
+    body += '<div class="fb ok">정답! ' + (s.chk ? '방법을 내 것으로 만들었어요.' : '') + (s.gain ? '<span class="pt">+' + s.gain + 'P</span>' : '') + bmqBtn() + '</div>' + (s.rapid && s.mode !== 'pre' ? '<p class="note">너무 빨리 찍고 있어요. 문제를 읽고 풀어야 포인트가 쌓여요.</p>' : '') + expHTML(pr, pr.steps.length, false);
   }
   if (s.phase === 'wrong') {
-    body += (s.rapid ? '<p class="note">너무 빨리 찍고 있어요. 문제를 읽고 풀어야 포인트가 쌓여요.</p>' : '') + '<div class="fb no">' + (s.gain ? '<span class="pt">+' + s.gain + 'P</span>' : '') + (s.gave ? '괜찮아요, 해설을 따라가 봐요.' : '아쉬워요. 정답은 ' + (pr.t === 'mc' ? (pr.a + 1) + '번' : pr.a) + '이에요.') + bmqBtn() + '</div>' + expHTML(pr, s.shown, true);
+    body += (s.rapid && s.mode !== 'pre' ? '<p class="note">너무 빨리 찍고 있어요. 문제를 읽고 풀어야 포인트가 쌓여요.</p>' : '') + '<div class="fb no">' + (s.gain ? '<span class="pt">+' + s.gain + 'P</span>' : '') + (s.gave ? '괜찮아요, 해설을 따라가 봐요.' : '아쉬워요. 정답은 ' + (pr.t === 'mc' ? (pr.a + 1) + '번' : pr.a) + '이에요.') + bmqBtn() + '</div>' + expHTML(pr, s.shown, true);
     const all = s.shown >= pr.steps.length;
     body += '<div class="row">' + (all ? (setLike(s) ? '' : '<button class="btn lc" id="nx">' + (lsFull() ? '결과 보기 →' : '확인 문제 풀기 →') + '</button>') : '<button class="btn lc" id="more">다음 줄 ▾</button><button class="btn out" id="all">전부 보기</button>') +
       (all && s.fails >= 2 && c.pre.length && (s.mode === 'learn') ? '<button class="btn out" id="det">기초 먼저 다지기: ' + esc(byId[c.pre.find(x => !peek(x).grad) || c.pre[0]].name) + '</button>' : '') + '</div>';
@@ -2882,7 +2892,7 @@ app.addEventListener('click', e => {
   if (saClick(t)) return;
   if (t.dataset.cyc) { view = 'cyc'; sess = null; lsOn = false; lineOn = false; render(); window.scrollTo(0, 0); return; }
   if (t.dataset.cyr != null) { cyI = +t.dataset.cyr; view = 'cycr'; render(); window.scrollTo(0, 0); return; }
-  if (t.id === 'quitQ') { if (app.querySelector('.qmod')) return; const d = document.createElement('div'); d.className = 'qmod'; d.innerHTML = '<div class="qbox" role="alertdialog" aria-modal="true" aria-labelledby="qmt"><h3 id="qmt">학습을 종료하시겠습니까?</h3><p>현재까지 학습한 기록만 반영됩니다</p><div class="qbt"><button id="quitNo">취소</button><button id="quitOk">종료</button></div></div>'; app.appendChild(d); d.querySelector('#quitNo').focus(); return; }
+  if (t.id === 'quitQ') { if (app.querySelector('.qmod')) return; const d = document.createElement('div'); d.className = 'qmod'; d.innerHTML = '<div class="qbox" role="alertdialog" aria-modal="true" aria-labelledby="qmt"><h3 id="qmt">학습을 끝낼까요?</h3><p>현재까지 학습한 기록만 반영됩니다</p><div class="qbt"><button id="quitNo">취소</button><button id="quitOk">종료</button></div></div>'; app.appendChild(d); d.querySelector('#quitNo').focus(); return; }
   if (t.id === 'quitNo') { t.closest('.qmod').remove(); return; }
   if (t.id === 'quitOk') { if (sess && sess.mode === 'set') saveSet(); if (mainOn) { mainOn = false; S.sub = 'main'; } save(); sess = null; lsOn = false; lineOn = false; hv = null; lastS = null; view = 'rec'; render(); window.scrollTo(0, 0); return; }
   if (t.dataset.exgo) { if (view !== 'exam' && view !== 'exres' && view !== 'exclosed') exFrom = view === 'sel' ? 'sel' : 'rec'; const [sb, key] = t.dataset.exgo.split('|'); exStart(sb, key); return; }
@@ -3051,7 +3061,7 @@ const fbSha = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256'
 let fbRetry = null; window.addEventListener('online', () => { if (fbPending) fbFlush(); });
 let fbPending = false, FB_ME = '', FB_ROLE = '', fdb = null, fauth = null, fbTimer = null, fbBusy = false, fbAgain = false, fbMsg = '', bakData = null;
 const FB_LAST = {}, FB_PARTS = {}, FB_REV = {};   // FB_REV: 이메일 → 불러온 기록의 판 번호(다른 기기가 먼저 저장했는지 확인용)   // 'em|조각' → 마지막으로 읽거나 쓴 JSON / 이메일 → 서버에 있는 조각 이름들
-const fbName = em => String(FAM_KIDS[em] || (em === FB_ME ? '나' : em)).replace(/^(아들|딸|아빠|엄마)\s*/, '');
+const fbName = em => { const raw = String(FAM_KIDS[em] || (em === FB_ME ? '나' : em)), cut = raw.replace(/^(아들|딸|아빠|엄마)\s*/, ''); return cut || raw; };   // '아들'만 적었으면 그대로
 function fbSplit(p) {   // 프로필 → 조각(문서 하나 1MB 한도 안으로)
   const parts = {}, core = {};
   for (const k of Object.keys(p)) { if (k[0] === '_') continue; const j = JSON.stringify(p[k]); if (j === undefined) continue;
