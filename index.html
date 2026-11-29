@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head><script>(function(){var V='20261129230801';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='vreload_'+t;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+t+location.hash);}}}).catch(function(){});}catch(e){}})();</script>
+<head><script>(function(){var V='20261129231002';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='vreload_'+t;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+t+location.hash);}}}).catch(function(){});}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>내신1타강사</title>
@@ -2818,9 +2818,10 @@ function grpBody(s) {
       '<div class="gsol"><b>해설</b><ol>' + pr.steps.map(x => '<li>' + (typeof x === 'string' ? rich(x) : synHTML(x.syn)) + '</li>').join('') + '</ol></div>';
     const n = its.length, last = k === n - 1, left = g.picks.filter(x => x == null).length;
     b += '<div class="gnav"><button class="btn out" data-gnav="' + (k - 1) + '"' + (k ? '' : ' disabled') + '>◀ 이전 문제</button>' +
-      (!last ? '<button class="btn ' + (pk != null || g.done ? 'lc' : 'out') + '" data-gnav="' + (k + 1) + '">다음 문제 ▶</button>'
-        : g.done ? '<button class="btn lc" data-gnav="tr">해석·단어 ▶</button>' : '<button class="btn lc" id="gsub"' + (left ? ' disabled' : '') + '>채점하기</button>') + '</div>';
-    if (!g.done) b += '<p class="sub gleft">' + (left ? '안 푼 문제 ' + left + '개' + (last ? ' · 모두 고르면 채점할 수 있어요' : '') : '모두 골랐어요. 고친 뒤 채점하기를 누르세요') + '</p>';
+      (g.done ? (!last ? '<button class="btn lc" data-gnav="' + (k + 1) + '">다음 문제 ▶</button>' : '<button class="btn lc" data-gnav="tr">해석·단어 ▶</button>')
+        : !left ? '<button class="btn lc" id="gsub">정답 확인하기</button>'   // 다 골랐으면 어느 문제에서든 바로 확인
+        : !last ? '<button class="btn ' + (pk != null ? 'lc' : 'out') + '" data-gnav="' + (k + 1) + '">다음 문제 ▶</button>' : '<button class="btn lc" id="gsub" disabled>정답 확인하기</button>') + '</div>';
+    if (!g.done) b += '<p class="sub gleft">' + (left ? '안 푼 문제 ' + left + '개' + (last ? ' · 모두 고르면 정답을 확인할 수 있어요' : '') : '모두 골랐어요. 답을 고칠 수 있고, 다 됐으면 정답 확인하기를 누르세요') + '</p>';
   }
   return '<div class="mode">' + (g.done ? '지문 하나에 딸린 ' + its.length + '문제 · ' + g.res.filter(Boolean).length + '개 맞힘' : '가운데 막대를 끌어 지문·문제 크기를 바꿀 수 있어요') + '</div>' + splitHTML(p0.k, psg, tabs, b);
 }
@@ -3034,7 +3035,7 @@ function study() {
   if (s.prob && s.prob._sk == null) { s.prob._sk = HSK; if (lsL) s.prob._no = qNo; }
   if (s.grp && s.grp.no0 == null) { s.grp.no0 = lsL ? qNo : 0; s.grp.items.forEach((it, k) => { it.prob._sk = HSK; if (lsL) it.prob._no = qNo + k; }); }
   const hI = hIdx(), hPos = hv == null ? hI.length : hI.indexOf(hv), hNo = hv != null && lsL ? HIST[hv].p._no : qNo;
-  const nlbl = s.grp && hv == null ? (s.grp.done ? '다음 ▶' : '채점하기') : hv != null ? (hPos + 1 < hI.length ? '다음 ▶' : '지금 문제 ▶') : lsL ? '다음 ▶' : s.phase === 'right' ? (s.mode === 'learn' ? (peek(s.cid).done ? '단계 통과 ▶' : '다음 ▶') : s.mode === 'review' && !s.queue.length ? '복습 끝 ▶' : s.mode === 'wrongnote' ? (s.seq ? '다음 오답 ▶' : '오답 목록으로 ▶') : '다음 ▶') : '다음 ▶';
+  const nlbl = s.grp && hv == null ? (s.grp.done ? '다음 ▶' : '정답 확인하기') : hv != null ? (hPos + 1 < hI.length ? '다음 ▶' : '지금 문제 ▶') : lsL ? '다음 ▶' : s.phase === 'right' ? (s.mode === 'learn' ? (peek(s.cid).done ? '단계 통과 ▶' : '다음 ▶') : s.mode === 'review' && !s.queue.length ? '복습 끝 ▶' : s.mode === 'wrongnote' ? (s.seq ? '다음 오답 ▶' : '오답 목록으로 ▶') : '다음 ▶') : '다음 ▶';
   const nav = '<div class="qnav"><button class="btn out" id="prevQ"' + (hPos > 0 ? '' : ' disabled') + '>◀ 이전</button>' +
     '<span class="qhint">' + (s.grp && hv == null ? '' : hv != null ? (lsL ? '푼 문제 보기' : '지난 문제 ' + (hI.length - hPos) + '개 전') : s.phase === 'right' || s.phase === 'wrong' || s.mode === 'wrongnote' || isPv() || wrongDone(s) ? '' : '넘기면 오답노트로') + '</span>' +
     '<button class="btn ' + (s.phase === 'right' || hv != null || wrongDone(s) || (s.grp && s.grp.done) ? 'lc' : 'out') + '" id="nextQ">' + nlbl + '</button></div>';
