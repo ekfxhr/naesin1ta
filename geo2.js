@@ -6,7 +6,8 @@
   const TR = [[3, 4, 5], [4, 3, 5], [6, 8, 10], [8, 6, 10], [5, 12, 13], [12, 5, 13]];
   const tri = () => { const [a, b, c] = pick(TR); return [a * pick([1, -1]), b * pick([1, -1]), c]; };
   const P = (n, x, y) => M(n + '(' + x + ', ' + y + ')');
-  const pr = (x, y) => '(' + x + ', ' + y + ')';
+  const fq = v => { if (Number.isInteger(v)) return '' + v; for (const d of [2, 3, 4, 5, 6]) { const n = Math.round(Math.abs(v) * d); if (Math.abs(n / d - Math.abs(v)) < 1e-9) return (v < 0 ? '-' : '') + '\\frac{' + n + '}{' + d + '}'; } return '' + v; };   // 소수 대신 분수
+  const pr = (x, y) => '(' + fq(x) + ', ' + fq(y) + ')';
   const yl = (m, k) => 'y = ' + T([[m, 'x'], [k, '']]);
   const gl = (a, b, c) => T([[a, 'x'], [b, 'y'], [c, '']]) + ' = 0';
   const sq = (v, a) => (a === 0 ? v + '^2' : '(' + v + ' ' + sg(-a) + ')^2');
