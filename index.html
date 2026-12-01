@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head><script>(function(){var V='20261201110549';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='vreload_'+t;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+t+location.hash);}}}).catch(function(){});}catch(e){}})();</script>
+<head><script>(function(){var V='20261201161030';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='vreload_'+t;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+t+location.hash);}}}).catch(function(){});}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>내신1타강사</title>
@@ -2059,8 +2059,11 @@ const EXF = {   // 학교 시험 범위 (일반적인 진도 기준)
   soc: [['ts1-view', 'ts1-happy'], ['ts1-nature', 'ts1-culture', 'ts1-space'], ['ts2-rights', 'ts2-justice'], ['ts2-market', 'ts2-global', 'ts2-future']],
   his: [['hs1-flow'], ['hs1-theme', 'hs1-modern'], ['hs2-colony'], ['hs2-dev', 'hs2-today']]
 };
+/* 고2 학교 시험: 2022 개정 과정은 과목을 한 학기에 마쳐서, 과목마다 앞 절반 = 중간고사, 뒤 절반 = 기말고사 */
+const c2Courses = sb => { const o = CAT.find(x => x.id === sb); return o ? (o.courses || []).filter(c => c.g === '고2') : []; };
+function c2Range(sb, ci, half) { const c = c2Courses(sb)[ci]; if (!c) return []; const st = exStations(c.units.map(u => u.id)), m = Math.ceil(st.length / 2); return half === 'm' ? st.slice(0, m) : st.slice(m); }
 const EX_EVERY = () => 5;   // 추천 학습 5세트마다 실전 모의고사 1회
-const exSpec = (sb, kind) => { const n = kind === 'fx' && sb !== 'math' ? 25 : 20, sec = sb === 'math' || sb === 'base' ? 150 : 120; return { n, sec }; };
+const exSpec = (sb, kind) => { const n = (kind === 'fx' || kind === 'c2') && sb !== 'math' ? 25 : 20, sec = sb === 'math' || sb === 'base' ? 150 : 120; return { n, sec }; };
 const EXD = () => { const p = P(); p.ex = p.ex || {}; return p.ex; };
 const exMk = sb => { const e = EXD(); e.mk = e.mk || {}; return e.mk[sb] = e.mk[sb] || { c: 0, next: EX_EVERY(sb), no: 0, list: [] }; };
 function mockTick(sb) { exMk(sb).c++; save(); }
@@ -2199,6 +2202,10 @@ function exStart(sb, key) {   // key: 'fx:1-1' | 'mk:3' | 'mk:new'
     const k = key.slice(3), idx = EXF_NAMES.findIndex(x => x[0] === k); e.fx = e.fx || {}; e.fx[sb] = e.fx[sb] || {};
     let d = e.fx[sb][k]; if (!d) { const sd = (Date.now() % 1e9) | 0; d = e.fx[sb][k] = { seed: sd, items: exBuild(schoolize(sb, exStations(EXF[sb][idx])), sp.n, sd) }; }
     title = '고1 ' + EXF_NAMES[idx][1]; seed = d.seed; items = d.items;
+  } else if (kind === 'c2') {
+    const [, ci, half] = key.split(':'), c = c2Courses(sb)[+ci]; e.c2 = e.c2 || {}; e.c2[sb] = e.c2[sb] || {};
+    let d = e.c2[sb][key]; if (!d) { const sd = (Date.now() % 1e9) | 0; d = e.c2[sb][key] = { seed: sd, items: exBuild(schoolize(sb, c2Range(sb, +ci, half)), sp.n, sd) }; }
+    title = '고2 ' + (c ? c.name : '') + ' ' + (half === 'm' ? '중간' : '기말') + '고사 대비'; seed = d.seed; items = d.items;
   } else {
     const m = exMk(sb);
     let d = key === 'mk:new' ? null : m.list.find(x => 'mk:' + x.no === key);
@@ -2503,8 +2510,12 @@ function exSelSection(sb) {
     return '<button class="un" data-exgo="' + sb + '|' + key + '"><i>' + (i + 1) + '</i>고1 ' + nm + '<small>' + (going(key) ? '이어서 · 남은 ' + mmss(c.left) : sp.n + '문항 · ' + Math.round(sp.n * sp.sec / 60) + '분' + last(key)) + '</small></button>'; }).join('') : '';
   const mk = m.list.slice().reverse().map(d => { const key = 'mk:' + d.no, dt = new Date(d.ts);
     return '<button class="un" data-exgo="' + sb + '|' + key + '"><i>' + d.no + '</i>실전 모의고사 ' + d.no + '회<small>' + (going(key) ? '이어서 · 남은 ' + mmss(c.left) : (dt.getMonth() + 1) + '/' + dt.getDate() + last(key) + ' · 다시 풀기') + '</small></button>'; }).join('');
-  if (!fx && !mk) return '<section class="course"><h2>실전 시험 <small>시간 제한</small></h2><p class="sub">추천 학습을 ' + EX_EVERY(sb) + '세트 하면 실전 모의고사가 열려요. 푼 모의고사는 여기서 다시 풀 수 있어요.</p></section>';
+  const c2 = c2Courses(sb).map((co, ci) => ['m', 'f'].map(h => { const key = 'c2:' + ci + ':' + h, sp = exSpec(sb, 'c2');
+    if (!c2Range(sb, ci, h).length) return '';
+    return '<button class="un" data-exgo="' + sb + '|' + key + '"><i>' + (h === 'm' ? '중' : '기') + '</i>' + esc(co.name) + ' ' + (h === 'm' ? '중간' : '기말') + '고사 대비<small>' + (going(key) ? '이어서 · 남은 ' + mmss(c.left) : sp.n + '문항 · ' + Math.round(sp.n * sp.sec / 60) + '분' + last(key)) + '</small></button>'; }).join('')).join('');
+  if (!fx && !mk && !c2) return '<section class="course"><h2>실전 시험 <small>시간 제한</small></h2><p class="sub">추천 학습을 ' + EX_EVERY(sb) + '세트 하면 실전 모의고사가 열려요. 푼 모의고사는 여기서 다시 풀 수 있어요.</p></section>';
   return '<section class="course"><h2>실전 시험 <small>시간 제한</small></h2>' + (fx ? '<div class="gl">학교 시험 대비</div><div class="units">' + fx + '</div>' : '') +
+    (c2 ? '<div class="gl">고2 학교 시험 대비 <small>과목별 · 학교에서 그 과목을 배우는 학기에 풀어요</small></div><div class="units">' + c2 + '</div>' : '') +
     '<div class="gl">실전 모의고사</div>' + (mk ? '<div class="units">' + mk + '</div>' : '<p class="sub">추천 학습을 ' + EX_EVERY(sb) + '세트 하면 첫 모의고사가 열려요.</p>') + '</section>';
 }
 /* ── 학습 포인트 (과목별) ── */
