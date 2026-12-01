@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head><script>(function(){var V='20261130072959';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='vreload_'+t;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+t+location.hash);}}}).catch(function(){});}catch(e){}})();</script>
+<head><script>(function(){var V='20261201110549';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='vreload_'+t;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+t+location.hash);}}}).catch(function(){});}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>내신1타강사</title>
@@ -1603,8 +1603,7 @@ function revClick(t) {
   if (t.dataset.wmode) { wdF.mode = t.dataset.wmode; render(); return true; }
   if (t.dataset.wbm) { const e = (P().wd || {})[t.dataset.wbm]; if (e) { e.bm = !e.bm; save(); render(); } return true; }
   if (t.dataset.wc) { const a = t.dataset.wc, q = wcQ; if (!q) return true;
-    if (a === 'next') q.i++; else if (a === 'prev') q.i = Math.max(0, q.i - 1);
-    if (q.list[q.i]) { P().wcPos = { d: dkey(), k: q.list[q.i] }; save(); }
+    if (a === 'next' || a === 'prev') { if (a === 'next') q.i = Math.min(q.list.length - 1, q.i + 1); else q.i = Math.max(0, q.i - 1); if (q.list[q.i]) { P().wcPos = { d: dkey(), k: q.list[q.i] }; save(); } }   // 넘기기만 위치 기억
     else if (a === 'quiz') { const D = P().wd; q.list.forEach(k => { if (D[k]) D[k].sn = 1; }); save(); wdQ = { list: shufA(q.list.slice()), i: 0, ok: 0, pick: null, cur: 1, again: {} }; wcQ = null; wdQMake(); view = 'wquiz'; }
     else { wcQ = null; view = 'mem'; }
     render(); window.scrollTo(0, 0); return true; }
