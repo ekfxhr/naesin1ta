@@ -74,14 +74,17 @@
   const lo = c => trim(c.slice().reverse());
 
   // 객관식 만들기
+  // ds의 각 항목은 값 또는 [값, '이 값이 나오는 실수'] — 이유가 있으면 해설 끝에 '② …' 줄로 붙어요(보기 순서대로)
+  const CIRC = ['①', '②', '③', '④', '⑤'];
   function mc(c, ds, fill) {
-    const set = [c];
-    for (const d of ds) { if (d && !set.includes(d)) set.push(d); if (set.length === 4) break; }
+    const set = [c], why = {};
+    for (const d0 of ds) { const d = Array.isArray(d0) ? d0[0] : d0; if (d && !set.includes(d)) { set.push(d); if (Array.isArray(d0) && d0[1]) why[d] = d0[1]; } if (set.length === 4) break; }
     let g = 0;
     while (set.length < 4 && g++ < 80) { const d = fill && fill(); if (d && !set.includes(d)) set.push(d); }
-    const sh = shuf(set);
-    return { t: 'mc', ch: sh, a: sh.indexOf(c) };
+    const sh = shuf(set), wy = sh.map((x, i) => why[x] ? CIRC[i] + ' ' + why[x] : null).filter(Boolean);
+    return wy.length ? { t: 'mc', ch: sh, a: sh.indexOf(c), wy } : { t: 'mc', ch: sh, a: sh.indexOf(c) };
   }
+  const withWy = p => { if (p && p.wy) { p.steps = (p.steps || []).concat(p.wy); delete p.wy; } return p; };
   const M = s => '$' + s + '$';
   const pfill = p => () => { const q = trim(p).slice(), i = R(0, q.length - 2 >= 0 ? q.length - 2 : 0); q[i] += pick([-2, -1, 1, 2]); return M(px(q)); };
   const pl = e => (e[0] === '-' ? '- ' + e.slice(1) : '+ ' + e);
@@ -108,7 +111,7 @@
       const sh = shuf(ts);
       const d1 = M(T(p.map((c, i) => [c, mono(i)]))), d2 = M(px([p[0], p[1] - 2 * u[1], p[2]])), d3 = M(px([p[0] - 2 * u[0], p[1], p[2]]));
       const grp = [2, 1, 0].map(i => { const g = ts.filter(t => t[1] === mono(i)); return (i ? M(mono(i)) + '항' : '상수항') + ': ' + M(T(g) + ' = ' + T([[p[i], mono(i)]])); });
-      return { q: M(T(sh)) + '를 동류항끼리 모아 ' + M('x') + '에 대한 **내림차순**으로 정리한 것은?', ...mc(M(px(p)), [d1, d2, d3], pfill(p)), steps: [
+      return { q: M(T(sh)) + '를 동류항끼리 모아 ' + M('x') + '에 대한 **내림차순**으로 정리한 것은?', ...mc(M(px(p)), [[d1, '차수가 낮은 항부터 쓴 오름차순이에요'], [d2, '$x$항끼리 모을 때 한 항의 부호를 반대로 더한 식이에요'], [d3, '상수항끼리 모을 때 한 항의 부호를 반대로 더한 식이에요']], pfill(p)), steps: [
         '문자와 차수가 같은 항(동류항)끼리 모아요.', ...grp, '높은 차수부터 쓰면 ' + M(px(p)) + ' (반대 순서는 오름차순)']};
     },
     () => {
@@ -127,7 +130,7 @@
       const a = NZ(-5, 5), b = NZ(-5, 5), c = NZ(-4, 4), e = NZ(-5, 5), f = NZ(-6, 6);
       const ts = shuf([[c, 'x^2'], [a, 'xy^2'], [b, 'xy'], [e, 'y^3'], [f, '']]);
       const ans = M(T([[a, 'y^2'], [b, 'y']]));
-      return { q: M(T(ts)) + '를 ' + M('x') + '에 대한 내림차순으로 정리할 때, ' + M('x') + '의 계수는?', ...mc(ans, [M(T([[a, 'y^2'], [-b, 'y']])), M(T([[a, 'y^2']])), M(T([[b, 'y^2'], [a, 'y']])), M('' + (a + b))], () => M(T([[a + pick([-1, 1]), 'y^2'], [b, 'y']]))), steps: [
+      return { q: M(T(ts)) + '를 ' + M('x') + '에 대한 내림차순으로 정리할 때, ' + M('x') + '의 계수는?', ...mc(ans, [[M(T([[a, 'y^2'], [-b, 'y']])), '$xy$항 계수의 부호를 반대로 옮겼을 때예요'], [M(T([[a, 'y^2']])), '$xy^2$항만 묶고 $xy$항을 빠뜨렸을 때예요'], [M(T([[b, 'y^2'], [a, 'y']])), '두 계수에 붙는 $y$의 차수를 서로 바꿔 쓴 식이에요'], [M('' + (a + b)), '$y$를 떼고 숫자 계수만 더했을 때예요']], () => M(T([[a + pick([-1, 1]), 'y^2'], [b, 'y']]))), steps: [
         M('x') + '에 대해 정리할 땐 ' + M('y') + '는 숫자처럼 보고, ' + M('x') + '가 몇 번 곱해졌는지로 묶어요.',
         M('x^2') + '항: ' + M(T([[c, 'x^2']])) + ',  ' + M('x') + '항: ' + M(T([[a, 'xy^2'], [b, 'xy']]) + ' = (' + T([[a, 'y^2'], [b, 'y']]) + ')x'),
         M('x') + '가 없는 항: ' + M(T([[e, 'y^3'], [f, '']])),
@@ -138,7 +141,7 @@
     () => {
       let A, B; do { A = [NZ(-6, 6), NZ(-6, 6), NZ(-4, 4)]; B = [NZ(-6, 6), NZ(-6, 6), NZ(-4, 4)]; } while (A[2] + B[2] === 0 || A[2] === B[2]);
       const S = [A[0] + B[0], A[1] + B[1], A[2] + B[2]];
-      return { q: M('A = ' + px(A)) + ', ' + M('B = ' + px(B)) + '일 때 ' + M('A + B') + '는?', ...mc(M(px(S)), [M(px(psub(A, B))), M(px([S[0], A[1] - B[1], S[2]])), M(px([A[0] - B[0], S[1], S[2]]))], pfill(S)), steps: [
+      return { q: M('A = ' + px(A)) + ', ' + M('B = ' + px(B)) + '일 때 ' + M('A + B') + '는?', ...mc(M(px(S)), [[M(px(psub(A, B))), '$A + B$ 대신 $A - B$를 계산했을 때예요'], [M(px([S[0], A[1] - B[1], S[2]])), '$x$의 계수를 더하지 않고 뺐을 때예요'], [M(px([A[0] - B[0], S[1], S[2]])), '상수항을 더하지 않고 뺐을 때예요']], pfill(S)), steps: [
         '같은 차수끼리 더해요.',
         M('x^2') + ': ' + M(A[2] + ' + ' + ap(B[2]) + ' = ' + (A[2] + B[2])) + ',  ' + M('x') + ': ' + M(A[1] + ' + ' + ap(B[1]) + ' = ' + (A[1] + B[1])) + ',  상수: ' + M(A[0] + ' + ' + ap(B[0]) + ' = ' + (A[0] + B[0])),
         '답: ' + M(px(S))]};
@@ -146,7 +149,7 @@
     () => {
       let A, B; do { A = [NZ(-6, 6), NZ(-6, 6), NZ(-4, 4)]; B = [NZ(-6, 6), NZ(-6, 6), NZ(-4, 4)]; } while (A[2] === B[2] || A[2] + B[2] === 0);
       const D = psub(A, B);
-      return { q: M('A = ' + px(A)) + ', ' + M('B = ' + px(B)) + '일 때 ' + M('A - B') + '는?', ...mc(M(px(D)), [M(px([A[0] + B[0], A[1] + B[1], A[2] - B[2]])), M(px(padd(A, B))), M(px(psub(B, A)))], pfill(D)), steps: [
+      return { q: M('A = ' + px(A)) + ', ' + M('B = ' + px(B)) + '일 때 ' + M('A - B') + '는?', ...mc(M(px(D)), [[M(px([A[0] + B[0], A[1] + B[1], A[2] - B[2]])), '빼기에서 뒤 식의 첫 항만 부호를 바꿨을 때예요'], [M(px(padd(A, B))), '빼기에서 뒤 식의 부호를 바꾸지 않고 더했을 때예요'], [M(px(psub(B, A))), '순서를 바꿔 $B - A$를 계산한 식이에요']], pfill(D)), steps: [
         M('A - B') + '는 ' + M('B') + '의 **모든 항**의 부호를 바꿔서 더하는 것.',
         M('-B = ' + px(psc(B, -1))) + '  ← 첫 항만 바꾸는 실수가 가장 많아요',
         M('A + (-B) = ' + px(D))]};
@@ -162,7 +165,7 @@
     () => {
       const A = [NZ(-6, 6), NZ(-6, 6), NZ(-4, 4)], B = [NZ(-6, 6), NZ(-6, 6), NZ(-4, 4)], f = R(0, 1);
       const X = f ? psub(A, B) : psub(B, A), eq = f ? M('A - X = B') : M('X + A = B'), sol = f ? M('X = A - B') : M('X = B - A');
-      return { q: M('A = ' + px(A)) + ', ' + M('B = ' + px(B)) + '일 때, ' + eq + '를 만족하는 다항식 ' + M('X') + '는?', ...mc(M(px(X)), [M(px(psc(X, -1))), M(px(padd(A, B))), M(px(psub(X, psc(B, 2))))], pfill(X)), steps: [
+      return { q: M('A = ' + px(A)) + ', ' + M('B = ' + px(B)) + '일 때, ' + eq + '를 만족하는 다항식 ' + M('X') + '는?', ...mc(M(px(X)), [[M(px(psc(X, -1))), '$X$를 구할 때 빼는 순서를 거꾸로 해서 부호가 모두 반대예요'], [M(px(padd(A, B))), '이항할 때 부호를 바꾸지 않아 $A + B$가 된 경우예요'], M(px(psub(X, psc(B, 2))))], pfill(X)), steps: [
         '방정식처럼 ' + M('X') + '만 한쪽에 남겨요: ' + sol,
         '빼는 식은 모든 부호를 바꿔서 더하기',
         M('X = ' + px(X))]};
@@ -171,7 +174,7 @@
   add({ id: 'A3', line: 'A', name: '다항식의 곱셈', key: '앞의 각 항 × 뒤의 모든 항, 그다음 동류항 정리. 특정 항만 필요하면 그 항이 나오는 짝만 찾기.', pre: ['A1'], gen: [
     () => {
       const a = NZ(-4, 4), B = [NZ(-5, 5), NZ(-4, 4), 1], P = pmul([a, 1], B);
-      return { q: M('(x ' + sg(a) + ')(' + px(B) + ')') + '를 전개하면?', ...mc(M(px(P)), [M(px(pmul([-a, 1], B))), M(px([P[0], P[1], B[1], 1])), M(px([P[0], B[0], P[2], 1]))], pfill(P)), steps: [
+      return { q: M('(x ' + sg(a) + ')(' + px(B) + ')') + '를 전개하면?', ...mc(M(px(P)), [[M(px(pmul([-a, 1], B))), '앞 괄호의 상수항 ' + a + '의 부호를 반대로 곱했을 때예요'], [M(px([P[0], P[1], B[1], 1])), '$x^2$항에서 ' + a + '×$x^2$ 짝을 빠뜨렸을 때예요'], [M(px([P[0], B[0], P[2], 1])), '$x$항에서 ' + a + '×(' + M(T([[B[1], 'x']])) + ') 짝을 빠뜨렸을 때예요']], pfill(P)), steps: [
         '분배법칙: 앞 괄호의 각 항을 뒤 괄호의 모든 항에 곱해요.',
         M('x×(' + px(B) + ') = ' + px(pmul([0, 1], B))),
         M(a + '×(' + px(B) + ') = ' + px(psc(B, a))),
@@ -203,21 +206,21 @@
   add({ id: 'A4', line: 'A', name: '기본 곱셈공식', key: '$(A+B)^2 = A^2 + 2AB + B^2$,  $(A+B)(A-B) = A^2 - B^2$', pre: ['A3'], gen: [
     () => {
       const a = NZ(-6, 6), P = ppow([a, 1], 2);
-      return { q: M('(x ' + sg(a) + ')^2') + '을 전개하면?', ...mc(M(px(P)), [M(px([a * a, 0, 1])), M(px([a * a, a, 1])), M(px([a * a, -2 * a, 1]))], pfill(P)), steps: [
+      return { q: M('(x ' + sg(a) + ')^2') + '을 전개하면?', ...mc(M(px(P)), [[M(px([a * a, 0, 1])), '가운데 $2AB$항을 빠뜨렸을 때예요'], [M(px([a * a, a, 1])), '가운데 항에 2를 곱하지 않았을 때예요'], [M(px([a * a, -2 * a, 1])), '가운데 항의 부호를 반대로 썼을 때예요']], pfill(P)), steps: [
         '공식: ' + M('(A+B)^2 = A^2 + 2AB + B^2') + '  (가운데 ' + M('2AB') + '를 빠뜨리기 쉬워요)',
         M('A = x') + ', ' + M('B = ' + a) + ' → ' + M('x^2 + 2×x×' + ap(a) + ' + ' + ap(a) + '^2'),
         '= ' + M(px(P))]};
     },
     () => {
       const p = R(1, 3), r = R(1, 3), q = NZ(-5, 5), s = NZ(-5, 5), P = pmul([q, p], [s, r]);
-      return { q: M('(' + px([q, p]) + ')(' + px([s, r]) + ')') + '를 전개하면?', ...mc(M(px(P)), [M(px([q * s, p * s, p * r])), M(px([q * s, p * s - q * r, p * r])), M(px([-q * s, P[1], p * r]))], pfill(P)), steps: [
+      return { q: M('(' + px([q, p]) + ')(' + px([s, r]) + ')') + '를 전개하면?', ...mc(M(px(P)), [[M(px([q * s, p * s, p * r])), '$x$의 계수에서 $ad + bc$ 중 $bc$를 빠뜨렸을 때예요'], [M(px([q * s, p * s - q * r, p * r])), '$x$의 계수를 $ad + bc$가 아니라 $ad - bc$로 계산했을 때예요'], [M(px([-q * s, P[1], p * r])), '상수항 $bd$의 부호를 잘못 곱했을 때예요']], pfill(P)), steps: [
         '공식: ' + M('(ax+b)(cx+d) = acx^2 + (ad+bc)x + bd'),
         M('x^2') + ': ' + M(p + '×' + r + ' = ' + p * r) + ',  ' + M('x') + ': ' + M(p + '×' + ap(s) + ' + ' + ap(q) + '×' + r + ' = ' + P[1]) + ',  상수: ' + M(ap(q) + '×' + ap(s) + ' = ' + q * s),
         '답: ' + M(px(P))]};
     },
     () => {
       const a = R(1, 5), b = R(1, 5), P = [a * a + b * b, -2 * a];
-      return { q: M('(x - ' + a + ')^2 - (x + ' + b + ')(x - ' + b + ')') + '를 간단히 하면?', ...mc(M(px(P)), [M(px([a * a - b * b, -2 * a])), M(px([a * a + b * b, 2 * a])), M(px([a * a + b * b, -a]))], pfill(P)), steps: [
+      return { q: M('(x - ' + a + ')^2 - (x + ' + b + ')(x - ' + b + ')') + '를 간단히 하면?', ...mc(M(px(P)), [[M(px([a * a - b * b, -2 * a])), '뒤 식을 뺄 때 $-' + b * b + '$의 부호를 바꾸지 않았을 때예요'], [M(px([a * a + b * b, 2 * a])), '$(x - ' + a + ')^2$의 가운데 항 부호를 +로 썼을 때예요'], [M(px([a * a + b * b, -a])), '$(x - ' + a + ')^2$의 가운데 항에 2를 곱하지 않았을 때예요']], pfill(P)), steps: [
         '각각 전개: ' + M('(x - ' + a + ')^2 = ' + px([a * a, -2 * a, 1])) + ',  ' + M('(x + ' + b + ')(x - ' + b + ') = ' + px([-b * b, 0, 1])),
         '빼기는 괄호째로: ' + M('(' + px([a * a, -2 * a, 1]) + ') - (' + px([-b * b, 0, 1]) + ')'),
         M('x^2') + '은 지워지고 ' + M(px(P))]};
@@ -225,7 +228,7 @@
     () => {
       const p = R(1, 4), q = R(1, 4), s = pick([1, -1]);
       const ans = M(T([[p * p, 'a^2'], [2 * p * q * s, 'ab'], [q * q, 'b^2']]));
-      return { q: M('(' + T([[p, 'a'], [s * q, 'b']]) + ')^2') + '을 전개하면?', ...mc(ans, [M(T([[p * p, 'a^2'], [q * q, 'b^2']])), M(T([[p * p, 'a^2'], [p * q * s, 'ab'], [q * q, 'b^2']])), M(T([[p * p, 'a^2'], [2 * p * q * s, 'ab'], [-q * q, 'b^2']])), M(T([[p * p, 'a^2'], [-2 * p * q * s, 'ab'], [q * q, 'b^2']]))], null), steps: [
+      return { q: M('(' + T([[p, 'a'], [s * q, 'b']]) + ')^2') + '을 전개하면?', ...mc(ans, [[M(T([[p * p, 'a^2'], [q * q, 'b^2']])), '가운데 $2AB$항을 빠뜨렸을 때예요'], [M(T([[p * p, 'a^2'], [p * q * s, 'ab'], [q * q, 'b^2']])), '가운데 항에 2를 곱하지 않았을 때예요'], [M(T([[p * p, 'a^2'], [2 * p * q * s, 'ab'], [-q * q, 'b^2']])), '$B^2$을 음수로 썼을 때예요 (제곱은 항상 +)'], [M(T([[p * p, 'a^2'], [-2 * p * q * s, 'ab'], [q * q, 'b^2']])), '가운데 항의 부호를 반대로 썼을 때예요']], null), steps: [
         '공식 ' + M('(A+B)^2 = A^2 + 2AB + B^2') + '에서 ' + M('A = ' + T([[p, 'a']])) + ', ' + M('B = ' + T([[s * q, 'b']])),
         M('A^2 = ' + T([[p * p, 'a^2']])) + ',  ' + M('2AB = ' + T([[2 * p * q * s, 'ab']])) + ',  ' + M('B^2 = ' + T([[q * q, 'b^2']])) + '  (제곱은 항상 +)',
         '답: ' + ans]};
@@ -234,7 +237,7 @@
   add({ id: 'A5', line: 'A', name: '고1 곱셈공식', key: '$(A+B)^3 = A^3 + 3A^2B + 3AB^2 + B^3$,  $(A+B)(A^2-AB+B^2) = A^3+B^3$,  $(A+B+C)^2 = A^2+B^2+C^2+2AB+2BC+2CA$', pre: ['A4'], gen: [
     () => {
       const a = R(1, 3), P = ppow([a, 1], 3);
-      return { q: M('(x + ' + a + ')^3') + '을 전개하면?', ...mc(M(px(P)), [M(px([a ** 3, 0, 0, 1])), M(px([a ** 3, a * a, a, 1])), M(px([a ** 3, 3 * a, 3 * a, 1]))], pfill(P)), steps: [
+      return { q: M('(x + ' + a + ')^3') + '을 전개하면?', ...mc(M(px(P)), [[M(px([a ** 3, 0, 0, 1])), '$A^3 + B^3$만 쓰고 가운데 두 항을 빠뜨렸을 때예요'], [M(px([a ** 3, a * a, a, 1])), '가운데 두 항에 3을 곱하지 않았을 때예요'], [M(px([a ** 3, 3 * a, 3 * a, 1])), '$3AB^2$에서 $B$를 제곱하지 않았을 때예요']], pfill(P)), steps: [
         '공식: ' + M('(A+B)^3 = A^3 + 3A^2B + 3AB^2 + B^3') + '  (계수 1, 3, 3, 1)',
         M('x^3 + 3×x^2×' + a + ' + 3×x×' + a + '^2 + ' + a + '^3'),
         '= ' + M(px(P))]};
@@ -242,7 +245,7 @@
     () => {
       const a = R(1, 3), p = pick([1, 1, 2]), P = ppow([-a, p], 3);
       const allp = P.map(Math.abs);
-      return { q: M('(' + px([-a, p]) + ')^3') + '을 전개하면?', ...mc(M(px(P)), [M(px(allp)), M(px([-(a ** 3), 0, 0, p ** 3])), M(px([P[0], -allp[1], P[2], P[3]]))], pfill(P)), steps: [
+      return { q: M('(' + px([-a, p]) + ')^3') + '을 전개하면?', ...mc(M(px(P)), [[M(px(allp)), '$(A - B)^3$인데 부호를 번갈아 쓰지 않고 모두 +로 썼을 때예요'], [M(px([-(a ** 3), 0, 0, p ** 3])), '$A^3 - B^3$만 쓰고 가운데 두 항을 빠뜨렸을 때예요'], [M(px([P[0], -allp[1], P[2], P[3]])), '$3AB^2$항의 부호를 −로 썼을 때예요 (+, −, +, − 순서)']], pfill(P)), steps: [
         '빼기 공식: ' + M('(A-B)^3 = A^3 - 3A^2B + 3AB^2 - B^3') + '  (부호가 +, −, +, − 번갈아)',
         M('A = ' + T([[p, 'x']])) + ', ' + M('B = ' + a) + ': ' + M('A^3 = ' + T([[p ** 3, 'x^3']])) + ', ' + M('3A^2B = ' + T([[3 * p * p * a, 'x^2']])) + ', ' + M('3AB^2 = ' + T([[3 * p * a * a, 'x']])) + ', ' + M('B^3 = ' + a ** 3),
         '= ' + M(px(P))]};
@@ -250,7 +253,7 @@
     () => {
       const a = R(1, 4), s = pick([1, -1]), P = [s * a ** 3, 0, 0, 1];
       const qq = s > 0 ? '(x + ' + a + ')(' + px([a * a, -a, 1]) + ')' : '(x - ' + a + ')(' + px([a * a, a, 1]) + ')';
-      return { q: M(qq) + '를 전개하면?', ...mc(M(px(P)), [M(px([-s * a ** 3, 0, 0, 1])), M(px(ppow([s * a, 1], 3))), M(px([s * a * a, 0, 0, 1]))], pfill(P)), steps: [
+      return { q: M(qq) + '를 전개하면?', ...mc(M(px(P)), [[M(px([-s * a ** 3, 0, 0, 1])), '세제곱의 합과 차 공식을 바꿔 적용했을 때예요'], [M(px(ppow([s * a, 1], 3))), '$(A ± B)^3$ 전개 공식과 헷갈렸을 때예요'], [M(px([s * a * a, 0, 0, 1])), '상수항을 $B^3$이 아니라 $B^2$으로 계산했을 때예요']], pfill(P)), steps: [
         '괄호 안이 "제곱, 곱(부호 반대), 제곱" 꼴이면 세제곱 공식이에요: ' + M('(A ± B)(A^2 ∓ AB + B^2) = A^3 ± B^3'),
         '직접 전개해도 가운데 항들이 서로 지워져요.',
         '답: ' + M(px(P))]};
@@ -306,7 +309,7 @@
     () => {
       const k = NZ(-4, 4), m = NZ(-5, 5), r = NZ(-6, 6), f = padd(pmul(L(k), [m, 1]), [r]);
       const w = pdiv(f, [k, 1]), opt = (q, rr) => '몫 ' + M(px(q)) + ', 나머지 ' + M('' + rr);
-      return { q: M(px(f)) + '를 ' + M(lin(k)) + '로 나눈 몫과 나머지는?', ...mc(opt([m, 1], r), [opt(w.q, w.r[0]), opt([m, 1], r + k), opt([m + 2 * k, 1], r)], () => opt([m + NZ(-2, 2), 1], r)), steps: [
+      return { q: M(px(f)) + '를 ' + M(lin(k)) + '로 나눈 몫과 나머지는?', ...mc(opt([m, 1], r), [[opt(w.q, w.r[0]), '나누는 식의 부호를 반대로 보고 ' + M(lin(-k)) + '로 나눴을 때예요'], opt([m, 1], r + k), opt([m + 2 * k, 1], r)], () => opt([m + NZ(-2, 2), 1], r)), steps: [
         '최고차항끼리 나눠서 몫을 한 칸씩 정해요.', ...pdiv(f, L(k)).log, '몫 ' + M(px([m, 1])) + ', 나머지 ' + M('' + r)]};
     },
     () => {
@@ -317,13 +320,13 @@
     () => {
       const p = NZ(-3, 3), q = NZ(-4, 4), m = NZ(-4, 4), u = NZ(-5, 5), v = NZ(-5, 5);
       const B = [q, p, 1], f = padd(pmul(B, [m, 1]), [v, u]), w = pdiv(f, B);
-      return { q: M(px(f)) + '를 ' + M(px(B)) + '로 나눈 나머지는?', ...mc(M(px([v, u])), [M(px([-v, u])), M(px([v, -u])), M(px([u, v])), M(px([v, u + p]))], () => M(px([v + NZ(-3, 3), u]))), steps: [
+      return { q: M(px(f)) + '를 ' + M(px(B)) + '로 나눈 나머지는?', ...mc(M(px([v, u])), [M(px([-v, u])), M(px([v, -u])), [M(px([u, v])), '나머지의 $x$의 계수와 상수항을 바꿔 쓴 식이에요'], M(px([v, u + p]))], () => M(px([v + NZ(-3, 3), u]))), steps: [
         '이차식으로 나누면 나머지는 일차 이하예요.', ...w.log, '나머지: ' + M(px(w.r))]};
     },
     () => {
       const B = pick([[1, 0, 1], [-1, 0, 1], [NZ(-3, 3), NZ(-3, 3), 1]]), Q = [NZ(-4, 4), 1], Rm = [NZ(-5, 5), NZ(-4, 4)];
       const BQ = pmul(B, Q), f = padd(BQ, Rm);
-      return { q: '다항식 ' + M('f(x)') + '를 ' + M(px(B)) + '로 나누었을 때 몫이 ' + M(px(Q)) + ', 나머지가 ' + M(px(Rm)) + '이다. ' + M('f(x)') + '는?', ...mc(M(px(f)), [M(px(BQ)), M(px(psub(BQ, Rm))), M(px(padd(pmul(B, [-Q[0], 1]), Rm)))], pfill(f)), steps: [
+      return { q: '다항식 ' + M('f(x)') + '를 ' + M(px(B)) + '로 나누었을 때 몫이 ' + M(px(Q)) + ', 나머지가 ' + M(px(Rm)) + '이다. ' + M('f(x)') + '는?', ...mc(M(px(f)), [[M(px(BQ)), '(나누는 식)×(몫)만 계산하고 나머지를 더하지 않았을 때예요'], [M(px(psub(BQ, Rm))), '나머지를 더하지 않고 뺐을 때예요'], [M(px(padd(pmul(B, [-Q[0], 1]), Rm))), '몫의 상수항 부호를 반대로 곱했을 때예요']], pfill(f)), steps: [
         '나눗셈 관계식: ' + M('f(x) = (나누는 식)×(몫) + 나머지'),
         M('(' + px(B) + ')(' + px(Q) + ') = ' + px(BQ)),
         '나머지를 더하면 ' + M(px(f))]};
@@ -424,7 +427,7 @@
     () => {
       let p, q; do { p = NZ(-3, 3); q = NZ(-3, 3); } while (p === q);
       const a = NZ(-4, 4), b = NZ(-5, 5), r1 = a * p + b, r2 = a * q + b, ans = M(px([b, a]));
-      return { q: '다항식 ' + M('f(x)') + '를 ' + M(lin(p)) + '로 나눈 나머지는 ' + r1 + ', ' + M(lin(q)) + '로 나눈 나머지는 ' + r2 + '이다. ' + M('f(x)') + '를 ' + M(linp(p) + linp(q)) + '로 나눈 나머지는?', ...mc(ans, [M(px([b + a * (p + q), -a])), M(px([-b, a])), M(px([a, b])), M(px([b, -a]))], () => M(px([b + NZ(-3, 3), a]))), steps: [
+      return { q: '다항식 ' + M('f(x)') + '를 ' + M(lin(p)) + '로 나눈 나머지는 ' + r1 + ', ' + M(lin(q)) + '로 나눈 나머지는 ' + r2 + '이다. ' + M('f(x)') + '를 ' + M(linp(p) + linp(q)) + '로 나눈 나머지는?', ...mc(ans, [M(px([b + a * (p + q), -a])), M(px([-b, a])), [M(px([a, b])), '$ax + b$에서 $a$와 $b$의 자리를 바꿔 쓴 식이에요'], M(px([b, -a]))], () => M(px([b + NZ(-3, 3), a]))), steps: [
         '이차식으로 나누면 나머지는 일차식 ' + M('ax + b') + ': ' + M('f(x) = ' + linp(p) + linp(q) + 'Q(x) + ax + b'),
         M('x = ' + p) + ': ' + M(T([[p, 'a'], [1, 'b']]) + ' = ' + r1) + ',  ' + M('x = ' + q) + ': ' + M(T([[q, 'a'], [1, 'b']]) + ' = ' + r2),
         '빼서 풀면 ' + M('a = ' + a) + ', ' + M('b = ' + b) + ' → 나머지 ' + ans]};
@@ -458,7 +461,7 @@
     },
     () => {
       const a = R(2, 3), b = NZ(-3, 3), t = NZ(-3, 3), k = a * t + b, inner = T([[a, 'x'], [b, '']]);
-      return { q: '다항식 ' + M('f(x)') + '가 ' + M(lin(k)) + '로 나누어떨어질 때, ' + M('f(' + inner + ')') + '는 다음 중 무엇으로 나누어떨어지는가?', ...mc(M(lin(t)), [M(lin(k)), M(lin(a * k + b)), M(lin(k - b)), M(lin(-t))], () => M(lin(t + NZ(-3, 3)))), steps: [
+      return { q: '다항식 ' + M('f(x)') + '가 ' + M(lin(k)) + '로 나누어떨어질 때, ' + M('f(' + inner + ')') + '는 다음 중 무엇으로 나누어떨어지는가?', ...mc(M(lin(t)), [[M(lin(k)), M('f(x)') + '의 인수를 그대로 쓴 경우예요 (괄호 안의 식을 풀어야 해요)'], [M(lin(a * k + b)), M(inner + ' = ' + k) + '를 푸는 대신 ' + M('x') + ' 자리에 그 수를 넣었을 때예요'], [M(lin(k - b)), M(inner + ' = ' + k) + '에서 ' + M('x') + '의 계수로 나누지 않았을 때예요'], [M(lin(-t)), '근이 ' + M('x = ' + t) + '인데 인수의 부호를 반대로 쓴 경우예요']], () => M(lin(t + NZ(-3, 3)))), steps: [
         M('f(' + k + ') = 0') + '이에요. 괄호 안이 ' + k + JO(k, '이', '가') + ' 되면 0이 된다는 뜻.',
         M(inner + ' = ' + k) + ' → ' + M('x = ' + t),
         M('f(' + inner + ')') + '는 ' + M('x = ' + t) + '일 때 0 → ' + M(lin(t)) + '로 나누어떨어져요.']};
@@ -485,7 +488,7 @@
     () => {
       const c = [1, NZ(-5, 5), NZ(-5, 5), NZ(-6, 6)], k = -R(1, 3), s = syn(c, k), w = syn(c, -k);
       const opt = (b) => '몫 ' + M(px(lo(b.slice(0, 3)))) + ', 나머지 ' + M('' + b[3]);
-      return { q: M(px(lo(c))) + '를 ' + M(lin(k)) + '로 나눈 몫과 나머지는?', ...mc(opt(s.bot), [opt(w.bot), opt([s.bot[0], s.bot[1], s.bot[2], -s.bot[3]]), opt([s.bot[0], s.bot[1] + 1, s.bot[2], s.bot[3]])], () => opt([1, s.bot[1] + NZ(-2, 2), s.bot[2], s.bot[3]])), steps: [
+      return { q: M(px(lo(c))) + '를 ' + M(lin(k)) + '로 나눈 몫과 나머지는?', ...mc(opt(s.bot), [[opt(w.bot), '조립제법 왼쪽 수의 부호를 반대로 썼을 때예요 (' + M('' + k) + ' 대신 ' + M('' + (-k)) + ')'], opt([s.bot[0], s.bot[1], s.bot[2], -s.bot[3]]), opt([s.bot[0], s.bot[1] + 1, s.bot[2], s.bot[3]])], () => opt([1, s.bot[1] + NZ(-2, 2), s.bot[2], s.bot[3]])), steps: [
         M(lin(k)) + '는 ' + M('x - (' + k + ')') + ' → 조립제법 왼쪽에는 **' + k + '**를 써요 (부호 주의!)',
         { syn: { k: '' + k, top: c, mid: s.mid, bot: s.bot } },
         opt(s.bot)]};
@@ -495,7 +498,7 @@
       const c = hi(f), bot = [c[0]], mid = [null];
       for (let i = 1; i < c.length; i++) { mid[i] = bot[i - 1] * sgn / 2; bot[i] = c[i] + mid[i]; }
       const opt = (q, r) => '몫 ' + M(px(q)) + ', 나머지 ' + M('' + r), dv = sgn > 0 ? '2x - 1' : '2x + 1';
-      return { q: M(px(f)) + '를 ' + M(dv) + '로 나눈 몫과 나머지는?', ...mc(opt(Q, Rr), [opt(psc(Q, 2), Rr), opt(Q, 2 * Rr), opt(psc(Q, 2), 2 * Rr)], () => opt([Q[0] + NZ(-2, 2), Q[1], Q[2]], Rr)), steps: [
+      return { q: M(px(f)) + '를 ' + M(dv) + '로 나눈 몫과 나머지는?', ...mc(opt(Q, Rr), [[opt(psc(Q, 2), Rr), '조립제법의 몫을 2로 나누지 않았을 때예요'], [opt(Q, 2 * Rr), '나머지에도 2를 곱했을 때예요 (나머지는 그대로예요)'], [opt(psc(Q, 2), 2 * Rr), '몫은 2로 나누지 않고 나머지는 2배 한 경우예요']], () => opt([Q[0] + NZ(-2, 2), Q[1], Q[2]], Rr)), steps: [
         M(dv + ' = 2(x ' + (sgn > 0 ? '- ' : '+ ') + '\\frac{1}{2})') + ' → 먼저 ' + M('x ' + (sgn > 0 ? '- ' : '+ ') + '\\frac{1}{2}') + '로 조립제법',
         { syn: { k: (sgn < 0 ? '-' : '') + '\\frac{1}{2}', top: c, mid, bot } },
         M('f(x) = (x ' + (sgn > 0 ? '- ' : '+ ') + '\\frac{1}{2})(' + px(lo(bot.slice(0, 3))) + ') + ' + ap(Rr) + ' = (' + dv + ')(' + px(Q) + ') ' + sg(Rr)),
@@ -506,7 +509,7 @@
   add({ id: 'C1', line: 'C', name: '인수분해 공식', key: '곱셈공식을 거꾸로! 전개된 모양을 보고 어떤 공식인지 떠올려요.', pre: ['A5'], gen: [
     () => {
       const a = NZ(-6, 6), b = NZ(-6, 6), f = pmul(L(-a), L(-b));
-      return { q: M(px(f)) + '를 인수분해하면?', ...mc(M(facs([-a, -b])), [M(facs([a, b])), M(facs([-a, b])), M(facs([a, -b]))], () => M(facs([-a + NZ(-2, 2), -b]))), steps: [
+      return { q: M(px(f)) + '를 인수분해하면?', ...mc(M(facs([-a, -b])), [[M(facs([a, b])), '찾은 두 수를 근으로 착각해 부호를 모두 반대로 쓴 경우예요'], M(facs([-a, b])), M(facs([a, -b]))], () => M(facs([-a + NZ(-2, 2), -b]))), steps: [
         '곱해서 ' + f[0] + ', 더해서 ' + f[1] + '인 두 수를 찾아요.',
         M(ap(a) + '×' + ap(b) + ' = ' + a * b) + ', ' + M(ap(a) + ' + ' + ap(b) + ' = ' + (a + b)),
         '답: ' + M(facs([-a, -b]))]};
@@ -520,7 +523,7 @@
           '답: ' + M('(x ' + sg(a) + ')^3')]};
       }
       const p = R(1, 3), q = NZ(-5, 5), f = ppow([q, p], 2), A = px([q, p]);
-      return { q: M(px(f)) + '를 인수분해하면?', ...mc(M('(' + A + ')^2'), [M('(' + px([-q, p]) + ')^2'), M('(' + A + ')(' + px([-q, p]) + ')')], () => M('(' + px([q + NZ(-2, 2), p]) + ')^2')), steps: [
+      return { q: M(px(f)) + '를 인수분해하면?', ...mc(M('(' + A + ')^2'), [M('(' + px([-q, p]) + ')^2'), [M('(' + A + ')(' + px([-q, p]) + ')'), '완전제곱식을 제곱의 차 꼴 $(A+B)(A-B)$로 착각했을 때예요']], () => M('(' + px([q + NZ(-2, 2), p]) + ')^2')), steps: [
         '양 끝이 제곱수: ' + M(T([[p * p, 'x^2']]) + ' = (' + T([[p, 'x']]) + ')^2') + ', ' + M(q * q + ' = ' + Math.abs(q) + '^2'),
         '가운데 ' + M(T([[2 * p * q, 'x']]) + ' = 2×' + T([[p, 'x']]) + '×' + ap(q)) + ' → 완전제곱식',
         '답: ' + M('(' + A + ')^2')]};
@@ -529,7 +532,7 @@
       const a = R(1, 4), p = pick([1, 1, 2]), s = pick([1, -1]), f = [s * a ** 3, 0, 0, p ** 3];
       const A = T([[p, 'x']]), sq = T([[p * p, 'x^2'], [-s * p * a, 'x'], [a * a, '']]);
       const ans = M('(' + T([[p, 'x'], [s * a, '']]) + ')(' + sq + ')');
-      return { q: M(px(f)) + '를 인수분해하면?', ...mc(ans, [M('(' + T([[p, 'x'], [-s * a, '']]) + ')(' + T([[p * p, 'x^2'], [s * p * a, 'x'], [a * a, '']]) + ')'), M('(' + T([[p, 'x'], [s * a, '']]) + ')(' + T([[p * p, 'x^2'], [s * p * a, 'x'], [a * a, '']]) + ')'), M('(' + T([[p, 'x'], [s * a, '']]) + ')^3')], null), steps: [
+      return { q: M(px(f)) + '를 인수분해하면?', ...mc(ans, [[M('(' + T([[p, 'x'], [-s * a, '']]) + ')(' + T([[p * p, 'x^2'], [s * p * a, 'x'], [a * a, '']]) + ')'), '세제곱의 합과 차 공식을 바꿔 썼을 때예요'], [M('(' + T([[p, 'x'], [s * a, '']]) + ')(' + T([[p * p, 'x^2'], [s * p * a, 'x'], [a * a, '']]) + ')'), '두 번째 괄호 가운데 항의 부호를 반대로 하지 않았을 때예요'], [M('(' + T([[p, 'x'], [s * a, '']]) + ')^3'), '세제곱의 ' + (s > 0 ? '합' : '차') + '을 $(A ± B)^3$으로 착각했을 때예요']], null), steps: [
         M(px(f) + ' = (' + A + ')^3 ' + (s > 0 ? '+ ' : '- ') + a + '^3') + ' → 세제곱의 ' + (s > 0 ? '합' : '차'),
         '공식: ' + M(s > 0 ? 'A^3 + B^3 = (A + B)(A^2 - AB + B^2)' : 'A^3 - B^3 = (A - B)(A^2 + AB + B^2)') + '  (두 번째 괄호 가운데 부호는 반대)',
         '답: ' + ans]};
@@ -562,13 +565,13 @@
       if (R(0, 1)) {
         let s, t; do { s = R(1, 4); t = R(1, 4); } while (s === t);
         const f = [s * s * t * t, 0, -(s * s + t * t), 0, 1], ans = M(facs([s, -s, t, -t]));
-        return { q: M(px(f)) + '를 인수분해하면?', ...mc(ans, [M('(x^2 + ' + s * s + ')(x^2 + ' + t * t + ')'), M(facs([s, s, t, t])), M('(x^2 + ' + s * s + ')' + facs([t, -t]))], null), steps: [
+        return { q: M(px(f)) + '를 인수분해하면?', ...mc(ans, [M('(x^2 + ' + s * s + ')(x^2 + ' + t * t + ')'), [M(facs([s, s, t, t])), '제곱의 차 $x^2 - a^2$을 $(x - a)^2$으로 잘못 분해했을 때예요'], M('(x^2 + ' + s * s + ')' + facs([t, -t]))], null), steps: [
           M('x^2 = X') + '로 치환: ' + M(px([s * s * t * t, -(s * s + t * t), 1], 'X') + ' = (X - ' + s * s + ')(X - ' + t * t + ')'),
           '되돌리면 ' + M('(x^2 - ' + s * s + ')(x^2 - ' + t * t + ')'),
           '제곱의 차를 한 번 더: ' + ans]};
       }
       const s = R(1, 4); let m; do m = R(1, 5); while (m === s * s); const f = [-m * s * s, 0, m - s * s, 0, 1], ans = M(facs([s, -s], ['(x^2 + ' + m + ')']));
-      return { q: M(px(f)) + '를 인수분해하면?', ...mc(ans, [M('(x^2 - ' + m + ')(x^2 + ' + s * s + ')'), M(facs([s, s], ['(x^2 + ' + m + ')'])), M(facs([s, -s], ['(x^2 - ' + m + ')']))], null), steps: [
+      return { q: M(px(f)) + '를 인수분해하면?', ...mc(ans, [M('(x^2 - ' + m + ')(x^2 + ' + s * s + ')'), [M(facs([s, s], ['(x^2 + ' + m + ')'])), '제곱의 차 $x^2 - ' + s * s + '$을 $(x - ' + s + ')^2$으로 잘못 분해했을 때예요'], M(facs([s, -s], ['(x^2 - ' + m + ')']))], null), steps: [
         M('x^2 = X') + '로 치환: ' + M(px([-m * s * s, m - s * s, 1], 'X') + ' = (X - ' + s * s + ')(X + ' + m + ')'),
         '되돌리면 ' + M('(x^2 - ' + s * s + ')(x^2 + ' + m + ')'),
         M('x^2 - ' + s * s) + '는 한 번 더 분해, ' + M('x^2 + ' + m) + '은 더 안 돼요 → ' + ans]};
@@ -577,7 +580,7 @@
       let m, n; do { m = R(1, 4); n = R(1, 3); } while (n * n >= 4 * m);
       const k = 2 * m - n * n, f = [m * m, 0, k, 0, 1];
       const F1 = T([[1, 'x^2'], [n, 'x'], [m, '']]), F2 = T([[1, 'x^2'], [-n, 'x'], [m, '']]), ans = M('(' + F1 + ')(' + F2 + ')');
-      return { q: M(px(f)) + '를 인수분해하면?', ...mc(ans, [M('(x^2 + ' + m + ')^2'), M('(' + T([[1, 'x^2'], [n, 'x'], [-m, '']]) + ')(' + T([[1, 'x^2'], [-n, 'x'], [-m, '']]) + ')'), M('(' + F1 + ')^2')], null), steps: [
+      return { q: M(px(f)) + '를 인수분해하면?', ...mc(ans, [[M('(x^2 + ' + m + ')^2'), '완전제곱식만 만들고 빼야 할 $x^2$항을 빠뜨렸을 때예요'], M('(' + T([[1, 'x^2'], [n, 'x'], [-m, '']]) + ')(' + T([[1, 'x^2'], [-n, 'x'], [-m, '']]) + ')'), M('(' + F1 + ')^2')], null), steps: [
         M('x^2 = X') + '로 치환해도 인수분해가 안 돼요 → 완전제곱식을 만들어 빼요.',
         M(px(f) + ' = (x^2 + ' + m + ')^2 - ' + (n * n === 1 ? '' : n * n) + 'x^2') + '  (' + M('(x^2+' + m + ')^2 = x^4 + ' + 2 * m + 'x^2 + ' + m * m) + ')',
         '제곱의 차: ' + M('(x^2 + ' + m + ')^2 - (' + (n === 1 ? '' : n) + 'x)^2') + ' = ' + ans]};
@@ -586,7 +589,7 @@
       let a, c, b, d; do { a = NZ(-3, 3); c = NZ(-3, 3); b = NZ(-3, 3); d = NZ(-3, 3); } while (a === c || b === d || a + c === 0);
       const f = T([[1, 'x^2'], [a + c, 'xy'], [a * c, 'y^2'], [b + d, 'x'], [a * d + b * c, 'y'], [b * d, '']]);
       const F = (p, q, r, s) => M('(' + T([[1, 'x'], [p, 'y'], [q, '']]) + ')(' + T([[1, 'x'], [r, 'y'], [s, '']]) + ')');
-      return { q: M(f) + '를 인수분해하면?', ...mc(F(a, b, c, d), [F(a, d, c, b), F(a, -b, c, -d), F(-a, b, -c, d)], () => F(a, b + NZ(-2, 2), c, d)), steps: [
+      return { q: M(f) + '를 인수분해하면?', ...mc(F(a, b, c, d), [[F(a, d, c, b), '상수 부분 인수의 짝을 엇갈리게 맞췄을 때예요 ($y$의 계수가 달라져요)'], F(a, -b, c, -d), F(-a, b, -c, d)], () => F(a, b + NZ(-2, 2), c, d)), steps: [
         '문자가 여러 개면 한 문자(' + M('x') + ')에 대해 내림차순 정리:',
         M('x^2 + {' + T([[a + c, 'y'], [b + d, '']]) + '}x + (' + T([[a * c, 'y^2'], [a * d + b * c, 'y'], [b * d, '']]) + ')'),
         '상수 부분을 인수분해: ' + M('(' + T([[a, 'y'], [b, '']]) + ')(' + T([[c, 'y'], [d, '']]) + ')') + ', 둘을 더하면 ' + M('x') + '의 계수 ' + M(T([[a + c, 'y'], [b + d, '']])) + ' ✓',
@@ -603,7 +606,7 @@
     () => {
       const p = NZ(-4, 4), q = NZ(-4, 4), f = pmul(pmul(L(1), L(p)), L(q)), s = syn(hi(f), 1), ans = M(facs([1, p, q]));
       const fl = i => { const r = [1, p, q]; r[i] = -r[i]; return M(facs(r)); };
-      return { q: M(px(f)) + '를 인수분해하면?', ...mc(ans, [fl(1), fl(2), fl(0), M(facs([-1, -p, -q]))], () => M(facs([1, p + NZ(-2, 2), q]))), steps: [
+      return { q: M(px(f)) + '를 인수분해하면?', ...mc(ans, [fl(1), fl(2), fl(0), [M(facs([-1, -p, -q])), '근을 인수로 바꿀 때 부호를 모두 반대로 쓴 경우예요']], () => M(facs([1, p + NZ(-2, 2), q]))), steps: [
         M('f(1) = ' + evs(f, 1) + ' = 0') + ' → ' + M('x - 1') + '이 인수',
         { syn: { k: '1', top: hi(f), mid: s.mid, bot: s.bot } },
         '몫 ' + M(px(lo(s.bot.slice(0, 3))) + ' = ' + facs([p, q])) + ' → 답: ' + ans]};
@@ -622,7 +625,7 @@
       let p, q, b, c; do { p = NZ(-3, 3); q = NZ(-3, 3); b = NZ(-3, 3); c = R(1, 5); } while (p === q || b * b - 4 * c >= 0);
       const f = pmul(pmul(L(p), L(q)), [c, b, 1]), r1 = rootSteps(f), s1 = syn(hi(f), r1.r), f2 = lo(s1.bot.slice(0, 4)), r2 = rootSteps(f2), s2 = syn(hi(f2), r2.r);
       const qd = '(' + px([c, b, 1]) + ')', ans = M(facs([p, q], [qd]));
-      return { q: M(px(f)) + '를 인수분해하면?', ...mc(ans, [M(facs([-p, -q], [qd])), M(facs([p, -q], [qd])), M(facs([p, q], ['(' + px([c, -b, 1]) + ')']))], () => M(facs([-p, q], [qd]))), steps: [
+      return { q: M(px(f)) + '를 인수분해하면?', ...mc(ans, [[M(facs([-p, -q], [qd])), '찾은 근 ' + M('x = ' + p) + ', ' + M('x = ' + q) + '의 인수 부호를 반대로 쓴 경우예요'], M(facs([p, -q], [qd])), M(facs([p, q], ['(' + px([c, -b, 1]) + ')']))], () => M(facs([-p, q], [qd]))), steps: [
         '사차식도 같은 방법이에요. ' + r1.line,
         { syn: { k: '' + r1.r, top: hi(f), mid: s1.mid, bot: s1.bot } },
         '몫 ' + M(px(f2)) + '에서 한 번 더: ' + r2.line,
@@ -692,7 +695,7 @@
   const W = (id, fn) => C.find(c => c.id === id).gen.unshift(fn);
   W('A2', () => {
     const p = R(2, 5), q = R(2, 5), a = NZ(-5, 5), b = NZ(-5, 5), ans = M(px([p * a - q * b, p - q]));
-    return { q: M(p + '(x ' + sg(a) + ') - ' + q + '(x ' + sg(b) + ')') + '를 간단히 하면?', ...mc(ans, [M(px([p * a + q * b, p - q])), M(px([a - b, p - q])), M(px([p * a - q * b, p + q]))], () => M(px([p * a - q * b + NZ(-3, 3), p - q]))), steps: [
+    return { q: M(p + '(x ' + sg(a) + ') - ' + q + '(x ' + sg(b) + ')') + '를 간단히 하면?', ...mc(ans, [[M(px([p * a + q * b, p - q])), '뒤 괄호의 상수항에 곱할 때 빼기 부호를 빠뜨렸을 때예요'], [M(px([a - b, p - q])), '괄호 앞의 수를 상수항에는 곱하지 않았을 때예요'], [M(px([p * a - q * b, p + q])), '뒤 괄호의 $x$에 곱할 때 빼기 부호를 빠뜨렸을 때예요']], () => M(px([p * a - q * b + NZ(-3, 3), p - q]))), steps: [
       '괄호 앞의 수를 괄호 안 **모든 항**에 곱해요.',
       M(p + '(x ' + sg(a) + ') = ' + px([p * a, p])) + ',  ' + M('-' + q + '(x ' + sg(b) + ') = ' + px([-q * b, -q])) + '  (빼기는 부호까지 곱해요)',
       '같은 것끼리 모으면 ' + ans]};
@@ -700,14 +703,14 @@
   W('A3', () => {
     const a = NZ(-5, 5), b = NZ(-5, 5), m = R(1, 4), n = R(1, 4), ans = M(T([[a * b, mono(m + n)]]));
     const A = T([[a, mono(m)]]), B = T([[b, mono(n)]]);
-    return { q: M('(' + A + ')×(' + B + ')') + '를 계산하면?', ...mc(ans, [M(T([[a * b, mono(m * n)]])), M(T([[a + b, mono(m + n)]])), M(T([[-a * b, mono(m + n)]]))], () => M(T([[a * b, mono(m + n + NZ(-1, 1) || 1)]]))), steps: [
+    return { q: M('(' + A + ')×(' + B + ')') + '를 계산하면?', ...mc(ans, [[M(T([[a * b, mono(m * n)]])), '지수를 더하지 않고 곱했을 때예요'], [M(T([[a + b, mono(m + n)]])), '계수를 곱하지 않고 더했을 때예요'], [M(T([[-a * b, mono(m + n)]])), '계수끼리 곱할 때 부호를 잘못 정했을 때예요']], () => M(T([[a * b, mono(m + n + NZ(-1, 1) || 1)]]))), steps: [
       '숫자는 숫자끼리, 문자는 문자끼리 곱해요.',
       '숫자: ' + M(ap(a) + '×' + ap(b) + ' = ' + a * b) + ',  문자: ' + M('x^' + m + '×x^' + n + ' = x^{' + m + '+' + n + '} = ' + (mono(m + n))) + '  (곱하면 지수는 **더해요**)',
       '답: ' + ans]};
   });
   W('A4', () => {
     const a = NZ(-6, 6), b = NZ(-6, 6), P = pmul([a, 1], [b, 1]);
-    return { q: M('(x ' + sg(a) + ')(x ' + sg(b) + ')') + '를 전개하면?', ...mc(M(px(P)), [M(px([a + b, a * b, 1])), M(px([-a * b, a + b, 1])), M(px([a * b, a - b, 1]))], pfill(P)), steps: [
+    return { q: M('(x ' + sg(a) + ')(x ' + sg(b) + ')') + '를 전개하면?', ...mc(M(px(P)), [[M(px([a + b, a * b, 1])), '합과 곱의 자리를 바꿔 썼을 때예요'], [M(px([-a * b, a + b, 1])), '상수항(두 수의 곱)의 부호를 잘못 정했을 때예요'], [M(px([a * b, a - b, 1])), '$x$의 계수를 $a + b$가 아니라 $a - b$로 계산했을 때예요']], pfill(P)), steps: [
       '공식: ' + M('(x+a)(x+b) = x^2 + (a+b)x + ab') + '  — 더한 것이 가운데, 곱한 것이 끝',
       M('a + b = ' + ap(a) + ' + ' + ap(b) + ' = ' + (a + b)) + ',  ' + M('ab = ' + ap(a) + '×' + ap(b) + ' = ' + a * b),
       '답: ' + M(px(P))]};
@@ -716,29 +719,29 @@
     if (R(0, 1)) {
       const p = R(1, 3), q = R(1, 7), f = [-q * q, 0, p * p], A = T([[p, 'x']]);
       const ans = M('(' + A + ' + ' + q + ')(' + A + ' - ' + q + ')');
-      return { q: M(px(f)) + '를 인수분해하면?', ...mc(ans, [M('(' + A + ' - ' + q + ')^2'), M('(' + A + ' + ' + q + ')^2'), M('(' + A + ' - ' + q + ')(' + A + ' + ' + (q + 1) + ')')], null), steps: [
+      return { q: M(px(f)) + '를 인수분해하면?', ...mc(ans, [[M('(' + A + ' - ' + q + ')^2'), '제곱의 차를 완전제곱식으로 착각했을 때예요'], [M('(' + A + ' + ' + q + ')^2'), '제곱의 차를 완전제곱식으로 착각했을 때예요'], M('(' + A + ' - ' + q + ')(' + A + ' + ' + (q + 1) + ')')], null), steps: [
         '제곱 − 제곱 꼴이에요: ' + M(px(f) + ' = (' + A + ')^2 - ' + q + '^2'),
         '공식: ' + M('A^2 - B^2 = (A + B)(A - B)'),
         '답: ' + ans]};
     }
     const k = R(2, 4), u = NZ(-4, 4), v = NZ(-5, 5), f = [0, k * v, k * u];
     const ans = M(T([[k, 'x']]) + '(' + px([v, u]) + ')');
-    return { q: M(px(f)) + '를 인수분해하면?', ...mc(ans, [M(T([[k, 'x']]) + '(' + px([k * v, u]) + ')'), M(k + '(' + px([v, u * k]) + ')'), M(T([[k, 'x']]) + '(' + px([-v, u]) + ')')], null), steps: [
+    return { q: M(px(f)) + '를 인수분해하면?', ...mc(ans, [[M(T([[k, 'x']]) + '(' + px([k * v, u]) + ')'), '공통인수로 묶을 때 상수항은 공통인수로 나누지 않았을 때예요'], M(k + '(' + px([v, u * k]) + ')'), M(T([[k, 'x']]) + '(' + px([-v, u]) + ')')], null), steps: [
       '모든 항에 공통으로 들어 있는 것(공통인수)을 찾아요: 숫자 ' + k + '와 문자 ' + M('x'),
       M(T([[k * u, 'x^2']]) + ' = ' + k + 'x × ' + T([[u, 'x']])) + ',  ' + M(T([[k * v, 'x']]) + ' = ' + k + 'x × ' + ap(v)),
       '공통인수로 묶으면 ' + ans]};
   });
 
-  root.MK = { R, NZ, pick, shuf, ap, sg, pl, T, trim, mono, px, padd, psc, psub, pmul, ppow, pev, peq, deg, L, lin, linp, evs, facs, pdiv, syn, hi, lo, mc, M, pfill, num, xy,
+  root.MK = { withWy, R, NZ, pick, shuf, ap, sg, pl, T, trim, mono, px, padd, psc, psub, pmul, ppow, pev, peq, deg, L, lin, linp, evs, facs, pdiv, syn, hi, lo, mc, M, pfill, num, xy,
     unit(id, title, lines, list) {
       const by = {}; list.forEach(c => { by[c.id] = c; });
-      const api = { title, lines, concepts: list, byId: by, make(cid, lv) { const c = by[cid]; const p = c.gen[Math.min(lv, c.gen.length - 1)](); if (p.t === 'num') p.a = p.a + 0; p.steps = p.steps.map(x => (typeof x === 'object' ? x : '' + x)); p.cid = cid; p.lv = lv; return p; } };
+      const api = { title, lines, concepts: list, byId: by, make(cid, lv) { const c = by[cid]; const p = withWy(c.gen[Math.min(lv, c.gen.length - 1)]()); if (p.t === 'num') p.a = p.a + 0; p.steps = p.steps.map(x => (typeof x === 'object' ? x : '' + x)); p.cid = cid; p.lv = lv; return p; } };
       root.UNITS = root.UNITS || {}; root.UNITS[id] = api; return api;
     } };
   const byId = {}; C.forEach(c => { byId[c.id] = c; });
   function make(cid, lv) {
     const c = byId[cid]; const g = c.gen[Math.min(lv, c.gen.length - 1)];
-    const p = g(); if (p.t === 'num') p.a = p.a + 0; p.cid = cid; p.lv = lv; return p;
+    const p = withWy(g()); if (p.t === 'num') p.a = p.a + 0; p.cid = cid; p.lv = lv; return p;
   }
   const api = { title: '다항식', lines: { A: '다항식의 연산', B: '나머지정리', C: '인수분해' }, concepts: C, byId, make, _u: { px, pev, pmul, padd, ppow, L, trim, hi, lo, syn, facs } };
   if (typeof module !== 'undefined') module.exports = api; else { root.BANK = api; root.UNITS = root.UNITS || {}; root.UNITS['cm1-poly'] = api; }

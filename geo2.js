@@ -42,18 +42,18 @@
   add({ id: 'A2', line: 'A', name: '선분의 내분점과 무게중심', key: '$AB$를 $m : n$으로 내분하는 점: $(\\frac{mx_2 + nx_1}{m + n}, \\frac{my_2 + ny_1}{m + n})$. 무게중심: 세 꼭짓점 좌표의 평균.', pre: ['A1'], gen: [
     () => {
       const x1 = R(-5, 5), y1 = R(-5, 5), x2 = x1 + 2 * NZ(-3, 3), y2 = y1 + 2 * NZ(-3, 3), mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
-      return { q: '두 점 ' + P('A', x1, y1) + ', ' + P('B', x2, y2) + '를 잇는 선분 ' + M('AB') + '의 중점의 좌표는?', ...mc(M(pr(mx, my)), [M(pr(my, mx)), M(pr(x2 - x1, y2 - y1)), M(pr((x2 - x1) / 2, (y2 - y1) / 2))], () => M(pr(mx + NZ(-2, 2), my))), svg: G.plane({ pts: [[x1, y1, 'A'], [x2, y2, 'B']], segs: [[x1, y1, x2, y2]] }), steps: [
+      return { q: '두 점 ' + P('A', x1, y1) + ', ' + P('B', x2, y2) + '를 잇는 선분 ' + M('AB') + '의 중점의 좌표는?', ...mc(M(pr(mx, my)), [[M(pr(my, mx)), '$x$좌표와 $y$좌표를 서로 바꿔 적었을 때예요'], [M(pr(x2 - x1, y2 - y1)), '좌표를 더하지 않고 빼기만 하고, 2로 나누지도 않았을 때예요'], [M(pr((x2 - x1) / 2, (y2 - y1) / 2)), '두 좌표를 더하지 않고 빼서 2로 나눴을 때예요']], () => M(pr(mx + NZ(-2, 2), my))), svg: G.plane({ pts: [[x1, y1, 'A'], [x2, y2, 'B']], segs: [[x1, y1, x2, y2]] }), steps: [
         '중점은 두 점 좌표의 평균', M('(\\frac{' + x1 + ' + ' + ap(x2) + '}{2}, \\frac{' + y1 + ' + ' + ap(y2) + '}{2}) = ' + pr(mx, my))]};
     },
     () => {
       const m = R(1, 3), n = pick([1, 2, 3].filter(v => v !== m)), x1 = R(-4, 4), y1 = R(-4, 4), dx = NZ(-2, 2), dy = NZ(-2, 2), x2 = x1 + (m + n) * dx, y2 = y1 + (m + n) * dy, px = x1 + m * dx, py = y1 + m * dy;
-      return { q: '두 점 ' + P('A', x1, y1) + ', ' + P('B', x2, y2) + '에 대하여 선분 ' + M('AB') + '를 ' + m + ' : ' + n + '로 내분하는 점의 좌표는?', ...mc(M(pr(px, py)), [M(pr(x1 + n * dx, y1 + n * dy)), M(pr((x1 + x2) / 2, (y1 + y2) / 2)), M(pr(px, py + (m + n)))], () => M(pr(px + NZ(-2, 2), py))), svg: G.plane({ pts: [[x1, y1, 'A'], [x2, y2, 'B']], segs: [[x1, y1, x2, y2]] }), steps: [
+      return { q: '두 점 ' + P('A', x1, y1) + ', ' + P('B', x2, y2) + '에 대하여 선분 ' + M('AB') + '를 ' + m + ' : ' + n + '로 내분하는 점의 좌표는?', ...mc(M(pr(px, py)), [[M(pr(x1 + n * dx, y1 + n * dy)), '비율을 엇갈리지 않고 거꾸로 곱해 ' + n + ' : ' + m + '로 내분했을 때예요'], [M(pr((x1 + x2) / 2, (y1 + y2) / 2)), '비율을 무시하고 중점을 구했을 때예요'], M(pr(px, py + (m + n)))], () => M(pr(px + NZ(-2, 2), py))), svg: G.plane({ pts: [[x1, y1, 'A'], [x2, y2, 'B']], segs: [[x1, y1, x2, y2]] }), steps: [
         M('x = \\frac{' + m + '×' + ap(x2) + ' + ' + n + '×' + ap(x1) + '}{' + (m + n) + '} = ' + px) + ',  ' + M('y = \\frac{' + m + '×' + ap(y2) + ' + ' + n + '×' + ap(y1) + '}{' + (m + n) + '} = ' + py),
         '(' + M('B') + '쪽 좌표에 ' + m + ', ' + M('A') + '쪽 좌표에 ' + n + '을 곱해요 — 엇갈려 곱하기)']};
     },
     () => {
       const gx = R(-3, 3), gy = R(-3, 3), x1 = R(-5, 5), y1 = R(-5, 5), x2 = R(-5, 5), y2 = R(-5, 5), x3 = 3 * gx - x1 - x2, y3 = 3 * gy - y1 - y2;
-      return { q: '세 점 ' + P('A', x1, y1) + ', ' + P('B', x2, y2) + ', ' + P('C', x3, y3) + '을 꼭짓점으로 하는 삼각형의 무게중심의 좌표는?', ...mc(M(pr(gx, gy)), [M(pr(gy, gx)), M(pr(x1 + x2 + x3, y1 + y2 + y3)), M(pr(gx, -gy))], () => M(pr(gx + NZ(-2, 2), gy))), steps: [
+      return { q: '세 점 ' + P('A', x1, y1) + ', ' + P('B', x2, y2) + ', ' + P('C', x3, y3) + '을 꼭짓점으로 하는 삼각형의 무게중심의 좌표는?', ...mc(M(pr(gx, gy)), [[M(pr(gy, gx)), '$x$좌표와 $y$좌표를 서로 바꿔 적었을 때예요'], [M(pr(x1 + x2 + x3, y1 + y2 + y3)), '세 좌표를 더하기만 하고 3으로 나누지 않았을 때예요'], M(pr(gx, -gy))], () => M(pr(gx + NZ(-2, 2), gy))), steps: [
         '무게중심 = 세 꼭짓점 좌표의 평균', M('(\\frac{' + x1 + ' + ' + ap(x2) + ' + ' + ap(x3) + '}{3}, \\frac{' + y1 + ' + ' + ap(y2) + ' + ' + ap(y3) + '}{3}) = ' + pr(gx, gy))]};
     },
     () => {
@@ -72,7 +72,7 @@
     () => {
       let x1, x2, m; do { x1 = R(-4, 3); x2 = x1 + R(1, 3); m = NZ(-3, 3); } while (false);
       const y1 = R(-4, 4), y2 = y1 + m * (x2 - x1), k = y1 - m * x1;
-      return { q: '두 점 ' + P('A', x1, y1) + ', ' + P('B', x2, y2) + '를 지나는 직선의 방정식은?', ...mc(M(yl(m, k)), [M(yl(-m, k)), M(yl(m, -k || 1)), M(yl(m, y1))], () => M(yl(m, k + NZ(-2, 2)))), svg: G.plane({ pts: [[x1, y1, 'A'], [x2, y2, 'B']], lines: [[m, -1, k]] }), steps: [
+      return { q: '두 점 ' + P('A', x1, y1) + ', ' + P('B', x2, y2) + '를 지나는 직선의 방정식은?', ...mc(M(yl(m, k)), [[M(yl(-m, k)), '기울기를 구할 때 부호를 반대로 했을 때예요'], M(yl(m, -k || 1)), [M(yl(m, y1)), '점 A의 $y$좌표를 $y$절편으로 착각했을 때예요']], () => M(yl(m, k + NZ(-2, 2)))), svg: G.plane({ pts: [[x1, y1, 'A'], [x2, y2, 'B']], lines: [[m, -1, k]] }), steps: [
         '기울기 ' + M('\\frac{' + y2 + ' - ' + ap(y1) + '}{' + x2 + ' - ' + ap(x1) + '} = ' + m), M('y ' + sg(-y1) + ' = ' + m + '(x ' + sg(-x1) + ')') + ' → ' + M(yl(m, k))]};
     },
     () => {
@@ -128,11 +128,11 @@
   add({ id: 'C1', line: 'C', name: '원의 방정식', key: '중심 $(a, b)$, 반지름 $r$인 원: $(x - a)^2 + (y - b)^2 = r^2$. $x^2 + y^2 + Ax + By + C = 0$ 꼴은 완전제곱식으로 바꿔요.', pre: ['A1'], gen: [
     () => {
       let a, b; do { a = R(-4, 4); b = R(-4, 4); } while (!a && !b); const r = R(2, 5), opt = (x, y, rr) => '중심 ' + M(pr(x, y)) + ', 반지름 ' + M('' + rr);
-      return { q: '원 ' + M(circ(a, b, r * r)) + '의 중심과 반지름은?', ...mc(opt(a, b, r), [opt(-a, -b, r), opt(a, b, r * r), opt(-a, -b, r * r)], () => opt(a + NZ(-1, 1), b, r)), svg: G.plane({ circles: [[a, b, r]], pts: [[a, b, '']] }), steps: [M('(x - a)^2 + (y - b)^2 = r^2') + '와 비교: 괄호 안 부호와 반대가 중심', '중심 ' + M(pr(a, b)) + ', ' + M('r^2 = ' + r * r) + ' → 반지름 ' + r]};
+      return { q: '원 ' + M(circ(a, b, r * r)) + '의 중심과 반지름은?', ...mc(opt(a, b, r), [[opt(-a, -b, r), '괄호 안의 수를 부호 그대로 중심으로 읽었을 때예요'], [opt(a, b, r * r), '우변 $r^2$을 그대로 반지름으로 읽었을 때예요'], [opt(-a, -b, r * r), '중심 부호를 그대로 읽고, $r^2$을 반지름으로 읽었을 때예요']], () => opt(a + NZ(-1, 1), b, r)), svg: G.plane({ circles: [[a, b, r]], pts: [[a, b, '']] }), steps: [M('(x - a)^2 + (y - b)^2 = r^2') + '와 비교: 괄호 안 부호와 반대가 중심', '중심 ' + M(pr(a, b)) + ', ' + M('r^2 = ' + r * r) + ' → 반지름 ' + r]};
     },
     () => {
       const a = R(-3, 3), b = R(-3, 3), [dx, dy, r] = tri(), px = a + dx, py = b + dy;
-      return { q: '중심이 ' + M(pr(a, b)) + '이고 점 ' + M(pr(px, py)) + '을 지나는 원의 방정식은?', ...mc(M(circ(a, b, r * r)), [M(circ(a, b, r)), M(circ(-a, -b, r * r)), M(circ(px, py, r * r))], () => M(circ(a, b, r * r + NZ(-3, 3)))), svg: G.plane({ circles: [[a, b, r]], pts: [[a, b, ''], [px, py, '']], segs: [[a, b, px, py]] }), steps: ['반지름 = 중심과 점 사이의 거리 ' + M('\\sqrt{' + dx * dx + ' + ' + dy * dy + '} = ' + r), M(circ(a, b, r * r))]};
+      return { q: '중심이 ' + M(pr(a, b)) + '이고 점 ' + M(pr(px, py)) + '을 지나는 원의 방정식은?', ...mc(M(circ(a, b, r * r)), [[M(circ(a, b, r)), '우변에 $r^2$이 아니라 반지름 $r$을 그대로 썼을 때예요'], [M(circ(-a, -b, r * r)), '중심 좌표의 부호를 반대로 넣었을 때예요'], [M(circ(px, py, r * r)), '지나는 점을 중심으로 착각했을 때예요']], () => M(circ(a, b, r * r + NZ(-3, 3)))), svg: G.plane({ circles: [[a, b, r]], pts: [[a, b, ''], [px, py, '']], segs: [[a, b, px, py]] }), steps: ['반지름 = 중심과 점 사이의 거리 ' + M('\\sqrt{' + dx * dx + ' + ' + dy * dy + '} = ' + r), M(circ(a, b, r * r))]};
     },
     () => {
       const a = NZ(-4, 4), b = NZ(-4, 4), r = R(1, 5), A = -2 * a, B = -2 * b, Cc = a * a + b * b - r * r;
@@ -140,7 +140,7 @@
     },
     () => {
       const x1 = R(-4, 2), y1 = R(-4, 2), [dx, dy, d] = pick([[6, 8, 10], [8, 6, 10], [0, 4, 4], [6, 0, 6], [10, 24, 26]].filter(t => t[2] <= 10)), x2 = x1 + dx, y2 = y1 + dy, a = x1 + dx / 2, b = y1 + dy / 2, r = d / 2;
-      return { q: '두 점 ' + P('A', x1, y1) + ', ' + P('B', x2, y2) + '를 지름의 양 끝으로 하는 원의 방정식은?', ...mc(M(circ(a, b, r * r)), [M(circ(a, b, d * d)), M(circ(x1, y1, r * r)), M(circ(a, b, r))], () => M(circ(a + NZ(-1, 1), b, r * r))), svg: G.plane({ circles: [[a, b, r]], pts: [[x1, y1, 'A'], [x2, y2, 'B'], [a, b, '']], segs: [[x1, y1, x2, y2]] }), steps: ['중심 = 지름의 중점 ' + M(pr(a, b)), '반지름 = ' + M('\\frac{AB}{2} = \\frac{' + d + '}{2} = ' + r), M(circ(a, b, r * r))]};
+      return { q: '두 점 ' + P('A', x1, y1) + ', ' + P('B', x2, y2) + '를 지름의 양 끝으로 하는 원의 방정식은?', ...mc(M(circ(a, b, r * r)), [[M(circ(a, b, d * d)), '지름 $AB$를 반지름으로 착각했을 때예요'], [M(circ(x1, y1, r * r)), '지름의 중점이 아니라 점 A를 중심으로 잡았을 때예요'], [M(circ(a, b, r)), '우변에 $r^2$이 아니라 반지름 $r$을 그대로 썼을 때예요']], () => M(circ(a + NZ(-1, 1), b, r * r))), svg: G.plane({ circles: [[a, b, r]], pts: [[x1, y1, 'A'], [x2, y2, 'B'], [a, b, '']], segs: [[x1, y1, x2, y2]] }), steps: ['중심 = 지름의 중점 ' + M(pr(a, b)), '반지름 = ' + M('\\frac{AB}{2} = \\frac{' + d + '}{2} = ' + r), M(circ(a, b, r * r))]};
     }] });
 
   add({ id: 'C2', line: 'C', name: '원과 직선의 위치 관계', key: '원의 중심과 직선 사이의 거리 $d$, 반지름 $r$: $d < r$ 두 점, $d = r$ 접함, $d > r$ 만나지 않음.', pre: ['C1', 'B3'], gen: [
@@ -167,7 +167,7 @@
   add({ id: 'D1', line: 'D', name: '평행이동', key: '점 $(x, y)$를 $x$축으로 $a$, $y$축으로 $b$만큼: $(x + a, y + b)$. 도형 $f(x, y) = 0$을 옮기면 $f(x - a, y - b) = 0$ — 식에서는 빼요!', pre: ['B1', 'C1'], gen: [
     () => {
       const x = R(-4, 4), y = R(-4, 4), a = NZ(-4, 4), b = NZ(-4, 4);
-      return { q: '점 ' + M(pr(x, y)) + '를 ' + M('x') + '축의 방향으로 ' + a + '만큼, ' + M('y') + '축의 방향으로 ' + b + '만큼 평행이동한 점의 좌표는?', ...mc(M(pr(x + a, y + b)), [M(pr(x - a, y - b)), M(pr(x + b, y + a)), M(pr(x + a, y - b))], () => M(pr(x + a + NZ(-1, 1), y + b))), svg: G.plane({ pts: [[x, y, 'P']] }), steps: ['점은 그대로 더해요: ' + M(pr(x + ' + ' + ap(a), y + ' + ' + ap(b)) + ' = ' + pr(x + a, y + b))]};
+      return { q: '점 ' + M(pr(x, y)) + '를 ' + M('x') + '축의 방향으로 ' + a + '만큼, ' + M('y') + '축의 방향으로 ' + b + '만큼 평행이동한 점의 좌표는?', ...mc(M(pr(x + a, y + b)), [[M(pr(x - a, y - b)), '점의 이동인데 도형의 식처럼 빼서 옮겼을 때예요'], [M(pr(x + b, y + a)), '$x$축, $y$축 방향의 이동량을 서로 바꿨을 때예요'], M(pr(x + a, y - b))], () => M(pr(x + a + NZ(-1, 1), y + b))), svg: G.plane({ pts: [[x, y, 'P']] }), steps: ['점은 그대로 더해요: ' + M(pr(x + ' + ' + ap(a), y + ' + ' + ap(b)) + ' = ' + pr(x + a, y + b))]};
     },
     () => {
       const m = NZ(-3, 3), c = R(-4, 4), a = NZ(-3, 3), b = NZ(-3, 3), k = -m * a + b + c;
@@ -186,16 +186,17 @@
     () => {
       const x = NZ(-4, 4), y = NZ(-4, 4); let t = R(0, 3); if (x === y && t === 3) t = 0;
       const nm = ['x축', 'y축', '원점', '직선 y = x'][t], ans = [pr(x, -y), pr(-x, y), pr(-x, -y), pr(y, x)][t];
-      return { q: '점 ' + M(pr(x, y)) + '를 ' + nm + '에 대하여 대칭이동한 점의 좌표는?', ...mc(M(ans), [pr(x, -y), pr(-x, y), pr(-x, -y), pr(y, x)].filter(z => z !== ans).map(M), () => M(pr(-y, -x))), svg: G.plane({ pts: [[x, y, 'P']], lines: t === 3 ? [[1, -1, 0, 'gl2']] : [] }), steps: [nm + ' 대칭: ' + ['y좌표 부호만 바뀜', 'x좌표 부호만 바뀜', '둘 다 부호가 바뀜', 'x, y좌표가 서로 바뀜'][t], M(ans)]};
+      return { q: '점 ' + M(pr(x, y)) + '를 ' + nm + '에 대하여 대칭이동한 점의 좌표는?', ...mc(M(ans), [[pr(x, -y), 'x축 대칭($y$좌표 부호만 바꿈)과 헷갈렸을 때예요'], [pr(-x, y), 'y축 대칭($x$좌표 부호만 바꿈)과 헷갈렸을 때예요'], [pr(-x, -y), '원점 대칭(두 좌표 부호 모두 바꿈)과 헷갈렸을 때예요'], [pr(y, x), '직선 $y = x$ 대칭(두 좌표 바꿈)과 헷갈렸을 때예요']].filter(z => z[0] !== ans).map(z => [M(z[0]), z[1]]), () => M(pr(-y, -x))), svg: G.plane({ pts: [[x, y, 'P']], lines: t === 3 ? [[1, -1, 0, 'gl2']] : [] }), steps: [nm + ' 대칭: ' + ['y좌표 부호만 바뀜', 'x좌표 부호만 바뀜', '둘 다 부호가 바뀜', 'x, y좌표가 서로 바뀜'][t], M(ans)]};
     },
     () => {
       const m = NZ(-3, 3), c = NZ(-4, 4), t = R(0, 2), nm = ['x축', 'y축', '원점'][t], k = [-c, c, -c][t], mm = [-m, -m, m][t];
-      return { q: '직선 ' + M(yl(m, c)) + '을 ' + nm + '에 대하여 대칭이동한 직선의 방정식은?', ...mc(M(yl(mm, k)), [M(yl(m, c)), M(yl(-mm, k)), M(yl(mm, -k))], () => M(yl(mm, k + NZ(-2, 2)))), svg: G.plane({ lines: [[m, -1, c]] }), steps: [nm + ' 대칭: ' + ['y 대신 -y', 'x 대신 -x', 'x 대신 -x, y 대신 -y'][t], M(['-y', 'y', '-y'][t] + ' = ' + T([[m * (t === 0 ? 1 : -1), 'x'], [c, '']])) + ' → ' + M(yl(mm, k))]};
+      const rn = (s, i) => (s === -m && i === -c ? 'x축' : s === -m && i === c ? 'y축' : s === m && i === -c ? '원점' : ''), rf = (s, i) => (rn(s, i) ? [M(yl(s, i)), rn(s, i) + ' 대칭과 헷갈렸을 때 나오는 식이에요'] : M(yl(s, i)));
+      return { q: '직선 ' + M(yl(m, c)) + '을 ' + nm + '에 대하여 대칭이동한 직선의 방정식은?', ...mc(M(yl(mm, k)), [M(yl(m, c)), rf(-mm, k), rf(mm, -k)], () => M(yl(mm, k + NZ(-2, 2)))), svg: G.plane({ lines: [[m, -1, c]] }), steps: [nm + ' 대칭: ' + ['y 대신 -y', 'x 대신 -x', 'x 대신 -x, y 대신 -y'][t], M(['-y', 'y', '-y'][t] + ' = ' + T([[m * (t === 0 ? 1 : -1), 'x'], [c, '']])) + ' → ' + M(yl(mm, k))]};
     },
     () => {
       let a, b; do { a = R(-4, 4); b = R(-4, 4); } while (a === b);
       const r = R(1, 4);
-      return { q: '원 ' + M(circ(a, b, r * r)) + '을 직선 ' + M('y = x') + '에 대하여 대칭이동한 원의 방정식은?', ...mc(M(circ(b, a, r * r)), [M(circ(-a, -b, r * r)), M(circ(a, -b, r * r)), M(circ(-b, -a, r * r))], () => M(circ(b, a, r * r + 1))), svg: G.plane({ circles: [[a, b, r]], lines: [[1, -1, 0, 'gl2']] }), steps: [M('y = x') + ' 대칭 → 중심의 좌표가 바뀜: ' + M(pr(a, b)) + ' → ' + M(pr(b, a)), '반지름은 그대로 → ' + M(circ(b, a, r * r))]};
+      return { q: '원 ' + M(circ(a, b, r * r)) + '을 직선 ' + M('y = x') + '에 대하여 대칭이동한 원의 방정식은?', ...mc(M(circ(b, a, r * r)), [[M(circ(-a, -b, r * r)), '원점 대칭과 헷갈렸을 때예요'], [M(circ(a, -b, r * r)), 'x축 대칭과 헷갈렸을 때예요'], [M(circ(-b, -a, r * r)), '좌표를 바꾸면서 부호까지 바꿔 $y = -x$ 대칭을 했을 때예요']], () => M(circ(b, a, r * r + 1))), svg: G.plane({ circles: [[a, b, r]], lines: [[1, -1, 0, 'gl2']] }), steps: [M('y = x') + ' 대칭 → 중심의 좌표가 바뀜: ' + M(pr(a, b)) + ' → ' + M(pr(b, a)), '반지름은 그대로 → ' + M(circ(b, a, r * r))]};
     },
     () => {
       let x1, y1, x2, y2, dx, dy, d; do { x1 = R(-4, 1); y1 = R(1, 4); [dx, dy, d] = pick([[3, 4, 5], [4, 3, 5], [6, 8, 10], [8, 6, 10], [5, 12, 13], [12, 5, 13]]); x2 = x1 + dx; y2 = dy - y1; } while (y2 <= 0);
