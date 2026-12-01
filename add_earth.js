@@ -2,7 +2,7 @@
 (function (root) {
   Object.assign(root.ART = root.ART || {}, {
     bh_m87: ['art/bh_m87.jpg', 'M87 은하 중심 블랙홀의 첫 사진(2019) · 사진: EHT Collaboration / ESO (CC BY 4.0)'],
-    bh_diagram: ['art/bh_diagram.svg', '블랙홀 사진 읽는 법 — 사진과 견줘 보세요'],
+    bh_diagram: ['art/bh_diagram.svg', '블랙홀 사진 읽는 법 — 사진과 견줘 보세요', 'art/bh_diagram_m.svg'],
     bh_side: ['art/bh_side.jpg', '블랙홀을 옆에서 본 개념도(AI로 그림) · M87 사진은 거의 정면에서 봐서 고리(도넛)로 보여요 · 눌러서 크게 보기'],
   });
   const KIT = root.KIT; if (!KIT) return;

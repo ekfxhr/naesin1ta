@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head><script>(function(){var V='20261201181837';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='vreload_'+t;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+t+location.hash);}}}).catch(function(){});}catch(e){}})();</script>
+<head><script>(function(){var V='20261201230745';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='vreload_'+t;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+t+location.hash);}}}).catch(function(){});}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>내신1타강사</title>
@@ -388,6 +388,7 @@ body{word-break:keep-all;overflow-wrap:anywhere}
 .exg button{width:42px;height:42px}.exg button.grp{background:color-mix(in srgb,var(--Ab) 10%,var(--card))}.exg.one{flex-wrap:nowrap;overflow-x:auto;padding:3px 2px}.exg.one button{flex:0 0 auto}.exg button.cur{outline:3px solid var(--Ab);outline-offset:1px}
 .vonly{margin:0 0 8px;padding:6px 10px;border-radius:8px;background:color-mix(in srgb,var(--B) 14%,var(--card));color:var(--B);font-size:13px;font-weight:700;text-align:center}
 .imgz.x2 img{width:max(200vw,1100px)}
+@media (max-width:640px){.art picture img{max-height:none;width:100%;max-width:440px}}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -401,19 +402,19 @@ body{word-break:keep-all;overflow-wrap:anywhere}
 <main class="wrap" id="app"><p>불러오는 중…</p></main>
 <script>window.JO = (n, a, b) => ([2, 4, 5, 9].includes(Math.abs(Math.round(+n)) % 10) ? b : a);   /* 숫자 뒤 조사: JO(4, '이', '가') → 가 */</script>
 <script src="josa.js?v=324aab13"></script>
-<script src="bank.js?v=47c8b648"></script>
+<script src="bank.js?v=c69b52ce"></script>
 <script src="geo.js?v=2e0e21a3"></script>
-<script src="eq.js?v=271b7f58"></script>
+<script src="eq.js?v=0c2e183a"></script>
 <script src="found.js?v=6e5ce346"></script>
 <script src="found2.js?v=f7bd7fec"></script>
-<script src="geo2.js?v=aac55c68"></script>
-<script src="set2.js?v=aabbb5e0"></script>
-<script src="fn2.js?v=f8f5f9b8"></script>
+<script src="geo2.js?v=f0e06124"></script>
+<script src="set2.js?v=90e1732f"></script>
+<script src="fn2.js?v=4b66e80d"></script>
 <script src="cnt.js?v=db34fb98"></script>
-<script src="mat.js?v=adf1a675"></script>
-<script src="alg.js?v=231cfd50"></script>
-<script src="calc.js?v=0bc9dd24"></script>
-<script src="pstat.js?v=18126585"></script>
+<script src="mat.js?v=a885a189"></script>
+<script src="alg.js?v=feadc9e0"></script>
+<script src="calc.js?v=c97a8fc6"></script>
+<script src="pstat.js?v=eb4f215c"></script>
 <script src="kit.js?v=2421f3ee"></script>
 <script src="read.js?v=2699db50"></script>
 <script src="figs.js?v=41e71950"></script>
@@ -499,7 +500,7 @@ body{word-break:keep-all;overflow-wrap:anywhere}
 <script src="alg_read.js?v=8459d767"></script>
 <script src="calc_read.js?v=94d7f973"></script>
 <script src="pstat_read.js?v=350b434b"></script>
-<script src="score.js?v=7f0a9abc"></script>
+<script src="score.js?v=923ca415"></script>
 <script src="artmap.js?v=1035f6fa"></script>
 <script src="pyth.js?v=d558d7a8"></script>
 <script src="voc.js?v=14f32a2e"></script>
@@ -539,7 +540,7 @@ body{word-break:keep-all;overflow-wrap:anywhere}
 <script src="add_phy.js?v=b86e9ca1"></script>
 <script src="add_chem.js?v=afa777a4"></script>
 <script src="add_bio.js?v=8a76e571"></script>
-<script src="add_earth.js?v=c69cc2b3"></script>
+<script src="add_earth.js?v=fe499451"></script>
 <script src="sci22.js?v=f4655952"></script>
 <script src="add_eng2.js?v=0000e313"></script>
 <script src="add_engread.js?v=b74d07b8"></script>
@@ -2083,7 +2084,28 @@ const EXF = {   // 학교 시험 범위 (일반적인 진도 기준)
 };
 /* 고2 학교 시험: 2022 개정 과정은 과목을 한 학기에 마쳐서, 과목마다 앞 절반 = 중간고사, 뒤 절반 = 기말고사 */
 const c2Courses = sb => { const o = CAT.find(x => x.id === sb); return o ? (o.courses || []).filter(c => c.g === '고2') : []; };
-function c2Range(sb, ci, half) { const c = c2Courses(sb)[ci]; if (!c) return []; const st = exStations(c.units.map(u => u.id)), m = Math.ceil(st.length / 2); return half === 'm' ? st.slice(0, m) : st.slice(m); }
+// 고2 영어·국어 학교 시험: 영역을 섞어서 (영어 = 문법 30% · 글 속 빈칸 20% · 독해 50%, 국어 = 과목 안 두 영역 반반)
+// 각 영역의 앞 절반은 중간, 뒤 절반은 기말 (글 속 빈칸은 둘 다 전체에서)
+const C2MIX = {
+  'eng:영어Ⅰ': [['e1-gram', '', .3, 1, '문법'], ['ce1-rg', 'B', .2, 0, '글 속 빈칸'], ['e1-read', '', .5, 1, '독해']],
+  'eng:영어Ⅱ': [['ce1-rg', 'C', .3, 1, '문법'], ['ce1-rg', 'B', .2, 0, '글 속 빈칸'], ['e2-read', '', .5, 1, '독해']],
+  'eng:영어 독해와 작문': [['erw-write', 'A', .3, 1, '문장 쓰기'], ['ce1-rg', 'B', .2, 0, '글 속 빈칸'], ['erw-write', 'B', .5, 1, '글 쓰기·읽기']],
+  'kor:화법과 언어': [['kh-lang', '', .5, 1, '언어'], ['kh-speech', '', .5, 1, '화법']],
+  'kor:독서와 작문': [['dw-rw', 'A', .5, 1, '독서'], ['dw-rw', 'B', .5, 1, '작문']],
+  'kor:문학': [['lit', 'A', .5, 1, '고전'], ['lit', 'B', .5, 1, '현대']]
+};
+function c2Mix(sb, ci, half) {   // [{ st, r, nm }] 또는 null
+  const c = c2Courses(sb)[ci], mx = c && C2MIX[sb + ':' + c.name]; if (!mx) return null;
+  const out = mx.map(([u, ln, r, sp, nm]) => { const st = exStations([ln ? u + ':' + ln : u]), m = Math.ceil(st.length / 2); return { st: sp ? (half === 'm' ? st.slice(0, m) : st.slice(m)) : st, r, nm }; }).filter(x => x.st.length);
+  return out.length ? out : null;
+}
+function c2Build(sb, ci, half, n, sd) {   // 영역별 문항 수를 비율대로 나눠 뽑고, 문법 → 빈칸 → 독해 순서로
+  const mx = c2Mix(sb, ci, half); if (!mx) return exBuild(schoolize(sb, c2Range(sb, ci, half)), n, sd);
+  const tot = mx.reduce((a, x) => a + x.r, 0), cnt = mx.map(x => Math.floor(n * x.r / tot)); let left = n - cnt.reduce((a, b) => a + b, 0);
+  mx.map((x, i) => [n * x.r / tot - cnt[i], i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (left > 0) { cnt[i]++; left--; } });
+  return mx.flatMap((x, i) => cnt[i] ? exBuild(x.st, cnt[i], sd + i * 7717) : []);
+}
+function c2Range(sb, ci, half) { const mx = c2Mix(sb, ci, half); if (mx) return mx.flatMap(x => x.st); const c = c2Courses(sb)[ci]; if (!c) return []; const st = exStations(c.units.map(u => u.id)), m = Math.ceil(st.length / 2); return half === 'm' ? st.slice(0, m) : st.slice(m); }
 const EX_EVERY = () => 5;   // 추천 학습 5세트마다 실전 모의고사 1회
 const exSpec = (sb, kind) => { const n = (kind === 'fx' || kind === 'c2') && sb !== 'math' ? 25 : 20, sec = sb === 'math' || sb === 'base' ? 150 : 120; return { n, sec }; };
 const EXD = () => { const p = P(); p.ex = p.ex || {}; return p.ex; };
@@ -2226,7 +2248,7 @@ function exStart(sb, key) {   // key: 'fx:1-1' | 'mk:3' | 'mk:new'
     title = '고1 ' + EXF_NAMES[idx][1]; seed = d.seed; items = d.items;
   } else if (kind === 'c2') {
     const [, ci, half] = key.split(':'), c = c2Courses(sb)[+ci]; e.c2 = e.c2 || {}; e.c2[sb] = e.c2[sb] || {};
-    let d = e.c2[sb][key]; if (!d) { const sd = (Date.now() % 1e9) | 0; d = e.c2[sb][key] = { seed: sd, items: exBuild(schoolize(sb, c2Range(sb, +ci, half)), sp.n, sd) }; }
+    let d = e.c2[sb][key]; if (!d) { const sd = (Date.now() % 1e9) | 0; d = e.c2[sb][key] = { seed: sd, items: c2Build(sb, +ci, half, sp.n, sd) }; }
     title = '고2 ' + (c ? c.name : '') + ' ' + (half === 'm' ? '중간' : '기말') + '고사 대비'; seed = d.seed; items = d.items;
   } else {
     const m = exMk(sb);
@@ -2534,7 +2556,7 @@ function exSelSection(sb) {
     return '<button class="un" data-exgo="' + sb + '|' + key + '"><i>' + d.no + '</i>실전 모의고사 ' + d.no + '회<small>' + (going(key) ? '이어서 · 남은 ' + mmss(c.left) : (dt.getMonth() + 1) + '/' + dt.getDate() + last(key) + ' · 다시 풀기') + '</small></button>'; }).join('');
   const c2 = c2Courses(sb).map((co, ci) => ['m', 'f'].map(h => { const key = 'c2:' + ci + ':' + h, sp = exSpec(sb, 'c2');
     if (!c2Range(sb, ci, h).length) return '';
-    return '<button class="un" data-exgo="' + sb + '|' + key + '"><i>' + (h === 'm' ? '중' : '기') + '</i>' + esc(co.name) + ' ' + (h === 'm' ? '중간' : '기말') + '고사 대비<small>' + (going(key) ? '이어서 · 남은 ' + mmss(c.left) : sp.n + '문항 · ' + Math.round(sp.n * sp.sec / 60) + '분' + last(key)) + '</small></button>'; }).join('')).join('');
+    return '<button class="un" data-exgo="' + sb + '|' + key + '"><i>' + (h === 'm' ? '중' : '기') + '</i>' + esc(co.name) + ' ' + (h === 'm' ? '중간' : '기말') + '고사 대비<small>' + (going(key) ? '이어서 · 남은 ' + mmss(c.left) : sp.n + '문항 · ' + Math.round(sp.n * sp.sec / 60) + '분' + ((mx => mx ? ' · ' + mx.map(x => x.nm).join('+') : '')(c2Mix(sb, ci, h))) + last(key)) + '</small></button>'; }).join('')).join('');
   if (!fx && !mk && !c2) return '<section class="course"><h2>실전 시험 <small>시간 제한</small></h2><p class="sub">추천 학습을 ' + EX_EVERY(sb) + '세트 하면 실전 모의고사가 열려요. 푼 모의고사는 여기서 다시 풀 수 있어요.</p></section>';
   return '<section class="course"><h2>실전 시험 <small>시간 제한</small></h2>' + (fx ? '<div class="gl">학교 시험 대비</div><div class="units">' + fx + '</div>' : '') +
     (c2 ? '<div class="gl">고2 학교 시험 대비 <small>과목별 · 학교에서 그 과목을 배우는 학기에 풀어요</small></div><div class="units">' + c2 + '</div>' : '') +
@@ -2817,8 +2839,9 @@ function grpKeep() {   // 고른 답 저장 (나갔다 와도 이어서)
 }
 function wyHTML(pr, pk) {   // 틀린 직후: 내가 고른 보기가 왜 틀렸는지 한 줄 먼저
   if (!pr || pr.t !== 'mc' || pk == null || pk < 0 || pk === pr.a) return '';
-  const c = '①②③④⑤'[pk], ln = (pr.steps || []).find(x => typeof x === 'string' && x.trim().indexOf(c) === 0);
-  return ln ? '<div class="wyq"><b>내가 고른 ' + c + '</b> ' + rich(ln.trim().slice(1).trim()) + '</div>' : '';
+  const c = '①②③④⑤'[pk], ln = (pr.steps || []).slice().reverse().find(x => typeof x === 'string' && x.includes(c)); if (!ln) return '';
+  const i = ln.indexOf(c), m = /[①②③④⑤]/.exec(ln.slice(i + 1)), seg = ln.slice(i + 1, m ? i + 1 + m.index : undefined).replace(/^[\s:·]+|[\s·,]+$/g, '');   // 한 줄에 여러 보기 이유가 있으면 내가 고른 것만
+  return seg ? '<div class="wyq"><b>내가 고른 ' + c + '</b> ' + rich(seg) + '</div>' : '';
 }
 function grpPick(v) {
   const g = sess.grp; if (!g || g.done) return;
@@ -3113,7 +3136,7 @@ function study() {
   if (s.grp && s.grp.no0 == null) { s.grp.no0 = lsL ? qNo : 0; s.grp.items.forEach((it, k) => { it.prob._sk = HSK; if (lsL) it.prob._no = qNo + k; }); }
   if (s.grp && hv == null) body = grpBody(s);
   const hI = hIdx(), hPos = hv == null ? hI.length : hI.indexOf(hv), hNo = hv != null && lsL ? HIST[hv].p._no : qNo;
-  const nlbl = s.grp && hv == null ? '다음 지문 ▶' : hv != null ? (hPos + 1 < hI.length ? '다음 ▶' : '지금 문제 ▶') : lsL ? '다음 ▶' : s.phase === 'right' ? (s.mode === 'learn' ? (peek(s.cid).done ? '단계 통과 ▶' : '다음 ▶') : s.mode === 'review' && !s.queue.length ? '복습 끝 ▶' : s.mode === 'wrongnote' ? (s.seq ? '다음 오답 ▶' : '오답 목록으로 ▶') : '다음 ▶') : '다음 ▶';
+  const nlbl = s.grp && hv == null ? '다음 지문 ▶' : hv != null ? (hPos + 1 < hI.length ? '다음 ▶' : '지금 문제 ▶') : s.phase === 'ask' ? '넘기기 ▶' : lsL ? '다음 ▶' : s.phase === 'right' ? (s.mode === 'learn' ? (peek(s.cid).done ? '단계 통과 ▶' : '다음 ▶') : s.mode === 'review' && !s.queue.length ? '복습 끝 ▶' : s.mode === 'wrongnote' ? (s.seq ? '다음 오답 ▶' : '오답 목록으로 ▶') : '다음 ▶') : '다음 ▶';
   const nav = '<div class="qnav"><button class="btn out" id="prevQ"' + (hPos > 0 ? '' : ' disabled') + '>◀ 이전</button>' +
     '<span class="qhint">' + (s.grp && hv == null ? '' : hv != null ? (lsL ? '푼 문제 보기' : '지난 문제 ' + (hI.length - hPos) + '개 전') : s.phase === 'right' || s.phase === 'wrong' || s.mode === 'wrongnote' || isPv() || wrongDone(s) ? '' : '넘기면 오답노트로') + '</span>' +
     (s.grp && hv == null && !s.grp.done ? '<span></span>' : '<button class="btn ' + (s.phase === 'right' || hv != null || wrongDone(s) || (s.grp && s.grp.done) ? 'lc' : 'out') + '" id="nextQ">' + nlbl + '</button>') + '</div>';
@@ -3125,9 +3148,15 @@ function study() {
 function histBody(h, inSet) {
   const pr = h.p, c = (UNITS[pr._u] || B).byId[h.cid];
   let b = '<div class="mode">' + (inSet ? '이미 푼 문제예요 — 점수는 그대로예요' : '지난 문제 다시 보기 · ' + esc(c.id + ' ' + c.name) + ' — 진도·점수는 그대로예요') + '</div><div class="q">' + rich(pr.q) + '</div>' + (pr.syn ? synHTML(pr.syn) : '') + safeSvg(pr.svg);
-  if (pr.t === 'mc') b += '<div class="ch">' + pr.ch.map((t, i) => '<button disabled class="' + (i === pr.a ? 'right' : i === h.picked ? 'wrong' : '') + '"><span class="n">' + (i + 1) + '</span><span>' + rich(t) + '</span></button>').join('') + '</div>';
+  if (h.ph === 'skip' && h.try == null) {   // 넘긴 문제는 답을 숨겨 두고 지금 풀어 볼 수 있게
+    b += pr.t === 'mc' ? '<div class="ch">' + pr.ch.map((t, i) => '<button data-hpk="' + i + '"><span class="n">' + (i + 1) + '</span><span>' + rich(t) + '</span></button>').join('') + '</div>'
+      : '<div class="row"><button class="btn out" data-hpk="-1">정답과 해설 보기</button></div>';
+    return b + '<div class="fb">넘긴 문제예요 · 지금 풀어 봐도 점수는 그대로예요 (오답노트에 들어 있어요)</div>';
+  }
+  if (pr.t === 'mc') b += '<div class="ch">' + pr.ch.map((t, i) => { const my = h.ph === 'skip' ? h.try : h.picked; return '<button disabled class="' + (i === pr.a ? 'right' : i === my ? 'wrong' : '') + '"><span class="n">' + (i + 1) + '</span><span>' + rich(t) + '</span></button>'; }).join('') + '</div>';
   else b += '<form class="ans"><input disabled aria-label="답" value="' + esc(h.picked == null ? '' : h.picked) + '"></form>';
   const ans = pr.t === 'mc' ? (pr.a + 1) + '번' : pr.a;
+  if (h.ph === 'skip' && h.try != null && h.try >= 0) return b + (h.try === pr.a ? '<div class="fb ok">맞혔어요! (넘긴 문제라 점수는 그대로예요)</div>' : '<div class="fb no">아쉬워요 · 정답은 ' + ans + '이에요.</div>' + wyHTML(pr, h.try)) + expHTML(pr, pr.steps.length, false);
   b += h.ph === 'right' ? '<div class="fb ok">맞힌 문제예요.</div>' : '<div class="fb no">' + (h.ph === 'skip' ? '넘긴 문제' : h.ph === 'gave' ? '해설을 본 문제' : '틀린 문제') + ' · 정답은 ' + ans + '이에요.</div>';
   return b + expHTML(pr, pr.steps.length, false);
 }
@@ -3283,6 +3312,7 @@ app.addEventListener('click', e => {
   if (t.id === 'idk') { giveUp(); return; }
   if (t.id === 'skip') { skip(); return; }
   if (t.id === 'prevQ') { const I = hIdx(); if (!I.length) return; const p = hv == null ? I.length : I.indexOf(hv); if (p <= 0) return; hv = I[p - 1]; render(); window.scrollTo(0, 0); return; }
+  if (t.dataset.hpk !== undefined && hv != null && HIST[hv]) { HIST[hv].try = +t.dataset.hpk; histSave(); render(); return; }
   if (t.id === 'nextQ' && hv == null && sess && sess.grp) { if (sess.grp.done) { grpNext(); window.scrollTo(0, 0); } return; }   // 채점은 묶음 안 [정답 확인하기]로만
   if (t.id === 'nextQ') { if (hv != null) { const I = hIdx(), p = I.indexOf(hv); hv = p >= 0 && p + 1 < I.length ? I[p + 1] : null; render(); window.scrollTo(0, 0); return; } if (sess.phase === 'right' || wrongDone(sess)) { next(); window.scrollTo(0, 0); } else skip(); return; }
   if (t.id === 'more') { sess.shown++; render(); return; }
@@ -3316,7 +3346,7 @@ document.addEventListener('click', e => {
   if (z) { if (e.target.tagName === 'IMG' && z.contains(e.target)) { z.classList.toggle('x2'); const c = z.querySelector('span'); if (c) c.textContent = z.classList.contains('x2') ? '그림을 다시 누르면 화면에 맞춰요 · 바깥을 누르면 닫혀요' : '그림을 누르면 2배로 · 바깥을 누르면 닫혀요'; requestAnimationFrame(() => { z.scrollLeft = (z.scrollWidth - z.clientWidth) / 2; }); return; }
     z.remove(); document.body.style.overflow = ''; return; }
   const im = e.target.closest && e.target.closest('.art img'); if (!im) return;
-  const o = document.createElement('div'); o.className = 'imgz'; const ni = document.createElement('img'); ni.src = im.getAttribute('src'); ni.alt = im.alt || '';
+  const o = document.createElement('div'); o.className = 'imgz'; const ni = document.createElement('img'); ni.src = im.currentSrc || im.getAttribute('src'); ni.alt = im.alt || '';
   const sp = document.createElement('span'); sp.textContent = '그림을 누르면 2배로 · 바깥을 누르면 닫혀요'; o.appendChild(ni); o.appendChild(sp);
   document.body.appendChild(o); document.body.style.overflow = 'hidden';
 });

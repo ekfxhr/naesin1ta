@@ -148,7 +148,7 @@
     .replace(/@@yt:([\w-]{11})\|([^@]+)@@/g, (m, id, t) => YT(id, t))
     .replace(/@@look:([^|@]+)\|([^@]+)@@/g, (m, q, t) => LK('https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(q), '🖼', t))
     .replace(/@@listen:([^|@]+)\|([^@]+)@@/g, (m, q, t) => LK('https://www.youtube.com/results?search_query=' + encodeURIComponent(q), '🎧', t))
-    .replace(/@@img:(\w+)@@\n?/g, (m, k) => { const a = root.ART[k]; return a ? '<span class="art"><img src="' + a[0] + '" alt="' + a[1] + '" loading="lazy"><small>' + a[1] + '</small></span>' : ''; })
+    .replace(/@@img:(\w+)@@\n?/g, (m, k) => { const a = root.ART[k]; return a ? '<span class="art">' + (a[2] ? '<picture><source media="(max-width: 640px)" srcset="' + a[2] + '">' : '') + '<img src="' + a[0] + '" alt="' + a[1] + '" loading="lazy">' + (a[2] ? '</picture>' : '') + '<small>' + a[1] + '</small></span>' : ''; })   // a[2]: 휴대폰용 세로 그림
     .replace(/@@score:(\w+)@@/g, (m, k) => root.SCORE[k] ? draw(root.SCORE[k]) : '')
     .replace(/@@jg:(\w+)@@/g, (m, k) => root.JG[k] ? jg(root.JG[k]) : '')
     .replace(/@@fig:(\w+)@@\n?/g, (m, k) => root.FIG && root.FIG[k] ? root.FIG[k]() : '');   // 문제 속 그림 (figs.js, pyth.js)
