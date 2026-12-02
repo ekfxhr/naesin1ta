@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head><script>(function(){var V='20261202131513';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='vreload_'+t;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+t+location.hash);}}}).catch(function(){});}catch(e){}})();</script>
+<head><script>(function(){var V='20261202133006';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='vreload_'+t;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+t+location.hash);}}}).catch(function(){});}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>내신1타강사</title>
@@ -389,6 +389,7 @@ body{word-break:keep-all;overflow-wrap:anywhere}
 .vonly{margin:0 0 8px;padding:6px 10px;border-radius:8px;background:color-mix(in srgb,var(--B) 14%,var(--card));color:var(--B);font-size:13px;font-weight:700;text-align:center}
 .imgz.x2 img{width:max(200vw,1100px)}
 @media (max-width:640px){.art picture img{max-height:none;width:100%;max-width:440px}}
+.qmod.ex .row{justify-content:center}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -3358,18 +3359,22 @@ function bToast(m) { document.querySelectorAll('.btoast').forEach(x => x.remove(
 let trapN = 0; function trapBack() { try { history.pushState({ nt: 1 }, ''); trapN++; } catch (e) {} }
 function appBack() {
   const am = document.querySelector('.amapo'); if (am) { am.remove(); document.body.style.overflow = ''; return; }
-  const qm = document.querySelector('.qmod'); if (qm) { const no = qm.querySelector('#quitNo'); if (no) no.click(); else qm.remove(); return; }
+  const qm = document.querySelector('.qmod'); if (qm) { if (qm.classList.contains('ex')) { const x = qm.querySelector('#appExit'); if (x) x.click(); return; } const no = qm.querySelector('#quitNo'); if (no) no.click(); else qm.remove(); return; }
   const el = ['#quitQ', '.xq', '.ghost.back', 'button.x[data-home]', '#xOut', '.study button[data-tab="rec"]', '.study [data-home]'].map(q => app.querySelector(q)).find(Boolean);
   if (el) { el.click(); return; }
   if (view === 'sa') { view = (saS && saS.back) || 'home'; saS = null; render(); window.scrollTo(0, 0); return; }
   if (view === 'exam') { const c = EXD().cur; if (c) { c.started = false; save(); } view = exFrom; render(); window.scrollTo(0, 0); return; }
   if ((view === 'rec' || view === 'sel') && S.sub !== 'main' && rotList().length) { mainOn = false; S.sub = 'main'; save(); render(); window.scrollTo(0, 0); return; }
   if (view !== 'rec') { const nb = app.querySelector('nav [data-tab="rec"], [data-tab="rec"]'); if (nb) nb.click(); else { view = 'rec'; sess = null; lsOn = false; lineOn = false; render(); } window.scrollTo(0, 0); return; }
-  bToast("앱을 끝내려면 위쪽의 '앱 종료' 버튼을 눌러요");
+  exitAsk();
+}
+function exitAsk() {   // 첫 화면에서 뒤로 가기: 바로 나가지 않고 한 번 물어봐요 (한 번 더 뒤로 가기를 누르면 끝내요)
+  const d = document.createElement('div'); d.className = 'qmod ex'; d.innerHTML = '<div class="qbox" role="alertdialog" aria-modal="true" aria-labelledby="qxt"><h3 id="qxt">앱을 끝낼까요?</h3><p>기록은 모두 저장돼요.</p><div class="row"><button class="btn out" id="exNo">계속 공부하기</button><button class="btn lc" id="appExit">끝내기</button></div></div>';
+  app.appendChild(d); const no = d.querySelector('#exNo'); no.onclick = () => d.remove(); no.focus();
 }
 window.addEventListener('popstate', () => { if (exiting) return; trapN = Math.max(0, trapN - 1); trapBack(); try { appBack(); } catch (e) {} });
 trapBack();
-let trapG = false; document.addEventListener('pointerdown', () => { if (!trapG) { trapG = true; trapBack(); } }, true);   // 사용자가 한 번 누른 뒤에 만든 기록이라야 브라우저가 건너뛰지 않아요
+document.addEventListener('pointerdown', () => { if (trapN < 4) trapBack(); }, true);   // 누를 때마다 여유 기록을 채워 둬요 (사용자가 누른 뒤 만든 기록이라야 브라우저가 건너뛰지 않아요)   // 사용자가 한 번 누른 뒤에 만든 기록이라야 브라우저가 건너뛰지 않아요
 document.addEventListener('click', e => {
   if (!e.target.closest('#appExit')) return;
   e.stopPropagation(); save(); exiting = true; try { if (window.FB_FLUSH) window.FB_FLUSH(); } catch (e1) {}   // 기다리지 않고 바로 올려요
