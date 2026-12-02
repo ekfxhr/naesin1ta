@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head><script>(function(){var V='20261201230745';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='vreload_'+t;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+t+location.hash);}}}).catch(function(){});}catch(e){}})();</script>
+<head><script>(function(){var V='20261202125941';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='vreload_'+t;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+t+location.hash);}}}).catch(function(){});}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>내신1타강사</title>
@@ -2456,7 +2456,7 @@ const cName = k => { const [u, c] = k.split(':'), api = UNITS[u], cc = api && ap
 function preScreen(s) {
   const sb = CAT.find(x => x.id === s.sbx), bs = CAT.find(x => x.id === PRE_SB[s.sbx]), [hu, hl] = s.key.split(':'), hi = unitInfo(hu), hapi = UNITS[hu];
   const unitNm = (hi ? hi.u.name : hu) + (hapi && hapi.lines && hapi.lines[hl] ? ' · ' + hapi.lines[hl] : '');
-  const head = '<div class="study" style="--lc:var(--A)"><div class="crumb">' + esc(sb ? sb.name : '') + ' › 미리 풀기</div><div class="card fin">';
+  const head = '<div class="study" style="--lc:var(--A)"><div class="crumb lsc"><button class="xq" id="quitQ" aria-label="학습 끝내기">✕</button><b class="lsb">' + esc(sb ? sb.name : '') + ' · 미리 풀기</b></div><div class="card fin">';
   if (s.phase === 'preintro') return head + '<h2>미리 풀기</h2><p>다음 단원: <b>' + esc(unitNm) + '</b></p>' +
     '<p class="sub">이 단원을 공부하려면 중학교 때 배운 <b>' + esc(bs ? bs.name : '기초') + '</b> 개념이 필요해요. ' + s.set.length + '문제로 먼저 확인해 봐요.</p>' +
     '<p class="sub">모르면 찍지 말고 <b>몰라요</b>를 눌러요. 다질 개념은 이 단원을 공부하는 동안 조금씩 섞어서 다져 줘요. 추천 학습 회차와 점수에는 들어가지 않아요.</p>' +
@@ -3163,7 +3163,7 @@ function histBody(h, inSet) {
 function setScreen(s) {
   const u = UNITS[SET_U], nm = id => esc(id + ' ' + u.byId[id].name);
   if (s.phase === 'setintro') {
-    return '<div class="study" style="--lc:var(--A)"><div class="crumb">공통영어1 › 문법과 독해 › 추천 학습</div><div class="card fin"><h2>' + roundN(s.setNo) + ' 추천 학습</h2>' +
+    return '<div class="study" style="--lc:var(--A)"><div class="crumb lsc"><button class="xq" id="quitQ" aria-label="학습 끝내기">✕</button><b class="lsb">영어 · ' + roundN(s.setNo) + ' 추천 학습</b></div><div class="card fin"><h2>' + roundN(s.setNo) + ' 추천 학습</h2>' +
       '<p>한 문장 빈칸 <b>' + s.set.filter(e => e.part === 5).length + '문제</b> + 글 2편 속 빈칸 <b>8문제</b>' + (s.set.some(e => e.part === 7) ? ' + 독해 <b>2문제</b>' : '') + '</p><p class="sub">이번 집중 문법: ' + s.focus.map(nm).join(', ') + '<br>약점과 지난 범위 복습 문제도 섞여 있어요.</p>' +
       '<div class="row" style="justify-content:center"><button class="btn lc" id="setGo">시작하기 ▶</button>' + s.focus.map(id => READ_HAS(id) ? '<button class="btn out" data-read="' + id + '">개념 먼저 읽기: ' + esc(u.byId[id].name) + '</button>' : '').join('') + '<button class="btn out" data-tab="rec">← 추천 학습</button></div></div></div>';
   }
