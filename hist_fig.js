@@ -82,24 +82,24 @@
   /* ═══ 유물 사진 (메트로폴리탄 미술관, 퍼블릭 도메인) ═══ */
   const M = ' · 메트로폴리탄 미술관';
   Object.assign(root.ART = root.ART || {}, {
-    pensive: ['art/pensive.jpg', '금동 반가사유상, 삼국 시대 7세기 중엽' + M],
-    silla_ear: ['art/silla_ear.jpg', '신라 금귀걸이, 5세기' + M],
-    gaya_wheel: ['art/gaya_wheel.jpg', '가야 수레바퀴 모양 토기, 5세기' + M],
-    silla_tile: ['art/silla_tile.jpg', '통일 신라 수막새(기와 끝), 8~9세기' + M],
-    goryeo_maebyeong: ['art/goryeo_maebyeong.jpg', '고려 청자 상감 운학문 매병, 12세기 후반' + M],
-    goryeo_gwaneum: ['art/goryeo_gwaneum.jpg', '고려 불화 「수월관음도」, 14세기 전반' + M],
-    buncheong: ['art/buncheong.jpg', '조선 분청사기 모란무늬 편병, 15세기 후반' + M],
-    moonjar: ['art/moonjar.jpg', '조선 백자 달항아리, 18세기 후반' + M],
-    h_handaxe: ['art/h_handaxe.jpg', '주먹도끼 — 구석기 시대 뗀석기'],
-    h_comb: ['art/h_comb.jpg', '빗살무늬 토기 — 신석기 시대'],
-    h_dolmen: ['art/h_dolmen.jpg', '강화 고인돌 — 청동기 시대 지배층의 무덤'],
-    h_spear: ['art/h_spear.jpg', '비파형 동검(요령식 동검), 부여 송국리 출토 — 청동기 시대 · 국립중앙박물관'],
-    h_incense: ['art/h_incense.jpg', '백제 금동대향로, 6~7세기'],
-    h_crown: ['art/h_crown.jpg', '신라 금관, 5~6세기'],
-    h_hunmin: ['art/h_hunmin.jpg', '「훈민정음」 해례본(1446) — 국보, 세계기록유산'],
-    h_sanggam: ['art/h_sanggam.jpg', '청자 상감 운학문 매병 — 고려, 국보'],
-    h_daedong: ['art/h_daedong.jpg', '김정호 「대동여지도」(1861) — 조선 후기'],
-    h_cheokhwa: ['art/h_cheokhwa.jpg', '척화비(1871) — "서양 오랑캐가 침범하는데 싸우지 않으면 화친하자는 것이요, 화친을 주장하는 것은 나라를 파는 것이다"']
+    pensive: ['art/pensive.jpg', '금동 반가사유상, 삼국 시대 7세기 중엽 · 메트로폴리탄 미술관' + M],
+    silla_ear: ['art/silla_ear.jpg', '신라 금귀걸이, 5세기 · 메트로폴리탄 미술관' + M],
+    gaya_wheel: ['art/gaya_wheel.jpg', '가야 수레바퀴 모양 토기, 5세기 · 메트로폴리탄 미술관' + M],
+    silla_tile: ['art/silla_tile.jpg', '통일 신라 수막새(기와 끝), 8~9세기 · 메트로폴리탄 미술관' + M],
+    goryeo_maebyeong: ['art/goryeo_maebyeong.jpg', '고려 청자 상감 운학문 매병, 12세기 후반 · 메트로폴리탄 미술관' + M],
+    goryeo_gwaneum: ['art/goryeo_gwaneum.jpg', '고려 불화 「수월관음도」, 14세기 전반 · 메트로폴리탄 미술관' + M],
+    buncheong: ['art/buncheong.jpg', '조선 분청사기 모란무늬 편병, 15세기 후반 · 메트로폴리탄 미술관' + M],
+    moonjar: ['art/moonjar.jpg', '조선 백자 달항아리, 18세기 후반 · 메트로폴리탄 미술관' + M],
+    h_handaxe: ['art/h_handaxe.jpg', '주먹도끼 — 구석기 시대 뗀석기 · 사진: 국립중앙박물관(공공누리)'],
+    h_comb: ['art/h_comb.jpg', '빗살무늬 토기 — 신석기 시대 · 사진: 국립중앙박물관(공공누리)'],
+    h_dolmen: ['art/h_dolmen.jpg', '강화 고인돌 — 청동기 시대 지배층의 무덤 · 사진: 국가유산청(공공누리)'],
+    h_spear: ['art/h_spear.jpg', '비파형 동검(요령식 동검), 부여 송국리 출토 — 청동기 시대 · 사진: 국립중앙박물관(공공누리)'],
+    h_incense: ['art/h_incense.jpg', '백제 금동대향로, 6~7세기 · 사진: 국가유산청(공공누리)'],
+    h_crown: ['art/h_crown.jpg', '신라 금관, 5~6세기 · 사진: 국가유산청(공공누리)'],
+    h_hunmin: ['art/h_hunmin.jpg', '「훈민정음」 해례본(1446) — 국보, 세계기록유산 · 사진: 국가유산청(공공누리)'],
+    h_sanggam: ['art/h_sanggam.jpg', '청자 상감 운학문 매병 — 고려, 국보 · 사진: 국가유산청(공공누리)'],
+    h_daedong: ['art/h_daedong.jpg', '김정호 「대동여지도」(1861) — 조선 후기 · 사진: 국가유산청(공공누리)'],
+    h_cheokhwa: ['art/h_cheokhwa.jpg', '척화비(1871) — "서양 오랑캐가 침범하는데 싸우지 않으면 화친하자는 것이요, 화친을 주장하는 것은 나라를 파는 것이다" · 사진: 국가유산청(공공누리)']
   });
 
   /* ── 개념 읽기에 끼워 넣기: [단원, 정거장, 넣을 것들] (첫 문단 뒤) ── */

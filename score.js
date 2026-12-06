@@ -15,10 +15,10 @@
     vermeer: ['art/vermeer.jpg', '요하네스 페르메이르, 「물 주전자를 든 젊은 여인」, 1662년 무렵 · 메트로폴리탄 미술관'],
     rembrandt: ['art/rembrandt.jpg', '렘브란트, 「호메로스 흉상을 바라보는 아리스토텔레스」, 1653 · 메트로폴리탄 미술관'],
     bruegel: ['art/bruegel.jpg', '피터르 브뤼헐, 「추수하는 사람들」, 1565 · 메트로폴리탄 미술관'],
-    inwang: ['art/inwang.jpg', '정선, 「인왕제색도」, 1751 · 국보'],
-    ssireum: ['art/ssireum.jpg', '김홍도, 「씨름」, 『단원 풍속도첩』, 18세기 후반 · 국립중앙박물관'],
-    seodang: ['art/seodang.jpg', '김홍도, 「서당」, 『단원 풍속도첩』, 18세기 후반 · 국립중앙박물관'],
-    dano: ['art/dano.jpg', '신윤복, 「단오풍정」, 『혜원 전신첩』, 18세기 후반 · 간송미술관']
+    inwang: ['art/inwang.jpg', '정선, 「인왕제색도」, 1751 · 국보 · 사진: 국가유산청(공공누리)'],
+    ssireum: ['art/ssireum.jpg', '김홍도, 「씨름」, 『단원 풍속도첩』, 18세기 후반 · 사진: 국립중앙박물관(공공누리)'],
+    seodang: ['art/seodang.jpg', '김홍도, 「서당」, 『단원 풍속도첩』, 18세기 후반 · 사진: 국립중앙박물관(공공누리)'],
+    dano: ['art/dano.jpg', '신윤복, 「단오풍정」, 『혜원 전신첩』, 18세기 후반 · 간송미술관 · 사진: 국가유산청(공공누리)']
   };
   const G = { clef: '\u{1D11E}', sharp: '♯', flat: '♭', qr: '\u{1D13D}', hr: '\u{1D13C}', wr: '\u{1D13B}', er: '\u{1D13E}', rep: '\u{1D107}', repL: '\u{1D106}' };
   const L = 'CDEFGAB';
