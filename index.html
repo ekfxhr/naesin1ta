@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head><script>(function(){var V='20261206091513';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='vreload_'+t;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+t+location.hash);}}}).catch(function(){});}catch(e){}})();</script>
+<head><script>(function(){var V='20261207074740';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='vreload_'+t;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+t+location.hash);}}}).catch(function(){});}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>내신1타강사</title>
@@ -1496,7 +1496,9 @@ function obsHTML() {
     '<div class="row"><button class="btn lc sm" style="--lc:var(--A)" data-obscp="1">Claude 점검용 요약 복사</button></div><p class="sub">복사한 요약을 Claude 대화에 붙이면 바로 분석하고 문제·해설을 보완해요. 매주 정기 점검도 이 요약을 읽어요.</p></div>');
 }
 function sysHTML() { const sys = (S.sys || []).filter(x => Date.now() - x.t < 7 * DAY);
-  return (sys.length ? '<div class="card sysw"><b>⚠️ 앱 오류 ' + sys.reduce((a, x) => a + (x.n || 1), 0) + '건 (최근 7일)</b><ul>' + sys.slice(-5).reverse().map(x => '<li>' + esc(new Date(x.t).toLocaleString('ko-KR')) + ' · ' + esc(x.w) + ' · ' + esc(x.m) + (x.n > 1 ? ' ×' + x.n : '') + '</li>').join('') + '</ul><p class="sub">Claude 정기 점검이 이 기록을 읽고 고칠 점을 알려 드려요.</p><button class="btn out sm" data-syscl="1">오류 기록 지우기</button></div>' : ''); }
+  return (sys.length ? '<div class="card sysw"><b>⚠️ 앱 오류 ' + sys.reduce((a, x) => a + (x.n || 1), 0) + '건 (최근 7일)</b><ul>' + sys.slice(-5).reverse().map(x => '<li>' + esc(new Date(x.t).toLocaleString('ko-KR')) + ' · ' + esc(x.w) + ' · ' + esc(x.m) + (x.n > 1 ? ' ×' + x.n : '') + '</li>').join('') + '</ul><p class="sub">Claude 정기 점검이 이 기록을 읽고 고칠 점을 알려 드려요.</p><button class="btn out sm" data-syscl="1">오류 기록 지우기</button></div>' : '') + kidSysHTML(); }
+function kidSysHTML() { const k = S.ksys || []; if (!k.length) return '';   // 아이 기기에서 기록을 못 올린 오류 (깃허브판에서만 채워짐)
+  return '<div class="card sysw"><b>⚠️ 아이 기기 저장 문제 ' + k.reduce((a, x) => a + (x.n || 1), 0) + '건 (최근 7일)</b><ul>' + k.slice(-5).reverse().map(x => '<li>' + esc(x.who) + ' · ' + esc(new Date(x.t).toLocaleString('ko-KR')) + ' · ' + esc(x.m) + (x.n > 1 ? ' ×' + x.n : '') + '</li>').join('') + '</ul><p class="sub">아이 기기에 기록이 보관돼 있다가 연결되면 올라가요. 계속 생기면 Claude에게 알려 주세요.</p></div>'; }
 /* ── 아이에게 보여 주는 이번 주 학습 리포트: 진단(지금 어디) → 잘한 점 → 갈 길 → 조언 ── */
 function kidReport(p, per) {
   const nd = per === 'day' ? 1 : 7, r = obsReport(p), K = [], K1 = []; for (let i = nd - 1; i >= 0; i--) K.push(dkey(Date.now() - i * DAY)); for (let i = 2 * nd - 1; i >= nd; i--) K1.push(dkey(Date.now() - i * DAY));
@@ -3411,12 +3413,12 @@ const fbMyGroups = () => FB_ADMIN ? Object.keys(FAM.kg || { home: FAM.k }) : [FB
 const fbKids = g => (FAM.kg || { home: FAM.k })[g] || [];
 const fbSha = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(t).trim().toLowerCase())))].map(b => b.toString(16).padStart(2, '0')).join('');
 let fbRetry = null; window.addEventListener('online', () => { if (fbPending) fbFlush(); });
-let fbPending = false, FB_ME = '', FB_ROLE = '', fdb = null, fauth = null, fbTimer = null, fbBusy = false, fbAgain = false, fbMsg = '', bakData = null;
+let S_KSYS = [], fbGen = 0, fbPending = false, FB_ME = '', FB_ROLE = '', fdb = null, fauth = null, fbTimer = null, fbBusy = false, fbAgain = false, fbMsg = '', bakData = null;
 const FB_LAST = {}, FB_PARTS = {}, FB_REV = {}, FB_BASE = {};   // FB_BASE: 마지막으로 서버와 맞춘 프로필(두 기기 기록을 합칠 때 기준)
 const fbClean = p => JSON.parse(JSON.stringify(p, (k, v) => k && k[0] === '_' ? undefined : v));
 /* 세 갈래 합치기: 기준(b)에서 이 기기(l)와 서버(s)가 각각 바뀐 것을 모두 살려요.
    숫자 누적값은 양쪽 증가분을 더하고, 시각 값은 늦은 쪽, ts가 있는 목록(오답 등)은 ts로 짝지어 합치고 양쪽 중 한쪽이라도 지운 것은 지워요. */
-function fbMerge(b, l, s) {
+function fbMerge(b, l, s, key, par) {   // key: 이 값의 이름, par: 그 위 이름 (sl 같은 정오 이력 구분용)
   const J = x => JSON.stringify(x);
   if (J(l) === J(b)) return s; if (J(s) === J(b)) return l; if (J(l) === J(s)) return l;
   if (typeof l === 'number' && typeof s === 'number') { if (l > 1e11 || s > 1e11 || typeof b !== 'number') return Math.max(l, s); return s + (l - b); }
@@ -3425,66 +3427,102 @@ function fbMerge(b, l, s) {
     if (isK(l) || isK(s)) { const Bm = new Map(B.filter(x => x && x.ts != null).map(x => [x.ts, x])), Lm = new Map(l.filter(x => x && x.ts != null).map(x => [x.ts, x])), Sm = new Map(s.filter(x => x && x.ts != null).map(x => [x.ts, x]));
       return [...new Set([...Sm.keys(), ...Lm.keys()])].filter(k => !(Bm.has(k) && (!Lm.has(k) || !Sm.has(k)))).sort((x, y) => x - y)
         .map(k => Lm.has(k) && Sm.has(k) ? fbMerge(Bm.get(k), Lm.get(k), Sm.get(k)) : (Lm.get(k) || Sm.get(k))); }
-    if (l.concat(s).every(x => x === null || typeof x !== 'object')) return [...new Set(s.concat(l))];   // 날짜 목록 같은 것: 합집합
+    if (l.concat(s).every(x => x === null || typeof x !== 'object')) {
+      const all = l.concat(s, B), pre = a => B.length <= a.length && B.every((x, i) => J(x) === J(a[i]));
+      if (all.every(x => typeof x === 'string')) return [...new Set(s.concat(l))];   // 날짜·문항 키 목록: 합집합
+      if (par === 'sl') { if (pre(l) && pre(s)) return s.concat(l.slice(B.length)).slice(-8); return l; }   // 정오 이력(최근 8개): 양쪽에 새로 붙은 것을 이어 붙여요
+      if (l.length === s.length && all.some(x => typeof x === 'number')) { const BB = B.length === l.length ? B : [];   // [횟수, 맞음, …] 같은 묶음: 칸마다 합쳐요
+        return l.map((x, i) => fbMerge(BB[i], x, s[i])); }
+      if (pre(l) && pre(s)) return s.concat(l.slice(B.length));   // 둘 다 뒤에 덧붙인 목록
+      return l; }
     const cnt = {}; B.forEach(x => { const k = J(x); cnt[k] = (cnt[k] || 0) + 1; }); const add = []; l.forEach(x => { const k = J(x); if (cnt[k] > 0) cnt[k]--; else add.push(x); });
     const out = s.concat(add), cap = Math.max(l.length, s.length); return out.length > cap && cap >= 100 ? out.slice(-cap) : out; }
   if (l && s && typeof l === 'object' && typeof s === 'object' && !Array.isArray(l) && !Array.isArray(s)) { const o = {}, bo = b && typeof b === 'object' ? b : {};
     new Set([...Object.keys(s), ...Object.keys(l)]).forEach(k => { const bb = bo[k];
       if (!(k in l)) { if (bb === undefined) o[k] = s[k]; return; }   // 이 기기가 지운 것은 지움
       if (!(k in s)) { if (bb === undefined || J(bb) !== J(l[k])) o[k] = l[k]; return; }
-      o[k] = fbMerge(bb, l[k], s[k]); }); return o; }
+      o[k] = fbMerge(bb, l[k], s[k], k, key); }); return o; }
   return l;   // 같은 칸을 양쪽이 다르게 바꿨으면 지금 이 기기 값
 }   // FB_REV: 이메일 → 불러온 기록의 판 번호(다른 기기가 먼저 저장했는지 확인용)   // 'em|조각' → 마지막으로 읽거나 쓴 JSON / 이메일 → 서버에 있는 조각 이름들
 const fbName = em => { const raw = String(FAM_KIDS[em] || (em === FB_ME ? '나' : em)), cut = raw.replace(/^(아들|딸|아빠|엄마)\s*/, ''); return cut || raw; };   // '아들'만 적었으면 그대로
+const fbTE = new TextEncoder(), fbBy = t => fbTE.encode(t).length, FB_LIM = 900000, FB_CH = 700000;   // Firestore 문서 한도는 1MiB(바이트) — 한글은 한 글자가 3바이트라 글자 수가 아니라 바이트로 재요
 function fbSplit(p) {   // 프로필 → 조각(문서 하나 1MB 한도 안으로)
   const parts = {}, core = {};
-  for (const k of Object.keys(p)) { if (k[0] === '_') continue; const j = JSON.stringify(p[k]); if (j === undefined) continue;
-    if (j.length < 60000) { core[k] = p[k]; continue; }
-    if (j.length < 700000 || !p[k] || typeof p[k] !== 'object' || Array.isArray(p[k])) { parts['k_' + k] = j; continue; }
+  const big = (k, v, j) => { const by = fbBy(j);
+    if (by < FB_LIM) { parts['k_' + k] = j; return; }
+    if (Array.isArray(v)) { let a = [], size = 0, n = 0;   // 아주 긴 목록: 앞에서부터 잘라 a_ 조각으로
+      v.forEach(x => { const xj = JSON.stringify(x), xb = fbBy(xj === undefined ? 'null' : xj) + 1; if (size && size + xb > FB_CH) { parts['a_' + k + '_' + (n++)] = JSON.stringify(a); a = []; size = 0; } a.push(x); size += xb; });
+      parts['a_' + k + '_' + n] = JSON.stringify(a); return; }
+    if (!v || typeof v !== 'object') { parts['k_' + k] = j; return; }
     let chunk = {}, size = 0, n = 0;
-    for (const sk of Object.keys(p[k])) { const sj = JSON.stringify(p[k][sk]) || 'null'; if (size && size + sj.length > 600000) { parts['c_' + k + '_' + (n++)] = JSON.stringify(chunk); chunk = {}; size = 0; } chunk[sk] = p[k][sk]; size += sj.length + sk.length + 4; }
-    parts['c_' + k + '_' + n] = JSON.stringify(chunk); }
-  parts.core = JSON.stringify(core); return parts;
+    for (const sk of Object.keys(v)) { const sj = JSON.stringify(v[sk]) || 'null', sb = fbBy(sj) + fbBy(sk) + 4; if (size && size + sb > FB_CH) { parts['c_' + k + '_' + (n++)] = JSON.stringify(chunk); chunk = {}; size = 0; } chunk[sk] = v[sk]; size += sb; }
+    parts['c_' + k + '_' + n] = JSON.stringify(chunk); };
+  for (const k of Object.keys(p)) { if (k[0] === '_') continue; const j = JSON.stringify(p[k]); if (j === undefined) continue;
+    if (j.length < 60000) core[k] = p[k]; else big(k, p[k], j); }
+  let cj = JSON.stringify(core);
+  while (fbBy(cj) > FB_LIM) {   // core에 작은 칸이 너무 많이 쌓이면 큰 칸부터 따로 내보내요
+    const k = Object.keys(core).sort((x, y) => JSON.stringify(core[y]).length - JSON.stringify(core[x]).length)[0]; if (k === undefined) break;
+    const v = core[k]; delete core[k]; big(k, v, JSON.stringify(v)); cj = JSON.stringify(core); }
+  parts.core = cj; return parts;
 }
 function fbJoin(docs) {   // 조각 → 프로필
   const p = JSON.parse(docs.core || '{}');
-  Object.keys(docs).sort().forEach(id => { if (id.startsWith('k_')) p[id.slice(2)] = JSON.parse(docs[id]);
-    else if (id.startsWith('c_')) { const k = id.slice(2).replace(/_\d+$/, ''); p[k] = Object.assign(p[k] || {}, JSON.parse(docs[id])); } });
+  const ar = {};
+  Object.keys(docs).sort().forEach(id => { if (docs[id] == null) return;   // 지운 조각(빈 표시)은 건너뛰어요
+    if (id.startsWith('k_')) p[id.slice(2)] = JSON.parse(docs[id]);
+    else if (id.startsWith('c_')) { const k = id.slice(2).replace(/_\d+$/, ''); p[k] = Object.assign(p[k] || {}, JSON.parse(docs[id])); }
+    else if (id.startsWith('a_')) { const m = id.match(/^a_(.+)_(\d+)$/); if (m) (ar[m[1]] = ar[m[1]] || [])[+m[2]] = JSON.parse(docs[id]); } });
+  Object.keys(ar).forEach(k => { p[k] = [].concat(...ar[k].filter(Boolean)); });
   return p;
 }
-async function fbLoadProf(em) {
+async function fbLoadProf(em, noPend) {
   const qs = await fdb.collection('fam').doc(em).collection('parts').get(), docs = {}; let rqa = null;
-  qs.forEach(d => { const v = d.data(); if (d.id === 'rqa') { rqa = v.m || {}; return; } docs[d.id] = v.json; FB_LAST[em + '|' + d.id] = v.json; if (d.id === 'core') FB_REV[em] = v.rev || 0; });
+  qs.forEach(d => { const v = d.data(); if (d.id === 'rqa') { rqa = v.m || {}; return; } if (d.id === 'core') FB_REV[em] = v.rev || 0;
+    if (v.json == null) return;   // 지운 조각
+    docs[d.id] = v.json; FB_LAST[em + '|' + d.id] = v.json; });
   if (!(em in FB_REV)) FB_REV[em] = 0;
   FB_PARTS[em] = new Set(Object.keys(docs));
   let p = docs.core ? fbJoin(docs) : mkProf(fbName(em));
-  if (em === FB_ME) { try { const pd = JSON.parse(localStorage.getItem('naesin-pend-' + em) || 'null');   // 못 올린 백업이 있고, 그 뒤 다른 기기가 저장하지 않았으면 백업을 써요
-    if (pd && pd.p && (pd.rev || 0) === (FB_REV[em] || 0)) { p = pd.p; fbPending = true; setTimeout(fbFlush, 3000); } else if (pd) localStorage.removeItem('naesin-pend-' + em); } catch (_) {} }
-  p.id = p.id || em; p.name = fbName(em); p._em = em; FB_BASE[em] = fbClean(p); p.u = p.u || {}; p.stat = p.stat || { n: 0, ok: 0 };
+  p.id = p.id || em; p.name = fbName(em); p._em = em; p.u = p.u || {}; p.stat = p.stat || { n: 0, ok: 0 };
+  FB_BASE[em] = fbClean(p);   // 기준은 언제나 서버 기록
+  if (em === FB_ME && !noPend) { try { const pd = JSON.parse(localStorage.getItem('naesin-pend-' + em) || 'null');   // 이 기기에 못 올린 백업이 있으면
+    if (pd && pd.p) { if ((pd.rev || 0) === (FB_REV[em] || 0)) p = pd.p;   // 그 뒤 아무도 저장하지 않았으면 백업 그대로
+      else p = fbMerge(pd.base || {}, fbClean(pd.p), FB_BASE[em]);   // 다른 기기가 먼저 저장했으면 버리지 않고 합쳐요
+      p.id = p.id || em; p.name = fbName(em); p._em = em; p.u = p.u || {}; p.stat = p.stat || { n: 0, ok: 0 };
+      fbPending = true; fbGen++; setTimeout(fbFlush, 3000); } } catch (_) {} }
   (p.rq || []).forEach(r => { r.st = (rqa || {})[r.id] || 'wait'; });   // 보상 승인·거절은 부모님이 쓴 rqa만 믿어요 (아이 기록 속 상태는 무시)
   return p;
 }
 async function fbLoadAll() {
   const ems = FB_ROLE === 'parent' ? Object.keys(FAM_KIDS).concat([FB_ME]) : [FB_ME];   // 부모님은 아이 둘 + 내 체험 기록(맨 뒤)
-  const profs = await Promise.all(ems.map(fbLoadProf));
+  const profs = await Promise.all(ems.map(em => fbLoadProf(em).catch(e => { if (em === FB_ME) throw e;   // 아이 한 명 기록이 깨져도 부모 화면은 열려요 (그 아이 기록은 서버에 그대로, 저장하지 않음)
+    const p = mkProf(fbName(em)); p._em = em; p.id = em; p.name = fbName(em); p._bad = 1; p.u = p.u || {}; p.stat = p.stat || { n: 0, ok: 0 };
+    try { sysErr(fbName(em) + ' 기록을 불러오지 못함: ' + (e.code || e.message), 'sync'); } catch (_) {} return p; })));
+  if (FB_ROLE === 'parent') { S_KSYS = []; await Promise.all(ems.slice(0, -1).map(async em => { try { const d = await fdb.collection('obs').doc(em).get();   // 아이 기기에서 난 저장 오류
+      if (d.exists) (JSON.parse(d.data().json || '{}').sys || []).filter(x => x.w === 'sync' && Date.now() - x.t < 7 * 864e5).forEach(x => S_KSYS.push(Object.assign({ who: fbName(em) }, x))); } catch (_) {} })); }
   if (FB_ROLE === 'parent') { const me = profs[profs.length - 1]; me._par = true; me.name = '부모모드'; }
   else profs.forEach(p => { p.name = p.nick || '나'; });   // 아이 폰에서는 실명 대신 아이가 정한 별명(없으면 '나'). 실명은 부모님 화면에만
   let sh = {}; try { const d = await fdb.collection('shared').doc(fbShDoc()).get(); if (d.exists) { sh = JSON.parse(d.data().json || '{}'); FB_LAST['shared'] = d.data().json; } } catch (e) {}
   let dev = {}; try { dev = JSON.parse(localStorage.getItem('naesin-dev-' + FB_ME) || '{}'); } catch (e) {}
-  S = { v: 1, ts: Date.now(), profiles: profs, cur: Math.min(dev.cur || 0, profs.length - 1), sub: dev.sub || 'main', cal: sh.cal || { ex: [], ev: [] }, rw: sh.rw || [], repDone: sh.repDone || [], sys: dev.sys || [] };
+  S = { v: 1, ts: Date.now(), ksys: S_KSYS, profiles: profs, cur: Math.min(dev.cur || 0, profs.length - 1), sub: dev.sub || 'main', cal: sh.cal || { ex: [], ev: [] }, rw: sh.rw || [], repDone: sh.repDone || [], sys: dev.sys || [] };
   if (dev.mainOn) { S.sub = 'main'; }
 }
 function fbSave() {
   try { localStorage.setItem('naesin-dev-' + FB_ME, JSON.stringify({ cur: S.cur, sub: S.sub, mainOn: S.mainOn, sys: (S.sys || []).slice(-30) })); } catch (e) {}
-  fbPending = true; clearTimeout(fbTimer); fbTimer = setTimeout(fbFlush, 1500);
+  fbPending = true; fbGen++; clearTimeout(fbTimer); fbTimer = setTimeout(fbFlush, 1500);
+}
+function fbPend() {   // 아직 못 올린 기록을 이 기기에 바로 적어 둬요 (서버 기준 base도 함께 — 나중에 합칠 때 씀)
+  try { const me = S && S.profiles.find(p => p._em === FB_ME); if (!me) return; const k = 'naesin-pend-' + FB_ME, o = { ts: Date.now(), rev: FB_REV[FB_ME] || 0, p: fbClean(me) };
+    try { localStorage.setItem(k, JSON.stringify(Object.assign({ base: FB_BASE[FB_ME] || null }, o))); } catch (_) { localStorage.setItem(k, JSON.stringify(o)); } } catch (_) {}
 }
 async function fbFlush() {
   if (!fdb || !FB_ME) return; if (fbBusy) { fbAgain = true; return; } fbBusy = true;
+  const gen0 = fbGen;
   try {
     let n = 0, conflict = false, merged = false;
     // 아이: 자기 기록만 / 부모: 아이 기록은 읽기만(기록 초기화·가져오기처럼 일부러 바꾼 것만 저장)
     // 기록마다 판 번호(rev)를 core에 두고, 서버 판이 내가 불러온 판과 다르면(다른 기기가 먼저 저장) 덮어쓰지 않고 서버 기록을 다시 불러와요
-    for (const p of S.profiles.filter(p => p._em && (p._em === FB_ME || (FB_ROLE === 'parent' && p._force)))) {
+    for (const p of S.profiles.filter(p => p._em && ((p._em === FB_ME && !p._bad) || (FB_ROLE === 'parent' && p._force)))) {
       const em = p._em, force = !!p._force, parts = fbSplit(p), had = FB_PARTS[em] || new Set(), col = fdb.collection('fam').doc(em).collection('parts');
       const ch = Object.entries(parts).filter(([id, j]) => force || FB_LAST[em + '|' + id] !== j), del = [...had].filter(id => !(id in parts));
       if (!ch.length && !del.length) continue;
@@ -3494,24 +3532,27 @@ async function fbFlush() {
         const nr = rv + 1;
         ch.forEach(([id, j]) => { if (id !== 'core') tx.set(col.doc(id), { json: j, ts: Date.now(), by: FB_ME }); });
         tx.set(col.doc('core'), { json: parts.core, ts: Date.now(), by: FB_ME, rev: nr });   // 판 번호는 core에 — 바뀐 게 없어도 판은 올려요
-        del.forEach(id => tx.delete(col.doc(id)));
+        del.forEach(id => tx.set(col.doc(id), { json: null, gone: 1, ts: Date.now(), by: FB_ME }));   // 아이는 지울 권한이 없어서 빈 조각으로 덮어써요
         return nr; });
       if (ok === false) {   // 다른 기기가 먼저 저장: 서버 기록을 불러와 이 기기 기록과 합친 뒤 다시 저장해요
-        try { const base = FB_BASE[em] || {}, mine = fbClean(p), srv = await fbLoadProf(em), mg = fbMerge(base, mine, fbClean(srv));
+        try { const base = FB_BASE[em] || {}, mine = fbClean(p), srv = await fbLoadProf(em, true), mg = fbMerge(base, mine, fbClean(srv));
           Object.keys(p).forEach(k => { if (k[0] !== '_') delete p[k]; }); Object.assign(p, mg, { id: srv.id, name: p.name || srv.name }); merged = true; fbAgain = true; continue; }
         catch (e2) { conflict = true; continue; } }
       FB_REV[em] = ok; FB_BASE[em] = fbClean(p); ch.forEach(([id, j]) => { FB_LAST[em + '|' + id] = j; }); FB_LAST[em + '|core'] = parts.core; del.forEach(id => delete FB_LAST[em + '|' + id]);
       FB_PARTS[em] = new Set(Object.keys(parts)); delete p._force; n++;
     }
     const batch = fdb.batch();
-    if (FB_ROLE === 'parent') { const j = JSON.stringify({ cal: S.cal || { ex: [], ev: [] }, rw: S.rw || [], repDone: (S.repDone || []).slice(-300) }); if (FB_LAST['shared'] !== j) { batch.set(fdb.collection('shared').doc(fbShDoc()), { json: j, ts: Date.now(), by: FB_ME }); FB_LAST['shared'] = j; batch._n = (batch._n || 0) + 1; } }
-    if (batch._n) await batch.commit();
+    let shj = null;
+    if (FB_ROLE === 'parent') { const j = JSON.stringify({ cal: S.cal || { ex: [], ev: [] }, rw: S.rw || [], repDone: (S.repDone || []).slice(-300) }); if (FB_LAST['shared'] !== j) { batch.set(fdb.collection('shared').doc(fbShDoc()), { json: j, ts: Date.now(), by: FB_ME }); shj = j; batch._n = (batch._n || 0) + 1; } }
+    if (batch._n) { await batch.commit(); if (shj) FB_LAST['shared'] = shj; }   // 올린 뒤에만 '올렸음'으로 적어요 (실패하면 다시 시도)
     if (merged) { try { render(); bToast('다른 기기에서 공부한 기록과 합쳤어요'); } catch (_) {} }
     if (conflict) { const cur = S.cur, sub = S.sub; await fbLoadAll(); S.cur = cur; S.sub = sub; sess = null; lsOn = false; if (['study', 'exam', 'wquiz', 'wcard', 'mcard', 'mcquiz', 'sa'].includes(view)) view = 'rec'; render(); try { bToast('다른 기기에서 공부한 기록이 있어서 그 기록으로 맞췄어요'); } catch (e) {} }
-    fbMsg = ''; fbPending = false; try { localStorage.removeItem('naesin-pend-' + FB_ME); } catch (_) {}
-  } catch (e) { fbMsg = '저장 실패 — 인터넷 연결을 확인해 주세요 (' + (e.code || e.message) + ')'; try { sysErr('save: ' + (e.code || e.message), 'sync'); } catch (_) {}
+    fbMsg = '';
+    if (!conflict && fbGen === gen0 && !merged) { fbPending = false; try { localStorage.removeItem('naesin-pend-' + FB_ME); } catch (_) {} }   // 올리는 사이 새로 바뀐 게 없을 때만 백업을 지워요
+  } catch (e) { const c = e.code || e.message || '';
+    fbMsg = '저장 실패 — ' + (/permission/.test(c) ? '저장 권한 문제예요. 아빠에게 알려 주세요' : /invalid-argument|too large|exceeds/i.test(c) ? '기록이 너무 커요. 아빠에게 알려 주세요' : '인터넷 연결을 확인해 주세요') + ' (' + c + ')'; try { sysErr('save: ' + c, 'sync'); } catch (_) {}
     // 오프라인 등으로 못 올렸으면: 이 기기에 백업해 두고 30초마다·인터넷이 돌아오면 다시 올려요
-    try { const me = S.profiles.find(p => p._em === FB_ME); if (me) localStorage.setItem('naesin-pend-' + FB_ME, JSON.stringify({ ts: Date.now(), rev: FB_REV[FB_ME] || 0, p: me })); } catch (_) {}
+    fbPend();
     clearTimeout(fbRetry); fbRetry = setTimeout(fbFlush, 30000); try { const w = document.querySelector('.fbw'); if (w) w.textContent = fbMsg; else bToast('인터넷이 끊겨 이 기기에 잠시 보관했어요. 연결되면 자동으로 올려요'); } catch (_) {} }
   fbBusy = false; if (fbAgain) { fbAgain = false; fbFlush(); }
 }
@@ -3582,8 +3623,13 @@ function fbOutside() {
   return false;
 }
 const fbInApp = () => /KAKAOTALK|Instagram|FBAN|FBAV|Line\/|NAVER|DaumApps|wv\)|Claude/i.test(navigator.userAgent) || (/iPhone|iPad/.test(navigator.userAgent) && !/Safari\//.test(navigator.userAgent));
+function fbAsk(t, m, yes, no) { return new Promise(r => { const d = document.createElement('div'); d.className = 'qmod ex'; d.innerHTML = '<div class="qbox" role="alertdialog" aria-modal="true" aria-labelledby="fbqt"><h3 id="fbqt">' + t + '</h3><p>' + m + '</p><div class="row"><button class="btn out" id="fbqN">' + no + '</button><button class="btn lc" id="fbqY">' + yes + '</button></div></div>';
+  app.appendChild(d); d.querySelector('#fbqN').onclick = () => { d.remove(); r(false); }; d.querySelector('#fbqY').onclick = () => { d.remove(); r(true); }; d.querySelector('#fbqN').focus(); }); }
 async function fbLogout() {   // 로그아웃: 못 올린 기록은 먼저 올리고, 이 기기에 남은 가족 기록은 지워요
-  try { if (fbPending) await fbFlush(); } catch (e) {}
+  for (let i = 0; i < 40 && fbBusy; i++) await new Promise(r => setTimeout(r, 250));   // 올리는 중이면 끝날 때까지 기다려요
+  try { if (fbPending) { clearTimeout(fbTimer); await fbFlush(); } } catch (e) {}
+  if (fbPending && !(await fbAsk('아직 못 올린 기록이 있어요', '인터넷이 연결되면 자동으로 올라가요. 지금 로그아웃하면 이 기기에 보관해 두었다가 같은 계정으로 다시 로그인할 때 올려요.', '그래도 로그아웃', '기다리기'))) return;
+  if (fbPending) fbPend();
   const keep = fbPending; window.FB_OUT = true;   // 그래도 못 올렸으면 백업(pend)만 남겨 두고 다음 로그인 때 올려요
   try { await fauth.signOut(); } catch (e) {}
   try { await fdb.terminate(); await fdb.clearPersistence(); } catch (e) {}
@@ -3610,7 +3656,7 @@ function fbStart() {
     try { obsDoc = fdb.collection('obs').doc(em); setTimeout(() => obsPush(true), 5000); } catch (e) {}
     view = IS_OWNER ? 'parent' : 'rec'; render();
   });
-  const flushNow = () => { if (fbPending && FB_ME) { clearTimeout(fbTimer); fbFlush(); } };   // 화면을 내리거나 닫을 때 바로 올려요
+  const flushNow = () => { if (fbPending && FB_ME) { fbPend(); clearTimeout(fbTimer); fbFlush(); } };   // 화면을 닫으면 끝까지 못 올릴 수 있어서 먼저 이 기기에 적어 둬요   // 화면을 내리거나 닫을 때 바로 올려요
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushNow(); });
   window.addEventListener('pagehide', flushNow);
   window.FB_FLUSH = () => { clearTimeout(fbTimer); return fbPending ? fbFlush() : Promise.resolve(); };
