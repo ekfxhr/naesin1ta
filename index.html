@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head><script>(function(){var V='20261207074740';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='vreload_'+t;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+t+location.hash);}}}).catch(function(){});}catch(e){}})();</script>
+<head><script>(function(){var V='20261211192252';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='vreload_'+t;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+t+location.hash);}}}).catch(function(){});}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>내신1타강사</title>
@@ -1496,7 +1496,7 @@ function obsHTML() {
     '<div class="row"><button class="btn lc sm" style="--lc:var(--A)" data-obscp="1">Claude 점검용 요약 복사</button></div><p class="sub">복사한 요약을 Claude 대화에 붙이면 바로 분석하고 문제·해설을 보완해요. 매주 정기 점검도 이 요약을 읽어요.</p></div>');
 }
 function sysHTML() { const sys = (S.sys || []).filter(x => Date.now() - x.t < 7 * DAY);
-  return (sys.length ? '<div class="card sysw"><b>⚠️ 앱 오류 ' + sys.reduce((a, x) => a + (x.n || 1), 0) + '건 (최근 7일)</b><ul>' + sys.slice(-5).reverse().map(x => '<li>' + esc(new Date(x.t).toLocaleString('ko-KR')) + ' · ' + esc(x.w) + ' · ' + esc(x.m) + (x.n > 1 ? ' ×' + x.n : '') + '</li>').join('') + '</ul><p class="sub">Claude 정기 점검이 이 기록을 읽고 고칠 점을 알려 드려요.</p><button class="btn out sm" data-syscl="1">오류 기록 지우기</button></div>' : '') + kidSysHTML(); }
+  return (sys.length ? '<div class="card sysw"><b>⚠️ 앱 오류 ' + sys.reduce((a, x) => a + (x.n || 1), 0) + '건 (최근 7일)</b><ul>' + sys.slice(-5).reverse().map(x => '<li>' + esc(new Date(x.t).toLocaleString('ko-KR')) + ' · ' + esc(x.w) + ' · ' + esc(x.m) + (x.n > 1 ? ' ×' + x.n : '') + '</li>').join('') + '</ul><p class="sub">Claude 정기 점검이 이 기록을 읽고 고칠 점을 알려 드려요.</p><button class="btn out sm" data-syscl="1">오류 기록 지우기</button></div>' : '') + kidSysHTML() + (window.SNAP_LINE ? SNAP_LINE() : ''); }
 function kidSysHTML() { const k = S.ksys || []; if (!k.length) return '';   // 아이 기기에서 기록을 못 올린 오류 (깃허브판에서만 채워짐)
   return '<div class="card sysw"><b>⚠️ 아이 기기 저장 문제 ' + k.reduce((a, x) => a + (x.n || 1), 0) + '건 (최근 7일)</b><ul>' + k.slice(-5).reverse().map(x => '<li>' + esc(x.who) + ' · ' + esc(new Date(x.t).toLocaleString('ko-KR')) + ' · ' + esc(x.m) + (x.n > 1 ? ' ×' + x.n : '') + '</li>').join('') + '</ul><p class="sub">아이 기기에 기록이 보관돼 있다가 연결되면 올라가요. 계속 생기면 Claude에게 알려 주세요.</p></div>'; }
 /* ── 아이에게 보여 주는 이번 주 학습 리포트: 진단(지금 어디) → 잘한 점 → 갈 길 → 조언 ── */
@@ -1556,7 +1556,7 @@ function bakImport(file) { const r = new FileReader(); r.onload = () => { try { 
     if (window.BAK_IMPORT) return window.BAK_IMPORT(d);
     if (!confirm('지금 이 기기의 기록을 파일의 기록(' + d.profiles.map(p => p.name).join(', ') + ')으로 바꿀까요?')) return;
     S = d; delete S._bak; save(); bakMsg = '가져왔어요 ✓'; render(); } catch (e) { bakMsg = '가져오기 실패: ' + e.message; render(); } }; r.readAsText(file); }
-const bakHTML = () => '<div class="card goal"><div class="gh"><b>기록 백업</b><span>파일로 내려받아 보관하거나 다른 곳으로 옮겨요</span></div><div class="row"><button class="btn out" data-bak="1">⬇ 기록 내려받기</button><label class="btn out">⬆ 기록 가져오기<input type="file" accept="application/json,.json" id="bakIn" hidden></label></div>' + (bakMsg ? '<p class="sub">' + esc(bakMsg) + '</p>' : '') + '</div>';
+const bakHTML = () => '<div class="card goal"><div class="gh"><b>기록 백업</b><span>파일로 내려받아 보관하거나 다른 곳으로 옮겨요</span></div><div class="row"><button class="btn out" data-bak="1">⬇ 기록 내려받기</button><label class="btn out">⬆ 기록 가져오기<input type="file" accept="application/json,.json" id="bakIn" hidden></label></div>' + (bakMsg ? '<p class="sub">' + esc(bakMsg) + '</p>' : '') + '</div>' + (window.SNAP_HTML ? SNAP_HTML() : '');
 /* 문제 북마크 */
 function bmqHas(pr) { return !!pr && ((P().bmq || []).some(b => b.p && b.p.q === pr.q)); }
 const bmqBtn = () => (sess && sess.prob && sess.mode !== 'pre' ? '<button class="bmk" data-bmq="1">' + (bmqHas(sess.prob) ? '★ 북마크됨' : '☆ 북마크') + '</button>' : '') + (sess && sess.prob ? '<button class="bmk rpb" data-rep="1" aria-label="이 문제 오류 신고">⚑ 신고</button>' : '');
@@ -3238,7 +3238,8 @@ app.addEventListener('click', e => {
   }
   if (t.id === 'resetAsk') { resetAsk = true; render(); return; }
   if (t.id === 'resetNo') { resetAsk = false; render(); return; }
-  if (t.id === 'resetOk' && IS_OWNER) { const o = P(), n = mkProf(o.name); if (o.goal) n.goal = o.goal; if (o.dailyS) n.dailyS = o.dailyS; n._em = o._em; n.id = o.id; n._force = 1; S.profiles[S.cur] = n; resetAsk = false; sess = null; lsOn = false; lineOn = false; HIST = []; histSave(); hv = null; lastS = null; save(); view = 'rec'; render(); window.scrollTo(0, 0); return; }
+  if (t.id === 'resetOk' && IS_OWNER) { const o = P(); if (window.FB_PRESNAP && o._em) FB_PRESNAP(o._em);   // 지우기 전 사본(깃허브판)
+    const n = mkProf(o.name); if (o.goal) n.goal = o.goal; if (o.dailyS) n.dailyS = o.dailyS; n._em = o._em; n.id = o.id; n._force = 1; S.profiles[S.cur] = n; resetAsk = false; sess = null; lsOn = false; lineOn = false; HIST = []; histSave(); hv = null; lastS = null; save(); view = 'rec'; render(); window.scrollTo(0, 0); return; }
   if (t.dataset.ls) { lsStart(t.dataset.ls); return; }
   if (t.dataset.mprep || t.id === 'prepNew') { prepStart(); return; }
   if (t.id === 'prepGo') { sess.phase = 'ask'; const e = sess.set[0]; setUnit(e.u); sess.cid = e.cid; sess.lv = e.lv; sess.pk = e.k; newProb(); window.scrollTo(0, 0); return; }
@@ -3498,6 +3499,7 @@ async function fbLoadAll() {
   const profs = await Promise.all(ems.map(em => fbLoadProf(em).catch(e => { if (em === FB_ME) throw e;   // 아이 한 명 기록이 깨져도 부모 화면은 열려요 (그 아이 기록은 서버에 그대로, 저장하지 않음)
     const p = mkProf(fbName(em)); p._em = em; p.id = em; p.name = fbName(em); p._bad = 1; p.u = p.u || {}; p.stat = p.stat || { n: 0, ok: 0 };
     try { sysErr(fbName(em) + ' 기록을 불러오지 못함: ' + (e.code || e.message), 'sync'); } catch (_) {} return p; })));
+  if (FB_ROLE === 'parent') await fbSnapScan(ems.filter(em => em !== FB_ME));
   if (FB_ROLE === 'parent') { S_KSYS = []; await Promise.all(ems.slice(0, -1).map(async em => { try { const d = await fdb.collection('obs').doc(em).get();   // 아이 기기에서 난 저장 오류
       if (d.exists) (JSON.parse(d.data().json || '{}').sys || []).filter(x => x.w === 'sync' && Date.now() - x.t < 7 * 864e5).forEach(x => S_KSYS.push(Object.assign({ who: fbName(em) }, x))); } catch (_) {} })); }
   if (FB_ROLE === 'parent') { const me = profs[profs.length - 1]; me._par = true; me.name = '부모모드'; }
@@ -3515,6 +3517,61 @@ function fbPend() {   // 아직 못 올린 기록을 이 기기에 바로 적어
   try { const me = S && S.profiles.find(p => p._em === FB_ME); if (!me) return; const k = 'naesin-pend-' + FB_ME, o = { ts: Date.now(), rev: FB_REV[FB_ME] || 0, p: fbClean(me) };
     try { localStorage.setItem(k, JSON.stringify(Object.assign({ base: FB_BASE[FB_ME] || null }, o))); } catch (_) { localStorage.setItem(k, JSON.stringify(o)); } } catch (_) {}
 }
+/* ── 기록 사본: 주 1회 자동으로 fam/{이메일}/snap/ 에 지금 조각을 복사해 둬요. 아이는 만들기만(고치기·지우기 불가), 부모가 오래된 것을 정리하고 되살려요 ── */
+const FB_SNAPS = {}, FB_SNAP_KEEP = 8, FB_SNAP_PRE = 3; let FB_SNAPWK = '';
+function fbWeek(t) { const d = new Date(t || Date.now()); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7);   // 그 주 월요일
+  return 'w' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'); }
+async function fbSnapPut(em, key, why) {   // 지금 서버에 올라간 조각(FB_LAST)을 그대로 복사. 조각을 다 쓴 뒤 meta를 마지막에 써요(meta가 있으면 완성된 사본)
+  const ids = [...(FB_PARTS[em] || [])].filter(id => FB_LAST[em + '|' + id] != null); if (!ids.includes('core')) return false;
+  const col = fdb.collection('fam').doc(em).collection('snap'), docs = ids.map(id => [id, FB_LAST[em + '|' + id]]), ts = Date.now();
+  let b = fdb.batch(), size = 0;
+  for (const [id, j] of docs) { const by = fbBy(j); if (size && size + by > 3e6) { await b.commit(); b = fdb.batch(); size = 0; }
+    b.set(col.doc(key + '_' + id), { json: j, key, ts, by: FB_ME }); size += by; }
+  await b.commit();
+  let n = 0; try { n = ((JSON.parse(FB_LAST[em + '|core']) || {}).stat || {}).n || 0; } catch (_) {}
+  await col.doc(key + '_meta').set({ meta: 1, key, why, ts, ids, n, by: FB_ME });
+  return true;
+}
+async function fbSnapWeekly() {   // 이번 주 사본이 없으면 하나 만들어요 (저장이 성공한 뒤에만 불림)
+  const wk = fbWeek(); if (!FB_ME || FB_SNAPWK === wk) return;
+  try { const m = await fdb.collection('fam').doc(FB_ME).collection('snap').doc(wk + '_meta').get();
+    if (!m.exists) await fbSnapPut(FB_ME, wk, 'week'); FB_SNAPWK = wk; } catch (e) { if (!/permission/.test(e.code || '')) FB_SNAPWK = ''; }   // 다른 기기가 먼저 만들었으면(권한 거부) 그걸로 됐어요
+}
+window.FB_PRESNAP = async em => { try { if (fdb && em && FB_PARTS[em]) await fbSnapPut(em, 'p' + Date.now(), 'pre'); } catch (e) { try { sysErr('사본(되살리기 전): ' + (e.code || e.message), 'sync'); } catch (_) {} } };   // 기록을 통째로 바꾸기 직전
+async function fbSnapScan(ems) {   // 부모: 사본 목록을 읽고 오래된 것은 정리해요 (주간 최근 8개, 되살리기 전 사본 최근 3개)
+  await Promise.all(ems.map(async em => { try {
+    const qs = await fdb.collection('fam').doc(em).collection('snap').where('meta', '==', 1).get(), L = [];
+    qs.forEach(d => L.push(d.data())); L.sort((a, b) => b.ts - a.ts); FB_SNAPS[em] = L;
+    const old = L.filter(x => x.why === 'pre').slice(FB_SNAP_PRE).concat(L.filter(x => x.why !== 'pre').slice(FB_SNAP_KEEP));
+    for (const x of old) { const b = fdb.batch(), col = fdb.collection('fam').doc(em).collection('snap'); b.delete(col.doc(x.key + '_meta')); (x.ids || []).forEach(id => b.delete(col.doc(x.key + '_' + id))); await b.commit(); }
+    if (old.length) FB_SNAPS[em] = L.filter(x => !old.includes(x));
+  } catch (e) { if (!/permission/.test(e.code || '')) try { sysErr('사본 목록: ' + (e.code || e.message), 'sync'); } catch (_) {} } }));   // 규칙 게시 전엔 조용히
+}
+const fbAgo = t => { const d = Math.floor((Date.now() - t) / 864e5); return d <= 0 ? '오늘' : d + '일 전'; };
+window.SNAP_LINE = () => { if (!fdb || FB_ROLE !== 'parent') return ''; const ks = Object.keys(FAM_KIDS || {}); if (!ks.length) return '';
+  const it = ks.map(em => { const x = (FB_SNAPS[em] || []).find(y => y.why !== 'pre'); return esc(fbName(em)) + ' ' + (x ? fbAgo(x.ts) : '아직 없음'); });
+  return '<p class="sub">🗂 자동 사본: ' + it.join(' · ') + '</p>'; };
+let FB_SNAPSEL = '';
+window.SNAP_HTML = () => { if (!fdb || FB_ROLE !== 'parent') return ''; const ks = Object.keys(FAM_KIDS || {}); if (!ks.length) return '';
+  const opt = ks.map(em => (FB_SNAPS[em] || []).map(x => { const v = em + '|' + x.key, d = new Date(x.ts);
+    return '<option value="' + esc(v) + '"' + (v === FB_SNAPSEL ? ' selected' : '') + '>' + esc(fbName(em)) + ' · ' + (d.getMonth() + 1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + (x.why === 'pre' ? ' (바꾸기 전)' : '') + ' · ' + (x.n || 0) + '문제</option>'; }).join('')).join('');
+  return '<div class="card goal"><div class="gh"><b>자동 사본</b><span>매주 한 번 저절로 보관돼요 (최근 ' + FB_SNAP_KEEP + '주)</span></div>' +
+    (opt ? '<div class="rus" style="margin:10px 0"><select id="snapSel" aria-label="되살릴 사본" style="width:100%;min-height:44px">' + opt + '</select></div><div class="row"><button class="btn out" data-snapgo="1">이 사본으로 되살리기</button></div>' : '<p class="sub">아직 사본이 없어요. 아이가 공부하고 저장되면 그 주에 하나 생겨요.</p>') + '</div>'; };
+async function fbSnapRestore(v) {
+  const i = v.indexOf('|'), em = v.slice(0, i), key = v.slice(i + 1), x = (FB_SNAPS[em] || []).find(y => y.key === key); if (!x) return;
+  const d = new Date(x.ts);
+  if (!(await fbAsk(fbName(em) + ' 기록을 되살릴까요?', (d.getMonth() + 1) + '월 ' + d.getDate() + '일 사본(' + (x.n || 0) + '문제)으로 바꿔요. 지금 기록은 바꾸기 전 사본으로 남겨 두니 다시 되돌릴 수 있어요.', '되살리기', '취소'))) return;
+  try { await window.FB_PRESNAP(em);
+    const col = fdb.collection('fam').doc(em).collection('snap'), docs = {};
+    for (const id of x.ids) { const g = await col.doc(key + '_' + id).get(); if (!g.exists) throw new Error('사본 조각이 없어요: ' + id); docs[id] = g.data().json; }
+    const src = fbJoin(docs), k = S.profiles.findIndex(p => p._em === em);
+    src._em = em; src.id = em; src.name = fbName(em); src.u = src.u || {}; src.stat = src.stat || { n: 0, ok: 0 }; src._force = 1;
+    if (k >= 0) S.profiles[k] = src; else S.profiles.push(src);
+    bakMsg = fbName(em) + ' 기록을 ' + (d.getMonth() + 1) + '/' + d.getDate() + ' 사본으로 되살렸어요 ✓'; save(); await fbFlush(); await fbSnapScan([em]); render();
+  } catch (e) { bakMsg = '되살리지 못했어요: ' + (e.code || e.message); try { sysErr('되살리기: ' + (e.code || e.message), 'sync'); } catch (_) {} render(); }
+}
+document.addEventListener('change', e => { if (e.target && e.target.id === 'snapSel') FB_SNAPSEL = e.target.value; });
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-snapgo]'); if (!b) return; const s = document.getElementById('snapSel'); if (s && s.value) fbSnapRestore(s.value); });
 async function fbFlush() {
   if (!fdb || !FB_ME) return; if (fbBusy) { fbAgain = true; return; } fbBusy = true;
   const gen0 = fbGen;
@@ -3547,7 +3604,7 @@ async function fbFlush() {
     if (batch._n) { await batch.commit(); if (shj) FB_LAST['shared'] = shj; }   // 올린 뒤에만 '올렸음'으로 적어요 (실패하면 다시 시도)
     if (merged) { try { render(); bToast('다른 기기에서 공부한 기록과 합쳤어요'); } catch (_) {} }
     if (conflict) { const cur = S.cur, sub = S.sub; await fbLoadAll(); S.cur = cur; S.sub = sub; sess = null; lsOn = false; if (['study', 'exam', 'wquiz', 'wcard', 'mcard', 'mcquiz', 'sa'].includes(view)) view = 'rec'; render(); try { bToast('다른 기기에서 공부한 기록이 있어서 그 기록으로 맞췄어요'); } catch (e) {} }
-    fbMsg = '';
+    fbMsg = ''; fbSnapWeekly();
     if (!conflict && fbGen === gen0 && !merged) { fbPending = false; try { localStorage.removeItem('naesin-pend-' + FB_ME); } catch (_) {} }   // 올리는 사이 새로 바뀐 게 없을 때만 백업을 지워요
   } catch (e) { const c = e.code || e.message || '';
     fbMsg = '저장 실패 — ' + (/permission/.test(c) ? '저장 권한 문제예요. 아빠에게 알려 주세요' : /invalid-argument|too large|exceeds/i.test(c) ? '기록이 너무 커요. 아빠에게 알려 주세요' : '인터넷 연결을 확인해 주세요') + ' (' + c + ')'; try { sysErr('save: ' + c, 'sync'); } catch (_) {}
@@ -3567,6 +3624,7 @@ function bakMapView() {   // 백업 파일의 프로필을 어느 계정 기록�
 async function bakMapGo() {
   const sels = [...document.querySelectorAll('[data-bkm]')].filter(s => s.value !== '');
   if (!sels.length) { view = 'rec'; return render(); }
+  for (const s of sels) await window.FB_PRESNAP(s.dataset.bkm);   // 파일로 바꾸기 전에 지금 기록을 사본으로
   sels.forEach(s => { const em = s.dataset.bkm, src = JSON.parse(JSON.stringify(bakData.profiles[+s.value])), i = S.profiles.findIndex(p => p._em === em);
     src._em = em; src.id = em; src.name = fbName(em); src._force = 1; if (i >= 0) S.profiles[i] = src; else S.profiles.push(src); });
   if (FB_ROLE === 'parent') { if (bakData.cal) S.cal = bakData.cal; if (bakData.rw) S.rw = bakData.rw; }
